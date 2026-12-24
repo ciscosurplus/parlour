@@ -12,6 +12,12 @@ The three paintings were made with Codex's built-in image generation under the C
 
 Requested Seedance 4.5 Draft, 480p, image-to-video, 5–8 seconds per shot. The Codex Picsart tool `picsart_model_catalog` returned 70 video generation models accepting images. Its Seedance entries were 2.0, 2.0 Fast, 2.0 Mini, 2.5, 2.5 Flash, 2.6 and 2.6 Flash. No matching 4.5 Draft model ID was available for a preflight quote. **No quote was available** for the snow, pudding or cloche shots. None qualified for generation. No frames were uploaded for video, no generation was submitted, no credits were spent and no MP4s were made.
 
+### Higgsfield follow-up
+
+The shared balance was **1,778.24 credits before and 1,778.24 after** the catalogue check. The Codex plugin exposed `models_list` and `models_search` in place of `models_explore`. Both showed Seedance 2.0, 2.0 Mini, 2.5, 2.5 Flash, 2.6 and 2.6 Flash for image-to-video. The 4.5 Preview entry belonged to Kling.
+
+**Quote unavailable.** No Seedance 4.5 Draft model ID existed to request an estimate for the silent five-second 480p shot from story-2 to story-3. No substitute was used. No uploads, generation jobs or charges occurred. The CSS sequence remains the opening film.
+
 ## CSS playback
 
 The original CSS effects use only the three local pictures. Serve `/film/story.css` and the adjacent WebPs together. Mount the backdrop behind the TV captions for the story.
