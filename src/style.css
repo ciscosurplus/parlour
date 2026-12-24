@@ -548,12 +548,9 @@ body.surface-tv {
 .phone-stage[data-phase="drawing"] .prompt {
   padding: 11px;
 }
-.phone-stage[data-phase="writing"] form,
-.phone-stage[data-phase="join"] form {
-  margin-block: auto 6dvh;
-}
-.phone-stage[data-phase="writing"] .prompt {
-  margin-top: auto;
+.phone-stage:is([data-phase="join"], [data-phase="writing"]) .phone-body {
+  justify-content: flex-start;
+  padding-top: clamp(12px, 3svh, 28px);
 }
 @media (max-height: 720px) {
   .phone-body {
@@ -574,10 +571,6 @@ body.surface-tv {
   .phone-body .panel {
     padding: 13px;
     gap: 10px;
-  }
-  .phone-stage[data-phase="writing"] form,
-  .phone-stage[data-phase="join"] form {
-    margin-block: auto;
   }
 }
 @media (min-width: 650px) {
@@ -694,12 +687,6 @@ body.surface-tv {
 .phone-stage [aria-pressed="true"].segmented__opt::after {
   display: none;
 }
-.phone-stage[data-phase="writing"] .prompt {
-  margin-block: auto 0;
-}
-.phone-stage[data-phase="writing"] form {
-  margin-top: 0;
-}
 @media (max-height: 720px) {
   .phone-stage .phone-choice-list {
     gap: 6px;
@@ -757,15 +744,11 @@ body.surface-tv {
 .compact-entry:is([data-phase="join"], [data-phase="writing"]) .panel {
   padding: 10px;
   gap: 6px;
-  margin: auto 0;
 }
 .compact-entry[data-phase="writing"] .prompt {
   font-size: 16px;
-  margin-block: auto 0;
 }
-.compact-entry[data-phase="writing"] form {
-  margin-block: 0 auto;
-}
+
 /* Leave room for nine 60-character slips at the minimum TV type size. */
 .tv-stage[data-phase="voting"] .centred {
   gap: 0.85cqw;

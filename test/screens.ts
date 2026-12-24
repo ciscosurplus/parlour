@@ -173,12 +173,27 @@ async function render(width: number, height: number) {
 
     await p.screenshot({ path: dir + id + ".jpg", quality: 88, fullPage: !tv });
   }
+  async function keyboard(id: string) {
+    const field = p.locator("input").last();
+    const panel = await p.locator(".phone-body .panel").first().boundingBox();
+    assert(panel && panel.y < 125, id + " card is too low");
+    await field.focus();
+    await p.setViewportSize({ width, height: 350 });
+    await p.waitForTimeout(120);
+    for (const control of [field, p.locator("form button")]) {
+      const rect = await control.boundingBox();
+      assert(rect && rect.y >= 0 && rect.y + rect.height <= 350);
+    }
+    await p.setViewportSize({ width, height });
+    await p.waitForTimeout(80);
+  }
   if (tv) {
     await shot("doors");
     await p.locator("button").click();
   } else {
     await p.getByPlaceholder("Nickname").fill(players[0].name);
     await shot("join");
+    await keyboard("join");
     await send({ taken: [3, 6] });
     await shot("pick-suspect");
   }
@@ -342,15 +357,7 @@ async function render(width: number, height: number) {
     { can: false },
   );
   await view("writing", { prompt }, ["write-now"]);
-  if (!tv) {
-    const field = p.locator("input");
-    await field.focus();
-    await p.setViewportSize({ width, height: 350 });
-    await p.waitForTimeout(120);
-    const button = await p.locator("form button").boundingBox();
-    assert(button && button.y + button.height <= 350);
-    await p.setViewportSize({ width, height });
-  }
+  if (!tv) await keyboard("writing");
   await view("voting", { prompt, options }, ["vote-now"], { own: lies[7] });
   if (tv)
     await view(
