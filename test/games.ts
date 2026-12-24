@@ -74,7 +74,9 @@ async function game(size: number, full: boolean, ios: boolean) {
       serial = room.serial;
     const active = phones.filter((_, i) => !disconnectedIds.has(i));
     const sync = async (p: Page) =>
-      p.locator('[data-phase="' + phase + '"]').waitFor({ timeout: 6000 });
+      p
+        .locator('[data-phase="' + phase + '"][data-serial="' + serial + '"]')
+        .waitFor({ timeout: 6000 });
     await Promise.all([tv, ...active].map(sync));
     if (phase === "story") {
       await lead.locator("summary").click();

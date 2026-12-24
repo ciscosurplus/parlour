@@ -6,7 +6,8 @@
     "build": "tsc && vite build src --outDir ../dist --emptyOutDir",
     "start": "node src/server.ts",
     "test": "node --test test/*.test.ts",
-    "games": "node test/games.ts"
+    "games": "node test/games.ts",
+    "audio": "node test/audio.ts && node test/catalogue.ts"
   },
   "dependencies": {
     "qrcode": "^1.5.4",

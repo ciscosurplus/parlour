@@ -19,6 +19,8 @@ npm test
 npx playwright install chromium webkit
 npm run build
 npm run games
+npm run audio
+python3 -B tools/voice/validate.py
 docker build -t parlour .
 docker run --rm -p 3000:3000 parlour
 ```
@@ -27,9 +29,17 @@ The browser suite opens a loopback server on a random port and writes screenshot
 
 ## Episode integration
 
-With no `content/` directory the server reads demo data in `test/fixtures/`. The demo URLs are placeholders. Add all five JSON arrays together as specified in BRIEF.md. Startup checks the fields, globally unique IDs, fixed lines, decoys and minimum Full-game counts. Keep the fixtures available for the fixed line list and type definitions. The server exposes only compiled assets and the public media paths. Rebuild after changing client code. Theme integration is a separate pass.
+The server loads all five JSON arrays from `content/`. Startup checks the fields, globally unique IDs, fixed lines, decoys and minimum Full-game counts. Production and Docker use no fixture fallback. The server exposes only compiled assets and the public media paths. Rebuild after changing client code.
 
-Add the nine scene WebPs, Figgis and all suspect portraits and thumbnails under `public/art/`. Missing portraits use initials and text lists the clue traits. Add the M4As and duration manifest under `public/voice/` using the exact line or question ID as the filename. The stage decodes audio locally. Its queue allows the declared duration plus 300 ms per clip with a 15-second duration ceiling. The server reserves the same time plus a small scheduling margin. Missing clips fall back to captions. Leader skip overrides the schedule. Recheck game lengths with final voice durations.
+The TV decodes the local M4As with Web Audio. Timing comes from `public/voice/manifest.json`. The server holds each screen for the declared clip durations plus 850 ms per line, capped at 15 seconds of speech per clip. The TV preloads the current queue, dips the music under speech and seeks to the current line on refresh. A missing or slow file falls back to captions after 650 ms. Leader skip cancels queued voices and caption changes. Reading a Wild Guess question has its own screen before the 35-second input window.
+
+`npm run audio` checks a Full game in Chromium with real-time voice playback and shortened silent intervals. It also plays the entire catalogue sequentially at 8× speed. The voice validator needs FFmpeg and ffprobe on PATH. If a joke is recorded again, update its cue in `src/data.ts` to the end of the break between the two parts. To locate that break run
+
+```sh
+ffmpeg -i public/voice/joke-01.m4a -af silencedetect=n=-40dB:d=0.54 -f null -
+```
+
+The opening is cued by the recordings. During story-1 the lights go out at 10.24 seconds so the empty dish appears on “vanished” around 10.61. Story-2 shows snow and story-3 shows the current cast. The portraits, Figgis and nine scene WebPs belong under `public/art/`. Missing portraits use initials.
 
 ## Rules where the brief leaves a choice
 

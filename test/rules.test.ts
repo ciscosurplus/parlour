@@ -207,6 +207,85 @@ test("replay uses unseen questions before recycling", () => {
   r.start(false);
   go("question");
   assert(!used.has(r.lines[0]));
-  go("number-question");
+  go("number-reading");
   assert(!used.has(r.lines[0]));
+});
+test("lie authors and fooled voters appear individually before the silent truth", () => {
+  const { r, go, answer } = setup();
+  go("writing");
+  answer(0, "Copper");
+  answer(1, "Copper");
+  answer(2, "Tin");
+  go("voting");
+  answer(2, r.data.options.indexOf("Copper"));
+  answer(0, r.data.options.indexOf("Tin"));
+  const shown: string[] = [];
+  r.next();
+  while (r.phase === "lie-reveal") {
+    shown.push(r.data.lie);
+    assert.equal(r.data.answer, undefined);
+    assert.equal(r.end - r.started, 5000);
+    assert.deepEqual(
+      r.players.map((p) => p.score),
+      [0, 0, 0],
+    );
+    if (r.data.lie === "Copper") {
+      assert.deepEqual(r.data.authors, [0, 1]);
+      assert.deepEqual(r.data.fooled, [2]);
+    }
+    r.next();
+  }
+  assert.equal(shown.length, 3);
+  assert(shown.includes("Copper") && shown.includes("Tin"));
+  assert.equal(r.phase, "truth-intro");
+  r.next();
+  assert.equal(r.phase, "truth-reveal");
+  assert.deepEqual(r.lines, []);
+  assert.deepEqual(
+    r.players.map((p) => p.score),
+    [500, 500, 500],
+  );
+});
+test("all 20 cracker jokes play before the first repeat", () => {
+  const { r } = setup();
+  const used = new Set<string>();
+  for (let i = 0; i < 10; i++) {
+    if (i) r.start(false);
+    while (r.steps.length) {
+      const prev = r.phase;
+      r.next();
+      if (r.phase === "joke") {
+        assert.equal(prev, "scores");
+        assert(r.round < 3);
+        assert(!used.has(r.lines[0]));
+        used.add(r.lines[0]);
+      }
+    }
+  }
+  assert.equal(used.size, 20);
+});
+test("reading and warning cues respect each answer window", () => {
+  const { r, messages } = setup();
+  while (r.steps.length) {
+    r.next();
+    if (r.phase === "drawing") assert.equal(r.end - r.started, 75000);
+    if (r.phase === "number-reading" || r.phase === "question")
+      assert(!r.can(r.players[0]));
+    if (r.phase === "number-question") {
+      assert.equal(r.end - r.started, 35000);
+      assert.deepEqual(r.lines, []);
+    }
+    if (r.phase === "number-reveal") {
+      assert.deepEqual(r.lines, []);
+      assert.equal(r.end - r.started, 6000);
+    }
+    if (r.live.some((p) => r.can(p))) {
+      r.tick(r.end - 9999);
+      r.tick(r.end - 9800);
+    }
+  }
+  assert.deepEqual(
+    messages[0].filter((x) => x.warning).map((x) => x.round),
+    [1, 2, 3],
+  );
 });
