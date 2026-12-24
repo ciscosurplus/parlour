@@ -124,6 +124,8 @@ test("serialised per-client frames hide roles, other tokens, private work and ou
       assert.equal(m.answers, undefined);
       assert.equal(m.data.guesses !== undefined, m.phase === "number-reveal");
       if (!m.phase.endsWith("reveal")) assert.equal(m.data.answer, undefined);
+      if (m.phase === "drawing-guess") assert.equal(m.data.artist, undefined);
+      if (m.phase === "drawing-reveal") assert(Number.isInteger(m.data.artist));
       if (m.phase === "drawing") assert.equal(m.own, titles.get(m.me));
       if (m.phase === "drumroll")
         assert(m.players.every((p: any) => p.score === undefined));

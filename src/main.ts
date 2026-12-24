@@ -2,7 +2,7 @@ import "../design/theme.css";
 import "./style.css";
 import { main, box, button, tag } from "./ui.ts";
 import { stage, doors } from "./stage.ts";
-import { phone, join, pick, reconnecting } from "./phone.ts";
+import { phone, join, pick, reconnecting, refreshControls } from "./phone.ts";
 import { unlock, cancelVoice, fx, speak } from "./music.ts";
 const tv = location.pathname === "/tv",
   key = tv ? "stage" : "seat";
@@ -16,6 +16,10 @@ let state: any,
 let code = location.pathname.split("/")[2]?.toUpperCase() || "",
   name = "";
 function send(type: string, data = {}) {
+  if (socket.readyState === WebSocket.CLOSED && !state) {
+    connect(() => send(type, data));
+    return;
+  }
   if (socket.readyState === 1)
     socket.send(JSON.stringify({ type, serial: state?.serial, ...data }));
 }
@@ -31,18 +35,19 @@ function entry(error = "") {
     error,
   );
 }
-function connect() {
+function restore() {
+  const saved = JSON.parse(localStorage.getItem(key) || "null");
+  if (saved && (!code || saved.code === code)) send("resume", saved);
+  else if (tv) send("create");
+  else entry();
+}
+function connect(onOpen: () => void = restore) {
   const ws = (socket = new WebSocket(
     (location.protocol === "https:" ? "wss://" : "ws://") +
       location.host +
       "/socket",
   ));
-  ws.onopen = () => {
-    const saved = JSON.parse(localStorage.getItem(key) || "null");
-    if (saved && (!code || saved.code === code)) send("resume", saved);
-    else if (tv) send("create");
-    else entry();
-  };
+  ws.onopen = onOpen;
   ws.onmessage = (e) => {
     const v = JSON.parse(e.data);
     if (v.error) {
@@ -52,7 +57,7 @@ function connect() {
         main.replaceChildren();
         const c = box(main, "tv-doors");
         const p = box(c, "tv-doors__plaque", v.error);
-        button(p, "Try again", () => send("create"));
+        button(p, "Try again", restore);
       } else entry(v.error);
       return;
     }
@@ -90,13 +95,14 @@ function connect() {
         ].includes(phase)
       )
         return;
-    } else if (
-      !fresh &&
-      phase !== "lobby" &&
-      v.can === previous.can &&
-      v.leader === previous.leader
-    )
+    } else if (!fresh && phase !== "lobby" && v.can === previous.can) {
+      if (phase !== "podium") refreshControls(v, send);
+      else if (v.leader !== previous.leader) {
+        main.replaceChildren();
+        phone(v, phase, send);
+      }
       return;
+    }
     document.body.append(captions);
     main.replaceChildren();
     main.dataset.phase = phase;
@@ -110,10 +116,27 @@ function connect() {
     tick();
   };
   ws.onclose = (e) => {
+    if (socket !== ws) return;
+    // Retain a half-filled join form or suspect picker until the next action.
+    if (e.code === 4009 && !state) return;
     if (tv) cancelVoice();
     state = null;
     document.body.append(captions);
     main.replaceChildren();
+    if (e.code === 4011) {
+      localStorage.removeItem(key);
+      const p = tv
+        ? box(box(main, "tv-doors"), "tv-doors__plaque")
+        : box(main, "paper-card panel");
+      tag(
+        p,
+        "h1",
+        tv ? "tv-title tv-title--md" : "phone-heading",
+        "This room closed because of a game error. Please start a new room.",
+      );
+      button(p, "Return", () => location.assign(tv ? "/tv" : "/"));
+      return;
+    }
     if (e.code === 4001 || e.code === 4002) {
       if (e.code === 4001) localStorage.removeItem(key);
       const p = box(

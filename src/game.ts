@@ -79,11 +79,11 @@ export class Room {
     return a.slice(0, count);
   }
   start(full: boolean) {
-    this.players = this.live;
+    this.players = this.players.filter((p) => !p.removed);
     this.full = full;
     this.warned = 0;
     this.possible = this.players.map((p) => p.id);
-    this.thief = choose(this.possible);
+    this.thief = choose(this.live.map((p) => p.id));
     this.clues = [];
     this.clueIds = [];
     this.peeked.clear();
@@ -434,7 +434,7 @@ export class Room {
       )
         return this.start(m.full === true);
       if (m.type === "again" && this.phase === "podium") {
-        this.players = this.live;
+        this.players = this.players.filter((p) => !p.removed);
         this.phase = "lobby";
         this.art.clear();
         this.result = {};
@@ -540,6 +540,7 @@ export class Room {
     if (p.ws.bufferedAmount > 256000) return p.ws.terminate();
     const tv = p === this.tv;
     const data = this.paused ? {} : { ...this.data };
+    if (this.phase === "drawing-guess") delete data.artist;
 
     p.ws.send(
       JSON.stringify({

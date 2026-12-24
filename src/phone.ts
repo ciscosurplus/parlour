@@ -268,6 +268,16 @@ function slider(body: HTMLElement, d: any, answer: (n: number) => void) {
     );
   }
 }
+export function refreshControls(s: any, send: Send) {
+  const header = main.querySelector<HTMLElement>(".phone-header");
+  if (!header) return;
+  const previous = header.querySelector("details");
+  previous?.remove();
+  if (s.me === s.leader) {
+    controls(header, s, send);
+    if (previous?.open) header.querySelector("details")!.open = true;
+  }
+}
 function controls(h: HTMLElement, s: any, send: Send) {
   const tools = tag(h, "details", "controls");
   tag(tools, "summary", "", "Leader");
