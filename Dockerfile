@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && npm prune --omit=dev && mkdir -p public && if [ ! -d content ]; then cp -R test/fixtures content; fi
+RUN npm run build && npm prune --omit=dev
 
 FROM node:24-alpine
 WORKDIR /app
@@ -12,7 +12,6 @@ COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/src ./src
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/test/fixtures ./test/fixtures
 COPY --from=build /app/content ./content
 COPY --from=build /app/public ./public
 USER node

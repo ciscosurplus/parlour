@@ -1,8 +1,9 @@
+import { suspects } from "./rules.ts";
 import { existsSync, readFileSync } from "node:fs";
-import type tales from "../test/fixtures/tall-tales.json";
-import type numbers from "../test/fixtures/numbers.json";
-import type drawings from "../test/fixtures/drawings.json";
-const dir = existsSync("content") ? "content" : "test/fixtures";
+import type tales from "../content/tall-tales.json";
+import type numbers from "../content/numbers.json";
+import type drawings from "../content/drawings.json";
+const dir = "content";
 function read(file: string) {
   try {
     return JSON.parse(readFileSync(file, "utf8"));
@@ -86,15 +87,55 @@ for (const r of load(
   (r) => str(r.text) && (r.spoken === undefined || str(r.spoken)),
 ))
   captions.set(r.id, r.text);
-for (const r of read("test/fixtures/lines.json"))
-  if (!captions.has(r.id)) throw Error("lines.json missing " + r.id);
-for (const r of load(
+const fixed =
+  "welcome secret tales-intro draw-intro numbers-intro ten-seconds times-up write-now vote-now truth nobody-knew everybody-knew draw-now guess-drawing closest exact clue-none-1 accuse accuse-locked drumroll caught escaped winner-tie again goodbye paused".split(
+    " ",
+  );
+for (const n of [1, 2, 3])
+  for (const key of [
+    "lobby",
+    "story",
+    "hush",
+    "spoiled",
+    "clue-intro",
+    "scores",
+  ])
+    fixed.push(key + "-" + n);
+for (const trait of ["hat", "specs", "red", "pet"])
+  for (const v of ["yes", "no"]) fixed.push("clue-" + trait + "-" + v);
+for (const [slug] of suspects) fixed.push("winner-" + slug, "thief-" + slug);
+for (const id of fixed)
+  if (!captions.has(id)) throw Error("lines.json missing " + id);
+export const jokes: { id: string; setup: string; punchline: string }[] = load(
   "jokes",
   "joke-",
-  1,
+  2,
   (r) => str(r.setup) && str(r.punchline),
-))
-  captions.set(r.id, r.setup + " " + r.punchline);
+);
+for (const r of jokes) captions.set(r.id, r.setup);
+// First speech after the 650 ms pause, detected at -40 dB and rounded up.
+const punchAt: Record<string, number> = {
+  "joke-01": 4844,
+  "joke-02": 3840,
+  "joke-03": 3642,
+  "joke-04": 3218,
+  "joke-05": 3427,
+  "joke-06": 3948,
+  "joke-07": 3635,
+  "joke-08": 3707,
+  "joke-09": 3449,
+  "joke-10": 2931,
+  "joke-11": 3822,
+  "joke-12": 3185,
+  "joke-13": 3319,
+  "joke-14": 3632,
+  "joke-15": 3285,
+  "joke-16": 3411,
+  "joke-17": 3156,
+  "joke-18": 4399,
+  "joke-19": 3453,
+  "joke-20": 3488,
+};
 for (const r of tt) captions.set(r.id, r.prompt);
 for (const r of nu) captions.set(r.id, r.question);
 const path = "public/voice/manifest.json";
@@ -112,7 +153,10 @@ for (const [id, r] of Object.entries<any>(voice))
     throw Error(path + " invalid " + id);
 export function line(id: string) {
   return {
+    id,
     text: captions.get(id)!,
+    punchline: jokes.find((j) => j.id === id)?.punchline,
+    punchAt: punchAt[id],
     file: voice[id] ? "/voice/" + id + ".m4a" : undefined,
     ms: Math.min(15000, voice[id]?.ms ?? 2500),
   };

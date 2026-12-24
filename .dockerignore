@@ -2,7 +2,6 @@
 !package*.json
 !src
 !test
-!test/fixtures
 !public
 !content
 !tsconfig.json
