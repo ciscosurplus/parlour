@@ -66,3 +66,18 @@ export const sorted = (a: Guest[]) =>
   a.filter((p) => !p.removed).sort((x, y) => y.score - x.score);
 export const letter = (i: number) => String.fromCharCode(i + 65);
 export const rounds = ["", "Tall Tales", "Sketchy Evidence", "Wild Guess"];
+
+// Keep a name indivisible, including spaces. Fit only unusually wide labels
+// horizontally so the TV type keeps its full height at both resolutions.
+export function nickname(parent: HTMLElement, text: string) {
+  const slot = tag(parent, "span", "nickname");
+  const ink = tag(slot, "span", "", text);
+  const fit = () => {
+    if (!ink.offsetWidth || !slot.clientWidth) return;
+    const scale = Math.min(1, slot.clientWidth / ink.offsetWidth);
+    ink.style.transform = scale < 1 ? "scaleX(" + scale + ")" : "";
+  };
+  const observer = new ResizeObserver(fit);
+  observer.observe(slot);
+  observer.observe(ink);
+}

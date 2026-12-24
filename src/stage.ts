@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import {
   tag,
+  nickname,
   box,
   badge,
   button,
@@ -58,11 +59,10 @@ function roster(
       ).classList.add("suspect-card__corner");
     image(box(row, "suspect-card__media"), p.id, "suspect-card__img", true);
     const info = box(row, "suspect-card__meta");
-    box(
-      info,
-      "suspect-card__nick",
-      p.name ? p.name + (!p.online ? " · Away" : "") : "Available",
-    );
+    const label = box(info, "suspect-card__nick");
+    if (p.name) nickname(label, p.name);
+    else label.textContent = "Available";
+    if (p.name && !p.online) label.append(" · Away");
     box(info, "suspect-card__role", role(p.id));
     if (ready) box(info, "traits", traits(p.id));
   }
@@ -86,7 +86,7 @@ function rail(
     );
     image(row, p.id, cls + "__thumb");
     const info = box(row, "rail-info");
-    box(info, cls + "__name", p.name);
+    nickname(box(info, cls + "__name"), p.name);
     if (secret) box(info, cls + "__sub", ok ? "✓ Peeked" : "Sealed");
     else box(row, "", ok ? "✓" : "···");
   }
@@ -112,16 +112,15 @@ function podium(parent: HTMLElement, guests: Guest[]) {
       n === 1 ? "claret" : "bottle",
     );
     image(row, p.id, "podium-plinth__thumb");
-    title(row, p.name, "md");
+    nickname(title(row, "", "md"), p.name);
     title(row, points(p.score), "lg");
   }
   const rest = box(wrap, "tv-podium-rest");
-  for (const p of all.slice(3))
-    box(
-      rest,
-      "parlour-card placing",
-      rank(all, p) + " · " + p.name + " · " + points(p.score),
-    );
+  for (const p of all.slice(3)) {
+    const card = box(rest, "parlour-card placing");
+    nickname(card, p.name);
+    box(card, "", rank(all, p) + " · " + points(p.score));
+  }
 }
 function scale(parent: HTMLElement, d: any, guests: Guest[]) {
   const panel = box(parent, paper + "tv-scale-card");
@@ -162,8 +161,11 @@ function scale(parent: HTMLElement, d: any, guests: Guest[]) {
   for (const [v, ps] of pins.sort(
     ([a], [b]) => Math.abs(a - d.answer) - Math.abs(b - d.answer),
   ))
-    for (const p of ps)
-      box(results, "guess-result", p.name + " · " + points(v));
+    for (const p of ps) {
+      const cell = box(results, "guess-result");
+      nickname(cell, p.name);
+      cell.append(" · " + points(v));
+    }
 }
 const headings: Record<string, string> = {
   story: "Prologue · The Suspects",
@@ -197,7 +199,13 @@ export function stage(s: any, phase: string, fresh: boolean) {
     r = s.round,
     ready: number[] = s.ready;
   const nick = (id: number) => guests.find((x) => x.id === id)!.name;
-  const names = (ids: number[]) => ids.map(nick).join(", ");
+  function names(parent: HTMLElement, ids: number[]) {
+    parent.classList.add("name-list");
+    ids.forEach((id, i) => {
+      if (i) parent.append(", ");
+      nickname(parent, nick(id));
+    });
+  }
   const scene =
     (
       {
@@ -385,25 +393,27 @@ export function stage(s: any, phase: string, fresh: boolean) {
         (truth ? "parlour-card tv-answer-slip--truth " : paper) +
           "tv-question-card",
       );
-      badge(
+      const authors = badge(
         panel,
         truth
           ? "The genuine truth · +1,000 each"
           : d.authors.length
-            ? "Written by " + names(d.authors)
+            ? "Written by "
             : "A house decoy",
         truth ? "gold" : "claret",
       );
+      if (!truth && d.authors.length) names(authors, d.authors);
       title(panel, truth ? d.answer : d.lie, "xl");
-      box(
+      const fooled = box(
         panel,
         "tv-body",
         truth
           ? d.right + " correct"
           : d.fooled.length
-            ? "Fooled " + names(d.fooled)
+            ? "Fooled "
             : "Nobody fell for it.",
       );
+      if (!truth && d.fooled.length) names(fooled, d.fooled);
       break;
     }
     case "drawing-guess":
@@ -412,13 +422,12 @@ export function stage(s: any, phase: string, fresh: boolean) {
         sheet = box(layout, "evidence-sheet");
       box(sheet, "evidence-sheet__pin");
       box(sheet, "evidence-sheet__canvas").append(pad(d.art));
-      box(
-        sheet,
-        "evidence-sheet__tag",
-        d.answer
-          ? "Drawn by " + nick(d.artist) + " · +" + points(d.right * 250)
-          : "Exhibit " + d.exhibit + " · Artist hidden",
-      );
+      const credit = box(sheet, "evidence-sheet__tag");
+      if (d.answer) {
+        credit.append("Drawn by ");
+        nickname(credit, nick(d.artist));
+        credit.append(" · +" + points(d.right * 250));
+      } else credit.textContent = "Exhibit " + d.exhibit + " · Artist hidden";
       const choices = box(layout, "tv-choice-stack");
       box(
         choices,
@@ -454,7 +463,10 @@ export function stage(s: any, phase: string, fresh: boolean) {
             (phase === "spoiled" && n > 1 ? " suspicion-pin--hot" : ""),
         );
         image(pin, p.id, "suspicion-pin__img", true);
-        box(box(pin, "suspicion-pin__foot"), "suspicion-pin__name", p.name);
+        nickname(
+          box(box(pin, "suspicion-pin__foot"), "suspicion-pin__name"),
+          p.name,
+        );
         if (phase === "spoiled")
           box(
             pin,
@@ -470,7 +482,7 @@ export function stage(s: any, phase: string, fresh: boolean) {
       } else if (d.hit !== undefined) {
         box(dossier, "spoiled-dossier__stamp", "Score spoiled");
         image(dossier, d.hit, "spoiled-dossier__thumb");
-        title(dossier, nick(d.hit), "md");
+        nickname(title(dossier, "", "md"), nick(d.hit));
         box(dossier, "tv-body", "Lost half their round points");
         badge(dossier, "−" + points(d.loss));
       } else title(dossier, "No points spoiled", "md");
@@ -492,7 +504,7 @@ export function stage(s: any, phase: string, fresh: boolean) {
         );
         image(card, p.id, "tv-mini-thumb");
         const text = box(card, "");
-        box(text, "", (keep ? "✓ " : "× ") + p.name);
+        nickname(box(text, "clue-name", keep ? "✓ " : "× "), p.name);
         box(text, "", traits(p.id));
       }
       break;
@@ -509,7 +521,7 @@ export function stage(s: any, phase: string, fresh: boolean) {
         box(row, "tv-score-rank", String(n));
         image(row, p.id, "tv-status-chip__thumb");
         const text = box(row, "");
-        box(text, "tv-label", p.name);
+        nickname(box(text, "tv-label"), p.name);
         box(text, "", role(p.id) + " · +" + points(p.delta));
         box(row, "tv-score-pts", points(p.score));
       }
@@ -538,7 +550,9 @@ export function stage(s: any, phase: string, fresh: boolean) {
         d.caught ? "Caught red-handed!" : "Clean away!",
         "xl",
       ).classList.add("verdict");
-      title(panel, nick(d.thief) + " · " + role(d.thief), "md");
+      const identity = title(panel, "", "md");
+      nickname(identity, nick(d.thief));
+      identity.append(" · " + role(d.thief));
       box(panel, "tv-body", d.right + " correct accusations · +1,500 each");
       if (!d.absent)
         badge(

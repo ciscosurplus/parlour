@@ -1,5 +1,6 @@
 import {
   main,
+  nickname,
   tag,
   box,
   badge,
@@ -33,7 +34,9 @@ function header(t: string, sub = "", portrait?: number) {
     who = box(h, "phone-header__who");
   if (portrait !== undefined) image(who, portrait, "phone-header__thumb");
   const info = box(who, "identity");
-  box(info, "phone-header__title", t);
+  const label = box(info, "phone-header__title");
+  if (portrait !== undefined || sub === "Guest pass") nickname(label, t);
+  else label.textContent = t;
   if (sub) box(info, "phone-header__sub", sub);
   return h;
 }
@@ -95,7 +98,9 @@ function suspect(grid: HTMLElement, id: number, nick: string, fn?: () => void) {
     : box(grid, "phone-suspect-btn");
   image(b, id, "phone-suspect-btn__img");
   const info = box(b, "phone-suspect-btn__info");
-  box(info, "phone-suspect-btn__name", nick || role(id));
+  const label = box(info, "phone-suspect-btn__name");
+  if (nick) nickname(label, nick);
+  else label.textContent = role(id);
   if (nick) box(info, "phone-suspect-btn__meta", role(id));
   box(info, "phone-suspect-btn__meta", traits(id));
   return b;
@@ -277,15 +282,17 @@ function controls(h: HTMLElement, s: any, send: Send) {
     if (!s.paused) button(popup, "Skip", () => send("skip"), "btn btn--paper");
   }
   for (const p of s.players)
-    if (p.id !== s.me && !p.removed)
-      button(
+    if (p.id !== s.me && !p.removed) {
+      const remove = button(
         popup,
-        "Remove " + p.name,
+        "Remove ",
         () => {
           if (confirm("Remove " + p.name + "?")) send("remove", { id: p.id });
         },
         "btn btn--paper",
       );
+      nickname(remove, p.name);
+    }
 }
 export function phone(s: any, phase: string, send: Send) {
   window.onblur = document.onvisibilitychange = null;

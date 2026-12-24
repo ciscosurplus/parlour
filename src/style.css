@@ -809,3 +809,41 @@ body.surface-tv {
   width: 100%;
   text-wrap: balance;
 }
+.nickname {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  vertical-align: bottom;
+  overflow: clip;
+}
+.nickname > span {
+  display: block;
+  width: max-content;
+  transform-origin: left center;
+}
+.tv-stage .tv-secret-tile {
+  grid-template-columns: 5cqw minmax(0, 1fr);
+  gap: 0.7cqw;
+  padding-inline: 0.8cqw;
+}
+.tv-stage .tv-secret-tile__thumb {
+  width: 5cqw;
+  height: 5cqw;
+}
+.tv-stage .tv-secret-tile__name {
+  letter-spacing: -0.025em;
+}
+.tv-stage .name-list,
+.tv-stage .evidence-sheet__tag {
+  display: block;
+}
+.tv-stage .clue-name {
+  display: flex;
+  gap: 0.25em;
+  min-width: 0;
+}
+.tv-stage .tv-score-row > div,
+.tv-stage .suspicion-pin__name {
+  min-width: 0;
+}

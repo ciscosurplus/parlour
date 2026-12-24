@@ -120,11 +120,24 @@ async function render(width: number, height: number) {
         const b = n.getBoundingClientRect(),
           cls = n.className || n.tagName;
         if (
+          !n.classList.contains("nickname") &&
           n.scrollWidth > n.clientWidth + 3 &&
           getComputedStyle(n).display !== "inline" &&
           !["INPUT", "CANVAS", "IMG"].includes(n.tagName)
         )
           bad.add("wide " + cls);
+        if (n.matches(".nickname>span")) {
+          const container = n.parentElement!.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          if (
+            b.width > container.width + 1 ||
+            b.left < container.left - 1 ||
+            b.right > container.right + 1 ||
+            range.getClientRects().length !== 1
+          )
+            bad.add("nickname " + n.textContent);
+        }
         if (
           tv &&
           Array.from(n.childNodes).some(
@@ -149,7 +162,12 @@ async function render(width: number, height: number) {
     );
     if (violations.length) console.log(width, id, violations.join(", "));
     assert(
-      !issues.some((x) => x.startsWith("small ") || x.startsWith("off ")),
+      !issues.some(
+        (x) =>
+          x.startsWith("small ") ||
+          x.startsWith("off ") ||
+          x.startsWith("nickname "),
+      ),
       "TV text at " + id + " " + issues,
     );
 
@@ -266,6 +284,20 @@ async function render(width: number, height: number) {
       "cast",
     );
   }
+  if (tv)
+    await view(
+      "secret",
+      {},
+      ["secret"],
+      {
+        can: false,
+        players: players.map((x, id) => ({
+          ...x,
+          name: id ? "W".repeat(14) : "MincePieBandit",
+        })),
+      },
+      "long-names",
+    );
   await view("secret", {}, ["secret"], { can: false, role: true });
   if (!tv) {
     const seal = p.locator(".envelope__seal");
