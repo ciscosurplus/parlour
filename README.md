@@ -1,73 +1,99 @@
-# Parlour
+# Parlour · The Great Pudding Heist
 
-One Node 24 process serves the TV, phones, local assets and WebSockets. From the repository root run
+One television, **3 to 8 phones** and a butler who spent eleven weeks stirring a pudding. It has vanished. Snow has closed the road to Mistletoe Hall, so one of you took it.
+
+[Open the doors on the TV](https://parlour.ngnc.net/tv) · [Join on a phone](https://parlour.ngnc.net/) · [See the game in pictures](docs/gallery.md)
+
+![The opening screen, with the snowy house at dusk and the gold Open the doors button](docs/screenshots/doors.jpg)
+
+## Have a game
+
+1. Open the TV link in a browser on the big screen. A laptop plugged into the television works too. Press **Open the doors** to enable sound. Mr Figgis speaks on the TV, with captions.
+2. Each guest scans the QR code on the **live TV** or opens the phone link and types the four letters. Choose a nickname and an available portrait. There are no accounts or apps to install.
+3. The first connected guest leads. Once three guests are connected, choose a length and press **Start the Mystery**. The **Leader** menu on that phone pauses, skips or removes a guest.
+4. Hold the wax seal privately and let go to hide your role. One guest is the thief. Everyone plays all three rounds.
+
+| Game | Tall Tales | Sketches | Wild Guesses | 3 guests | 8 guests |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Short | 2 | One each | 2 | 10 min | 11½ min |
+| Full | 4 | One each | 5 | 14 min | 16 min |
+
+These are rounded measurements from browser games using two thirds of each answer timer, from the opening story to the podium. The eight-seat tests include two departures during Wild Guess. Leave a little longer for a roomful of people arguing about the answer.
+
+### Three rounds and a theft
+
+**Tall Tales.** Fill a gap in a true story with a plausible lie. If you accidentally type the truth, your phone quietly asks for another invention. Find the real answer for 1,000 points. Each guest who believes your lie earns you 500.
+
+**Sketchy Evidence.** You have 75 seconds to draw a secret title. No words. Figgis pins the drawings up in a shuffled order. Choose the right title for 500 points. The artist earns 250 per correct guess.
+
+![A Christmas pudding on the run, pinned to the studio wall beside four possible titles](docs/screenshots/sketch.jpg)
+
+**Wild Guess.** Move the slider or tap a step button to choose a number. The three closest places earn 1,000, 600 and 300. An exact guess adds 500. Ties share the higher place, so two firsts are followed by third.
+
+**The Hush** follows each round. Everyone taps another guest. Innocents add to the suspicion board. The thief secretly takes half of someone’s earnings for that round. Figgis gives a clue. Watch the hats, spectacles, red clothing and animals. After the first two scoreboards there is a cracker joke.
+
+**The Accusation.** Each innocent who identifies the thief earns 1,500. Each wrong innocent earns the thief 750. More than half the innocents must be right to catch the thief. The highest score wins the game, even if the pudding gets away. The leader can choose **Play again** to keep the guests and draw unused questions first.
+
+## Running your own copy
+
+The repository is private. The commands assume Git access to it. Choose one route, starting in a directory where you want a new copy.
+
+### Node on macOS or Linux
+
+Install Git and Node.js 24 with npm. No voice software, API credentials or database are needed to play.
 
 ```sh
+git clone https://github.com/ciscosurplus/parlour.git
+cd parlour
+node --version
 npm ci
 npm run build
 npm start
 ```
 
-Open `http://<LAN-address>:3000/tv` on the TV using a hostname or address reachable from all phones. Open the doors, then scan the QR code or visit the same origin on each phone and enter the four letters. Use a separate browser profile per seat. The first connected guest chooses Short or Full once three guests have joined. Tap Leader in the phone header for pause, skip and removal. Short has two Tall Tales and two Wild Guesses and takes about 10–12 minutes. Full has four Tall Tales and five Wild Guesses and takes about 15–18 minutes. Both include a 75-second drawing round. Use the same browser and origin after refreshing. Tap the doors again to unlock TV sound.
+### Docker
 
-The default port is 3000. Set `PORT` to override. The reverse proxy must preserve Host and upgrade `/socket`. For the Cloudflare Tunnel and Traefik deployment, set `TRUST_PROXY=1` only once the origin is reachable exclusively through the trusted ingress. Cloudflare must supply the real `CF-Connecting-IP`. The server ignores X-Forwarded-For. If ingress can be bypassed, clients can forge the Cloudflare header. Without proxy trust or a valid Cloudflare address the socket peer is used. IPv6 addresses share a budget per /64. Use HTTPS for wake lock support. Health is at `/healthz`. Rooms are process-local. Unclaimed lobbies expire after three minutes. Once a player has joined, ten minutes with every screen disconnected ends the room. Timers freeze during a complete outage. Otherwise the idle limit is two hours. Each address may hold three rooms and 40 connections, with global limits of 30 rooms and 1,000 connections. Unseated connections close after two minutes and reconnect on the next join action. Successful seat restorations do not count towards the 100 join attempts per minute. A restart ends them. The only browser persistence is a room code and opaque seat token.
-
-## Build and test
+Install Git and Docker with the daemon running. This route includes Node and builds the client inside the image.
 
 ```sh
-npm test
-npx playwright install chromium webkit
-npm run build
-npm run games
-npm run recovery
-npm run screens
-npm run audio
-python3 -B tools/voice/validate.py
-npm run container
+git clone https://github.com/ciscosurplus/parlour.git
+cd parlour
 docker build -t parlour .
 docker run --rm -p 3000:3000 parlour
 ```
 
-`npm run recovery` checks phone drafts and TV retries in Chromium and WebKit. `npm run container` creates a disposable loopback container, runs request boundary checks and verifies graceful shutdown. The browser suite opens a loopback server on a random port. `npm run screens` uses local example states to capture every screen under `test-results/design/<width>/`. Real games also save snapshots if `SNAP_GAME=1` is set. It advances the server clock to two thirds of each decision timer before submitting through the UI. Other screens use their actual configured deadlines. Timing starts with the story and stops at podium entry. The eight-seat runs disconnect one innocent and the thief in Wild Guess. The three-seat runs keep everyone. All runs reopen the TV, refresh a phone, pause, resume and start another game. WebKit uses a mobile viewport with touch enabled. Drawing strokes use Playwright pointer input. Physical devices and actual TV audio still need a living-room check.
+### Get the phones into the room
 
-## Episode integration
-
-The server loads all five JSON arrays from `content/`. Startup checks the fields, globally unique IDs, fixed lines, decoys and minimum Full-game counts. Production and Docker use no fixture fallback. The server exposes only compiled assets and the public media paths. Rebuild after changing client code.
-
-The TV decodes the local M4As with Web Audio. Timing comes from `public/voice/manifest.json`. The server holds each screen for the declared clip durations plus 850 ms per line, capped at 15 seconds of speech per clip. The TV preloads the current queue, dips the music under speech and seeks to the current line on refresh. A missing or slow file falls back to captions after 650 ms. Leader skip cancels queued voices and caption changes. Reading a Wild Guess question has its own screen before the 35-second input window.
-
-`npm run audio` checks a Full game in Chromium with real-time voice playback and shortened silent intervals. It also plays the entire catalogue sequentially at 8× speed. The voice validator needs FFmpeg and ffprobe on PATH. If a joke is recorded again, update its cue in `src/data.ts` to the end of the break between the two parts. To locate that break run
+Keep the terminal open. Visit [the local TV](http://localhost:3000/tv) for a same-computer check. To play with phones, put the laptop and phones on the same Wi-Fi. Find the laptop’s Wi-Fi address in network settings, or use one of these commands.
 
 ```sh
-ffmpeg -i public/voice/joke-01.m4a -af silencedetect=n=-40dB:d=0.54 -f null -
+# Mac, when Wi-Fi is en0
+ipconfig getifaddr en0
+# Linux, choose the Wi-Fi interface
+ip -4 -brief address
 ```
 
-The opening is cued by the recordings. During story-1 the lights go out at 10.24 seconds so the empty dish appears on “vanished” around 10.61. Story-2 shows snow and story-3 shows the current cast. Vite builds the approved theme from `design/theme.css`. The portraits, Figgis and nine scene WebPs live under `public/art/`. Missing portraits use initials.
+On the TV **replace localhost with the laptop’s Wi-Fi address** in `http://localhost:3000/tv` before opening the doors. The QR code uses that address. Phones can also open the same address without `/tv`. On a phone, localhost means the phone itself. Allow local connections through the laptop firewall on trusted Wi-Fi. No router port forwarding is needed. Press Ctrl+C to stop.
 
-## Rules where the brief leaves a choice
+### Coolify
 
-- Each correct Tall Tales vote earns 1,000. Spelling variants listed in alsoAccept do not become lies. Duplicate lies share one option and each author earns the fooling points. Nobody can vote for their own invention.
-- Number ties use competition ranking. Two guests sharing first leave third as the next place.
-- A disconnect passes leadership to the earliest guest still connected. The original suspect cast stays available for clues and accusation so an absent thief remains a possible answer. Only connected phones hold up input. An absent thief misses sabotage. Removal or more than 60 seconds away at the final vote counts as caught and earns no escape bonus. Disconnected innocents who did not vote are excluded from the majority.
-- Play again keeps all seats except those the leader removed. A guest who was offline at Start can resume mid-game. Only a connected guest can be chosen as thief. Each bank uses unseen items first and refills when exhausted.
+Use [the Coolify guide](docs/hosting.md) for a new private GitHub installation, the existing release commands, media changes, rollback and restart. Run one instance. A restart ends every active game.
 
+| Setting | When to use it |
+| --- | --- |
+| `PORT` | Defaults to 3000. Leave it alone unless another service needs that port. With Docker change the host side of the mapping, for example `-p 8080:3000`. |
+| `TRUST_PROXY` | Leave unset on a laptop, ordinary Docker host or direct public origin. Set to `1` only behind an exclusive trusted Cloudflare path that supplies the visitor address. |
 
-Clues prioritise a trait that reduces the field to at least two candidates. If none is available, Figgis gives an unused shared trait, then a different inconclusive line each time. The gallery narrates the first and last exhibits. Only the TV requests narration, full-size portraits and scene backgrounds.
+## If someone drops out
 
-The Chromium download report includes HTTP transfer bytes and incoming WebSocket payloads through the replay check, including the TV reload. The unique file totals are response body sizes counted once per path. WebKit reports the latter only.
+- Refresh or reopen the same page in the same browser profile. A local seat token restores the guest. A second tab in that profile takes over the seat. Use separate browser profiles when trying several guests on a laptop.
+- Offline guests keep their seats and do not hold up answers. The earliest guest still connected becomes leader. Only a connected guest can be chosen as thief at Start.
+- If the TV disconnects for five seconds during play, the game pauses. Reopen the TV and tap **Open the doors**. On a replacement TV, choose **Rejoin an existing room** and enter the code while the old TV is disconnected.
+- If joining fails, check the address, code and Wi-Fi. Guest networks may block device-to-device connections. After Start, only returning guests can enter. If the TV is silent, check browser audio permissions and reopen the doors. Captions work without audio.
+- Rooms live in memory. An unclaimed lobby expires in three minutes. A claimed room with everyone disconnected lasts ten minutes. The usual idle limit is two hours. A restart or deployment clears all rooms.
 
-## Coolify releases
+## Behind the scenes
 
-Parlour runs as a single instance on the dev context. Leave automatic deployment off. Any deploy or restart ends all current games. Check with the host first. The private source stays in GitHub. As with the other inline Dockerfile apps, packaging happens on the operator’s machine with existing Git access. The helper stages only tracked build inputs and verifies the saved Dockerfile. It never sends Git credentials to the builder.
+[Build an episode, record Figgis and run the tests](docs/workshop.md) · [Original prompts](prompts/README.md) · [Making of](docs/making-of.md) · [Credits and licences](docs/credits.md) · [Current brief](BRIEF.md)
 
-After merging and pushing main, use the existing authenticated Git remote, Python 3 and Coolify CLI context `dev`. The release helper uses Coolify’s POST API because CLI 1.0.3 sends the obsolete GET deploy request.
-
-```sh
-python3 tools/release.py deploy
-coolify --context dev app get jadbg8glytterez3b0pllaa7
-curl -fsSI https://parlour.ngnc.net/healthz
-```
-
-Wait for Coolify to report healthy and compare the X-Parlour-Revision header with the requested commit. To roll back, run `python3 tools/release.py deploy <previous-good-commit>` and repeat the health check. To restart without changing the release, run `python3 tools/release.py restart` and repeat the health check.
-
-The Docker build fetches a checksum-pinned archive of the public media from the running app. It verifies that archive before extraction and keeps it available for later builds. When the public files change or that archive is unavailable, schedule downtime. Run `python3 tools/release.py media-stage`, wait for the temporary media server to be healthy, then run `python3 tools/release.py media-send` followed by `python3 tools/release.py deploy`. For rollback with different media append the same old commit to each of these three commands. The temporary server accepts only the exact public archive matching the preconfigured length and SHA-256, once, in memory. The game image has no upload handler. Only files intended for public download belong under `public/`.
+The browser tests include mobile WebKit and simulated keyboard sizes. **No physical iPhone or living-room TV has been tested. Nobody has listened to the complete voice track from start to finish.** The project has no licence set.

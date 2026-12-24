@@ -1,0 +1,11 @@
+The engine is accepted. Joining it to the art, script and voice will be your next task, once both other workers have reported. Until then, make the opening film. You own `public/film/` and `credits/film.md` for this.
+
+References (read only, another worker is still in that worktree): [art_WORKTREE]/public/art/ , especially figgis.webp, suspects/ and scenes/title.webp and scenes/hall.webp. Match that look: ink line and gouache on cream paper, bottle green, claret, candle yellow.
+
+1. Make three story pictures at 1920x1080 with your built-in image generation on the ChatGPT plan, one for each story line: (1) Mistletoe Hall in deep snow at midday with the road closed, (2) the dining room with the Christmas pudding in glory on a silver dish, (3) the same room and same angle with the dish empty, a few crumbs and one sprig of holly. No lettering. Pictures 2 and 3 must match, so edit 2 to get 3. Save as WebP under 450 KB each: public/film/story-1.webp to story-3.webp.
+
+2. Try Seedance 4.5 draft at 480p through the tools available in Codex, for at most three clips of 5 to 8 seconds: the snowy hall with smoke and falling snow, the lights flickering out over the pudding and coming back to an empty dish, and Figgis lifting an empty silver cloche. Use the pictures as start frames. Before every generation get the tool's own cost quote. Generate only if it says 0, and record the quote, tool, model and settings in credits/film.md. If the quote is anything else, missing or unclear, or the tool needs signing in, do not generate, do not look for another route, and move on. The owner believes this draft mode is free, but the quote decides. Look at frames from every clip and reject any with warped faces, changing objects or stray lettering.
+
+3. Save accepted clips as muted H.264 MP4 with fast start, under 4 MB each. If there are none, the story pictures will be animated in CSS instead (slow push, drifting snow, a candle flicker, and a cut to dark between 2 and 3), with a still version for reduced motion. That fallback must exist either way, because a TV may refuse to autoplay video.
+
+Do not edit the art, content or voice areas. Commit and push on your current branch. Report the quotes you saw, what was made, and file paths.
