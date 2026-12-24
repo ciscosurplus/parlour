@@ -301,3 +301,32 @@ test("reading and warning cues respect each answer window", () => {
     [1, 2, 3],
   );
 });
+test("Full has four tales, five number readings and two narrated exhibits", () => {
+  const { r } = setup();
+  r.steps = [];
+  r.start(true);
+  const phases: string[] = [],
+    spoken: string[] = [],
+    exhibits: number[] = [];
+  while (r.steps.length) {
+    r.next();
+    phases.push(r.phase);
+    spoken.push(...r.lines);
+    if (r.phase === "drawing-reveal" && r.lines.includes("truth"))
+      exhibits.push(r.data.exhibit);
+  }
+  assert.equal(phases.filter((x) => x === "question").length, 4);
+  assert.equal(phases.filter((x) => x === "number-reading").length, 5);
+  assert.equal(spoken.filter((x) => x === "guess-drawing").length, 2);
+  assert.deepEqual(exhibits, [1, 3]);
+});
+test("joint champions receive the tie line and the same place", () => {
+  for (const count of [2, 3]) {
+    const { r, go } = setup();
+    go("thief-reveal");
+    r.players.forEach((p, i) => (p.score = i < count ? 5000 : 4500));
+    r.next();
+    assert.equal(r.data.winners.length, count);
+    assert.equal(r.lines[0], "winner-tie");
+  }
+});
