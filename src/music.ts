@@ -73,45 +73,101 @@ export function fx(id: string) {
     ),
   );
 }
+type Cue = {
+  id: string;
+  ms: number;
+  file?: string;
+  text: string;
+  punchline?: string;
+  punchAt?: number;
+};
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+async function decode(l: Cue) {
+  if (!l.file) return;
+  try {
+    const res = await fetch(l.file);
+    if (res.ok) return await ctx.decodeAudioData(await res.arrayBuffer());
+  } catch {
+    /* Captions and the server clock still run. */
+  }
+}
+export function cancelVoice() {
+  epoch++;
+  voice?.stop();
+  voice = undefined;
+  caption().textContent = "";
+  if (bus) bus.gain.value = 1;
+}
 export async function speak(
   next: string,
-  lines: { ms: number; file?: string; text: string }[],
+  lines: Cue[],
+  elapsed = 0,
+  shot?: (n: number) => void,
 ) {
-  const key = ++epoch;
-  voice?.stop();
-  caption().textContent = "";
+  cancelVoice();
+  const key = epoch;
   phase = next;
   index = 0;
-  bus.gain.value = 0.18;
-  for (const l of lines) {
+  const buffers = lines.map(decode);
+  const start = performance.now() - elapsed;
+  let at = 0;
+  for (const [i, l] of lines.entries()) {
+    const due = start + at;
+    at += l.ms + 350;
+    if (i + 1 < lines.length && performance.now() >= start + at) continue;
+    if (performance.now() < due) await sleep(due - performance.now());
+    if (key !== epoch) return;
+    const buffer = await Promise.race([buffers[i], sleep(650)]);
+    if (key !== epoch) return;
+    // Rejoin the running line after a refresh. Ordinary transitions start
+    // at sample zero so decoding time cannot swallow the first syllable.
+    const offset =
+      elapsed > at - l.ms - 350 + 120
+        ? Math.max(0, performance.now() - due)
+        : 0;
+    const show = (ms: number, fn: () => void) => {
+      if (offset >= ms) fn();
+      else
+        setTimeout(() => {
+          if (key === epoch) fn();
+        }, ms - offset);
+    };
     caption().textContent = l.text;
+    if (l.id === "story-1") {
+      caption().textContent = l.text.replace(/has vanished[.]$/, "…");
+      shot?.(2);
+      show(10240, () => shot?.(3));
+      show(10610, () => (caption().textContent = l.text));
+    } else if (l.id === "story-2") shot?.(1);
+    else if (l.id === "story-3") shot?.(0);
+    if (l.punchline)
+      show((l.punchAt ?? l.ms) + 80, () => {
+        caption().textContent = l.punchline!;
+        const punch = document.querySelector("#punchline");
+        if (punch) punch.textContent = l.punchline!;
+      });
+    if (!buffer || offset >= buffer.duration * 1000) continue;
+    bus.gain.value = 0.18;
+    const source = ctx.createBufferSource();
+    voice = source;
+    source.buffer = buffer;
+    source.connect(ctx.destination);
     await new Promise<void>((resolve) => {
-      const fallback = () => setTimeout(resolve, Math.min(l.ms, 2500));
-      if (!l.file) return fallback();
-      let expired = false;
-      const timer = setTimeout(() => {
-        expired = true;
+      const cap = setTimeout(
+        () => {
+          source.stop();
+          resolve();
+        },
+        l.ms - offset + 300,
+      );
+      source.onended = () => {
+        clearTimeout(cap);
         resolve();
-      }, l.ms + 300);
-      fetch(l.file)
-        .then((r) => r.arrayBuffer())
-        .then((bytes) => ctx.decodeAudioData(bytes))
-        .then((buffer) => {
-          if (expired || key !== epoch) return;
-          const source = ctx.createBufferSource();
-          source.buffer = buffer;
-          source.connect(ctx.destination);
-          source.onended = () => {
-            clearTimeout(timer);
-            resolve();
-          };
-          voice = source;
-          source.start();
-        })
-        .catch(fallback);
+      };
+      source.start(0, offset / 1000);
     });
     if (key !== epoch) return;
-    voice?.stop();
+    voice = undefined;
+    bus.gain.value = 1;
   }
-  bus.gain.value = 1;
 }

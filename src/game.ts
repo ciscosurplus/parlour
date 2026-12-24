@@ -1,6 +1,6 @@
 import { randomBytes, randomInt } from "node:crypto";
 import type { WebSocket } from "ws";
-import { tt, dr, nu, line } from "./data.ts";
+import { tt, dr, nu, line, jokes } from "./data.ts";
 import { suspects, shuffle, clue, numberScore, verdict } from "./rules.ts";
 export const token = () => randomBytes(24).toString("hex");
 export const choose = (players: number[]) => players[randomInt(players.length)];
@@ -41,6 +41,10 @@ export class Room {
   steps: Step[] = [];
   end = 0;
   earliest = 0;
+  started = Date.now();
+  warned = 0;
+  lobbyIndex = 0;
+
   paused = 0;
   lines = ["welcome"];
   data: Record<string, any> = {};
@@ -63,6 +67,7 @@ export class Room {
   start(full: boolean) {
     this.players = this.live;
     this.full = full;
+    this.warned = 0;
     this.possible = this.players.map((p) => p.id);
     this.thief = choose(this.possible);
     this.clues = [];
@@ -104,12 +109,19 @@ export class Room {
         this.clues.push(line(id).text);
       });
       add("scores", 8, ["scores-" + n]);
+      if (n < 3)
+        add("joke", 1, [], () => {
+          const [j] = this.deck(jokes, 1);
+          this.future.add(j.id);
+          this.lines = [j.id];
+        });
     };
     add("story", 12, ["story-1", "story-2", "story-3"]);
     add("secret", 16, ["secret"]);
     intro(1, "tales");
     for (const q of this.deck(tt, full ? 3 : 2)) {
       const { prompt, answer } = q;
+      let finalVotes = new Map<number, number>();
       let lies = new Map<number, string>(),
         options: string[] = [];
       add("question", 6, [q.id], () => {
@@ -135,10 +147,39 @@ export class Room {
         options = shuffle([...choices.values()]);
         this.prompts = lies;
         this.data = { prompt, options };
+        // Snapshot votes before clearing the first reveal. Keep the scores
+        // unchanged until the last lie is out so they cannot identify truth.
+        const votes = new Map<number, number>();
+        const reveals: Step[] = options
+          .filter((s) => s !== answer)
+          .map((lie, i) => ({
+            phase: "lie-reveal",
+            seconds: 5,
+            lines: [],
+            enter: () => {
+              if (!i) for (const [id, v] of this.answers) votes.set(id, +v);
+              const authors = [...lies]
+                .filter(([, s]) => s === lie)
+                .map(([id]) => id);
+              const fooled = [...votes]
+                .filter(([, v]) => options[v] === lie)
+                .map(([id]) => id);
+              this.data = { lie, authors, fooled, prompt };
+            },
+          }));
+        this.steps.unshift(...reveals, {
+          phase: "truth-intro",
+          seconds: 1,
+          lines: ["truth"],
+          enter: () => {
+            this.data = { prompt };
+          },
+        });
+        finalVotes = votes;
       });
-      add("truth-reveal", 8, ["truth"], () => {
+      add("truth-reveal", 6, [], () => {
         let right = 0;
-        for (const [id, i] of this.answers) {
+        for (const [id, i] of finalVotes) {
           if (options[+i] === answer) {
             this.award(id, 1000);
             right++;
@@ -146,13 +187,6 @@ export class Room {
             for (const [author, s] of lies)
               if (s === options[+i]) this.award(author, 500);
         }
-        this.lines = [
-          right === 0
-            ? "nobody-knew"
-            : right === this.players.length
-              ? "everybody-knew"
-              : "truth",
-        ];
         this.data = { prompt, answer, right };
       });
     }
@@ -166,10 +200,11 @@ export class Room {
         this.future.add(drawings[i].id);
       });
     });
+    add("guess-intro", 1, ["guess-drawing"]);
     for (const [i, { id: artist }] of this.players.entries()) {
       const { title, decoys } = drawings[i],
         options = shuffle([title, ...decoys]);
-      add("drawing-guess", 18, ["guess-drawing"], () => {
+      add("drawing-guess", 18, [], () => {
         this.data = { artist, options, art: this.art.get(artist) };
       });
       add("drawing-reveal", 6, ["truth"], () => {
@@ -187,15 +222,18 @@ export class Room {
     intro(3, "numbers");
     for (const q of this.deck(nu, full ? 4 : 2)) {
       const { question: prompt, min, max, unit, step, answer, reveal } = q;
-      add("number-question", 35, [q.id], () => {
+      add("number-reading", 1, [q.id], () => {
         this.future.add(q.id);
+        this.data = { prompt, unit };
+      });
+      add("number-question", 35, [], () => {
         this.data = { prompt, min, max, unit, step };
       });
-      add("number-reveal", 9, ["closest"], () => {
+      add("number-reveal", 6, [], () => {
         const guesses = [...this.answers.values()].map(Number);
         for (const [id, v] of this.answers)
           this.award(id, numberScore(+v, guesses, answer));
-        if (guesses.includes(answer)) this.lines = ["exact"];
+
         this.data = {
           prompt,
           answer,
@@ -273,8 +311,11 @@ export class Room {
     step.enter?.();
     this.answers.clear();
     const now = Date.now();
+    this.started = now;
     this.earliest =
-      now + this.lines.reduce((n, id) => n + line(id).ms + 350, 0);
+      now +
+      this.lines.reduce((n, id) => n + line(id).ms + 850, 0) +
+      (this.phase === "joke" ? 1400 : 0);
     this.end = step.seconds
       ? Math.max(now + step.seconds * 1000, this.earliest)
       : 0;
@@ -297,6 +338,31 @@ export class Room {
     );
   }
   tick(now = Date.now()) {
+    if (
+      !this.paused &&
+      this.end - now <= 10000 &&
+      this.end - now > 9000 &&
+      this.round > this.warned &&
+      this.phase !== "accusation" &&
+      this.live.some((p) => this.can(p))
+    ) {
+      this.warned = this.round;
+      this.earliest = Math.max(
+        this.earliest,
+        now + line("ten-seconds").ms + 850,
+      );
+      this.send(this.tv, true);
+    }
+    if (
+      this.phase === "lobby" &&
+      now - this.started >= 25000 &&
+      this.lobbyIndex < 3
+    ) {
+      this.started = now;
+      this.lines = ["lobby-" + ++this.lobbyIndex];
+      this.serial++;
+      this.broadcast();
+    }
     if (
       !this.paused &&
       this.end &&
@@ -323,6 +389,8 @@ export class Room {
         this.result = {};
         this.thief = -1;
         this.serial++;
+        this.lobbyIndex = 0;
+        this.started = Date.now();
         this.lines = ["welcome"];
         this.round = 0;
         this.data = {};
@@ -349,6 +417,7 @@ export class Room {
       if (this.end && m.type === "pause") {
         const now = Date.now();
         if (this.paused) {
+          this.started += now - this.paused;
           this.end += now - this.paused;
           this.earliest += now - this.paused;
           this.paused = 0;
@@ -413,7 +482,7 @@ export class Room {
     this.send(this.tv);
     this.tick();
   }
-  send(p: Seat) {
+  send(p: Seat, warning = false) {
     if (!p.ws || p.ws.readyState !== 1) return;
     if (p.ws.bufferedAmount > 256000) return p.ws.terminate();
     const tv = p === this.tv;
@@ -441,13 +510,11 @@ export class Room {
           score: this.phase === "drumroll" ? undefined : x.score,
         })),
         data,
-        lines: this.paused ? [line("paused")] : this.lines.map(line),
-        warning:
-          tv &&
-          this.live.some((x) => this.can(x)) &&
-          this.earliest < this.end - 10000
-            ? line("ten-seconds")
-            : undefined,
+        lines: this.paused
+          ? [line("paused")]
+          : this.lines.map(line).map((l) => (tv ? l : { text: l.text })),
+        elapsed: this.paused ? 0 : Math.max(0, Date.now() - this.started),
+        warning: warning ? line("ten-seconds") : undefined,
         clues: this.clues,
         suspicions: this.suspicions,
         count: tv ? this.answers.size : undefined,

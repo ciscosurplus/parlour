@@ -1,6 +1,6 @@
 import QRCode from "qrcode";
 import { suspects } from "./rules.ts";
-import { fx, unlock, speak } from "./music.ts";
+import { cancelVoice, fx, unlock, speak } from "./music.ts";
 import { pad } from "./pad.ts";
 import "./style.css";
 const tv = location.pathname === "/tv",
@@ -167,6 +167,14 @@ function connect() {
       state.can === v.can &&
       state.leader === v.leader;
     if (tv && same && state.count < v.count) fx("tap");
+    // Keep the current film and live punchline mounted through seat changes.
+    if (
+      tv &&
+      ["story", "joke"].includes(v.phase) &&
+      state?.serial === v.serial &&
+      state.paused === v.paused
+    )
+      return;
     state = v;
     deadline = Date.now() + v.remaining;
     if (
@@ -179,6 +187,7 @@ function connect() {
     render();
   };
   ws.onclose = (e) => {
+    if (tv) cancelVoice();
     state = null;
     last = "";
     main.replaceChildren();
@@ -204,6 +213,11 @@ const titles: Record<string, string> = {
   question: "Tall Tales",
   writing: "Invent an answer",
   voting: "Find the truth",
+  "lie-reveal": "A tall tale",
+  "truth-intro": "And the truth…",
+  "guess-intro": "Name the picture",
+  "number-reading": "Wild Guess",
+  joke: "A Christmas cracker",
   "truth-reveal": "The truth",
   drawing: "Sketchy Evidence",
   "drawing-guess": "Pick the title",
@@ -243,11 +257,17 @@ function render() {
   }
   main.replaceChildren();
   main.dataset.phase = phase;
+  main.dataset.serial = String(serial);
   const header = el(
     "header",
     round ? "Round " + round + " · " + rounds[round] : "Parlour",
   );
-  if (state.remaining && !paused) el("time", "", header);
+  if (
+    state.remaining &&
+    !paused &&
+    !["number-reading", "joke", "truth-intro", "guess-intro"].includes(phase)
+  )
+    el("time", "", header);
   if (tv) {
     if (previous < players().length) fx("join");
     previous = players().length;
@@ -275,7 +295,25 @@ function render() {
             ? "reveal"
             : phase,
       );
-      void speak(phase, lines);
+      if (phase === "story") {
+        main.replaceChildren();
+        const film = el("section");
+        film.className = "opening-film";
+        film.dataset.shot = "2";
+        for (let i = 0; i < 3; i++) el("div", "", film);
+        const cast = el("section");
+        cast.hidden = true;
+        el("h1", "The suspects", cast);
+        const grid = el("div", "", cast);
+        for (const p of players()) card(p.id, who(p.id), grid);
+        void speak(phase, lines, state.elapsed, (n) => {
+          film.hidden = !n;
+          cast.hidden = !!n;
+          film.dataset.shot = String(n);
+        });
+        return;
+      }
+      void speak(phase, lines, state.elapsed);
     }
   }
 
@@ -310,7 +348,30 @@ function render() {
       if (!enough) el("p", "At least three guests, please.");
     } else el("p", "Waiting for the leader to start.");
   }
-  if (tv && phase === "story") el("h2", "An hour before Christmas lunch");
+  if (phase === "joke") {
+    if (tv) {
+      const cracker = el("section");
+      cracker.className = "cracker";
+      el("span", "", cracker);
+      el("span", "", cracker);
+      el("h2", lines[0].text);
+      el("h2").id = "punchline";
+    } else el("p", "Listen to Mr Figgis.");
+  }
+  if (d.prompt) el("h2", d.prompt);
+  if (phase === "lie-reveal") {
+    const names = (ids: number[]) =>
+      ids.map((id) => players().find((x) => x.id === id)!.name).join(", ");
+    el("h2", d.lie);
+    el(
+      "p",
+      d.authors.length ? "Written by " + names(d.authors) : "A house decoy",
+    );
+    el(
+      "p",
+      d.fooled.length ? "Fooled " + names(d.fooled) : "Nobody fell for it.",
+    );
+  }
   if (tv && phase === "round-intro")
     el(
       "h2",
@@ -323,8 +384,8 @@ function render() {
             "Closest answer · 1,000 points",
           ][round],
     );
-  if (d.prompt) el("h2", d.prompt);
-  if (!tv && (phase === "story" || phase === "round-intro"))
+  if (!tv && phase === "story") el("p", "Watch the story on the TV.");
+  if (!tv && phase === "round-intro")
     el("p", lines.map((l: any) => l.text).join(" "));
   if (phase === "secret") {
     if (tv) el("h2", "Check your envelopes in private.");
@@ -364,7 +425,10 @@ function render() {
       el(
         "p",
         Object.entries(d.guesses)
-          .map(([id, n]) => players().find((p) => p.id === +id)!.name + " " + n)
+          .map(
+            ([id, n]) =>
+              players().find((p) => p.id === +id)!.name + " guessed " + n,
+          )
           .join(" · "),
       );
   }
@@ -470,7 +534,7 @@ function tick() {
   if (!time) return;
   const n = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   time.textContent = n + "s";
-  if (tv && n === 10 && !ten && state.warning) {
+  if (tv && !ten && state.warning) {
     ten = true;
     fx("ten");
     void speak(state.phase, [state.warning]);
@@ -485,6 +549,9 @@ document.addEventListener("visibilitychange", () => {
     void navigator.wakeLock?.request("screen").catch(() => {});
 });
 if (tv) {
+  const filmStyle = el("link", "", document.head);
+  filmStyle.rel = "stylesheet";
+  filmStyle.href = "/film/story.css";
   picture("scenes/title", main);
   el("h1", "The Great Pudding Heist");
   button("Open the doors", () => {

@@ -19,7 +19,7 @@ export const server = createServer((req, res) => {
   }
   const file = /^\/(tv|j\/[A-Za-z]{4})?$/.test(path)
     ? "dist/index.html"
-    : /^\/(assets|voice|art|fonts|audio)\/[\w/-]+\.\w+$/.test(path)
+    : /^\/(assets|voice|art|fonts|audio|film)\/[\w/-]+\.\w+$/.test(path)
       ? (path.startsWith("/assets/") ? "dist" : "public") + path
       : "";
   const mime: Record<string, string> = {
