@@ -254,6 +254,7 @@ button, input, textarea {
   align-items: center;
   justify-content: center;
   gap: 12px;
+  width: 100%;
   color: var(--candle-500);
   margin: 0 auto;
 }
@@ -578,6 +579,8 @@ body.surface-tv .tv-stage {
 
 /* --- TV Screen 1: DOORS (Title Screen) --- */
 .tv-doors {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: center;
@@ -699,7 +702,7 @@ body.surface-tv .tv-stage {
   object-position: center 16%;
 }
 .suspect-card__meta {
-  padding: calc(0.55 * var(--u)) calc(0.75 * var(--u));
+  padding: calc(0.5 * var(--u)) calc(0.55 * var(--u));
   background: var(--cream-100);
   border-top: 2px solid var(--ink-900);
   display: flex;
@@ -713,7 +716,8 @@ body.surface-tv .tv-stage {
 .suspect-card__nick {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: calc(1.68 * var(--u)); /* 32.25px @ 1080p */
+  font-size: calc(1.67 * var(--u)); /* 32.06px @ 1080p */
+  letter-spacing: -0.025em;
   line-height: 1.12;
   white-space: nowrap;
   overflow: hidden;
@@ -1093,7 +1097,7 @@ body.surface-tv .tv-stage {
 }
 .tv-scale-track-wrap {
   position: relative;
-  padding: calc(5.8 * var(--u)) calc(1.2 * var(--u)) calc(3.2 * var(--u));
+  padding: calc(8.4 * var(--u)) calc(1.2 * var(--u)) calc(3.2 * var(--u));
 }
 .tv-scale-track {
   position: relative;
@@ -1113,15 +1117,28 @@ body.surface-tv .tv-stage {
 }
 .tv-scale-pin {
   position: absolute;
-  bottom: calc(1.6 * var(--u));
+  bottom: calc(4.2 * var(--u));
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(0.25 * var(--u));
+  gap: calc(0.22 * var(--u));
+}
+.tv-scale-pin::after {
+  content: "";
+  width: 2px;
+  height: calc(3.4 * var(--u));
+  background: var(--walnut-700);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 .tv-scale-pin--low {
-  bottom: calc(0.8 * var(--u));
+  bottom: calc(0.85 * var(--u));
+}
+.tv-scale-pin--low::after {
+  height: calc(0.75 * var(--u));
 }
 .tv-scale-pin__val {
   padding: calc(0.15 * var(--u)) calc(0.55 * var(--u));
@@ -1216,33 +1233,40 @@ body.surface-tv .tv-stage {
 .suspicion-pin__foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(0.4 * var(--u));
+  justify-content: center;
+  padding: calc(0.12 * var(--u)) calc(0.15 * var(--u));
 }
 .suspicion-pin__name {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: calc(1.67 * var(--u));
+  letter-spacing: -0.03em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .suspicion-tally {
-  flex: none;
+  position: absolute;
+  top: calc(0.65 * var(--u));
+  right: calc(0.65 * var(--u));
+  z-index: 3;
+  min-width: calc(2.55 * var(--u));
+  height: calc(2.55 * var(--u));
   display: inline-flex;
   align-items: center;
-  gap: calc(0.25 * var(--u));
-  padding: calc(0.15 * var(--u)) calc(0.55 * var(--u));
+  justify-content: center;
+  padding: 0 calc(0.45 * var(--u));
   background: var(--claret-800);
   color: var(--cream-50);
   border: 2px solid var(--ink-950);
   border-radius: var(--radius-pill);
+  box-shadow: 0 3px 0 rgba(22, 18, 15, 0.45);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 900;
   font-size: calc(1.67 * var(--u));
 }
 .suspicion-tally--zero {
-  background: var(--cream-200);
+  background: var(--cream-100);
   color: var(--ink-700);
 }
 
@@ -1966,6 +1990,38 @@ body.surface-tv .tv-stage {
 }
 .brass-dots span:nth-child(2) { animation-delay: 0.18s; }
 .brass-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@media (max-width: 400px) {
+  .phone-body {
+    padding: 12px;
+    gap: 10px;
+  }
+  .phone-suspect-grid {
+    gap: 8px;
+  }
+  .phone-suspect-btn {
+    padding: 6px 7px;
+    gap: 7px;
+    min-height: 76px;
+  }
+  .phone-suspect-btn__img {
+    width: 46px;
+    height: 46px;
+  }
+  .phone-suspect-btn__name {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 700px) {
+  .draw-canvas-box {
+    max-height: 210px;
+  }
+  .envelope {
+    min-height: 210px;
+    padding: 18px 16px;
+  }
+}
 
 /* ==========================================================================
    7. Keyframes & Reduced Motion
