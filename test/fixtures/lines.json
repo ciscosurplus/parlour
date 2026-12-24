@@ -1,0 +1,274 @@
+[
+  {
+    "id": "welcome",
+    "text": "Welcome to Mistletoe Hall."
+  },
+  {
+    "id": "story-1",
+    "text": "Lunch is in an hour."
+  },
+  {
+    "id": "story-2",
+    "text": "The pudding has vanished."
+  },
+  {
+    "id": "story-3",
+    "text": "Snow blocks the road. The thief is among us."
+  },
+  {
+    "id": "secret",
+    "text": "Hold your envelope in private."
+  },
+  {
+    "id": "tales-intro",
+    "text": "Invent a lie. Find the truth. Fool your friends."
+  },
+  {
+    "id": "draw-intro",
+    "text": "Draw your title. Earn points when others recognise it."
+  },
+  {
+    "id": "numbers-intro",
+    "text": "Closest wins. Exact guesses earn a bonus."
+  },
+  {
+    "id": "write-now",
+    "text": "Invent a convincing answer."
+  },
+  {
+    "id": "vote-now",
+    "text": "Find the truth."
+  },
+  {
+    "id": "draw-now",
+    "text": "Pencils ready."
+  },
+  {
+    "id": "guess-drawing",
+    "text": "Which title fits?"
+  },
+  {
+    "id": "truth",
+    "text": "The truth comes out."
+  },
+  {
+    "id": "closest",
+    "text": "Let us count."
+  },
+  {
+    "id": "exact",
+    "text": "Spot on!"
+  },
+  {
+    "id": "accuse",
+    "text": "Who stole the pudding?"
+  },
+  {
+    "id": "accuse-locked",
+    "text": "The votes are in."
+  },
+  {
+    "id": "drumroll",
+    "text": "Our thief was…"
+  },
+  {
+    "id": "caught",
+    "text": "Caught!"
+  },
+  {
+    "id": "escaped",
+    "text": "The thief escaped!"
+  },
+  {
+    "id": "paused",
+    "text": "Tea break."
+  },
+  {
+    "id": "again",
+    "text": "Another helping?"
+  },
+  {
+    "id": "winner-tie",
+    "text": "A shared victory."
+  },
+  {
+    "id": "clue-none-1",
+    "text": "The trail has gone cold."
+  },
+  {
+    "id": "ten-seconds",
+    "text": "Ten seconds left."
+  },
+  {
+    "id": "times-up",
+    "text": "Time is up."
+  },
+  {
+    "id": "nobody-knew",
+    "text": "Nobody knew!"
+  },
+  {
+    "id": "everybody-knew",
+    "text": "Quite right, everyone."
+  },
+  {
+    "id": "goodbye",
+    "text": "Goodbye."
+  },
+  {
+    "id": "hush-1",
+    "text": "Choose in secret."
+  },
+  {
+    "id": "spoiled-1",
+    "text": "A score has been spoiled."
+  },
+  {
+    "id": "clue-intro-1",
+    "text": "A clue…"
+  },
+  {
+    "id": "scores-1",
+    "text": "The standings."
+  },
+  {
+    "id": "lobby-1",
+    "text": "Do come in."
+  },
+  {
+    "id": "hush-2",
+    "text": "Choose in secret."
+  },
+  {
+    "id": "spoiled-2",
+    "text": "A score has been spoiled."
+  },
+  {
+    "id": "clue-intro-2",
+    "text": "A clue…"
+  },
+  {
+    "id": "scores-2",
+    "text": "The standings."
+  },
+  {
+    "id": "lobby-2",
+    "text": "Do come in."
+  },
+  {
+    "id": "hush-3",
+    "text": "Choose in secret."
+  },
+  {
+    "id": "spoiled-3",
+    "text": "A score has been spoiled."
+  },
+  {
+    "id": "clue-intro-3",
+    "text": "A clue…"
+  },
+  {
+    "id": "scores-3",
+    "text": "The standings."
+  },
+  {
+    "id": "lobby-3",
+    "text": "Do come in."
+  },
+  {
+    "id": "clue-hat-yes",
+    "text": "The thief has a hat."
+  },
+  {
+    "id": "clue-hat-no",
+    "text": "The thief does not have a hat."
+  },
+  {
+    "id": "clue-specs-yes",
+    "text": "The thief has spectacles."
+  },
+  {
+    "id": "clue-specs-no",
+    "text": "The thief does not have spectacles."
+  },
+  {
+    "id": "clue-red-yes",
+    "text": "The thief has red clothing."
+  },
+  {
+    "id": "clue-red-no",
+    "text": "The thief does not have red clothing."
+  },
+  {
+    "id": "clue-pet-yes",
+    "text": "The thief has an animal."
+  },
+  {
+    "id": "clue-pet-no",
+    "text": "The thief does not have an animal."
+  },
+  {
+    "id": "winner-sprout",
+    "text": "Our winner is sprout!"
+  },
+  {
+    "id": "thief-sprout",
+    "text": "Our thief is sprout!"
+  },
+  {
+    "id": "winner-cranberry",
+    "text": "Our winner is cranberry!"
+  },
+  {
+    "id": "thief-cranberry",
+    "text": "Our thief is cranberry!"
+  },
+  {
+    "id": "winner-parsnip",
+    "text": "Our winner is parsnip!"
+  },
+  {
+    "id": "thief-parsnip",
+    "text": "Our thief is parsnip!"
+  },
+  {
+    "id": "winner-clementine",
+    "text": "Our winner is clementine!"
+  },
+  {
+    "id": "thief-clementine",
+    "text": "Our thief is clementine!"
+  },
+  {
+    "id": "winner-butterworth",
+    "text": "Our winner is butterworth!"
+  },
+  {
+    "id": "thief-butterworth",
+    "text": "Our thief is butterworth!"
+  },
+  {
+    "id": "winner-thistle",
+    "text": "Our winner is thistle!"
+  },
+  {
+    "id": "thief-thistle",
+    "text": "Our thief is thistle!"
+  },
+  {
+    "id": "winner-cracker",
+    "text": "Our winner is cracker!"
+  },
+  {
+    "id": "thief-cracker",
+    "text": "Our thief is cracker!"
+  },
+  {
+    "id": "winner-nutmeg",
+    "text": "Our winner is nutmeg!"
+  },
+  {
+    "id": "thief-nutmeg",
+    "text": "Our thief is nutmeg!"
+  }
+]

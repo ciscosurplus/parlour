@@ -1,0 +1,80 @@
+[
+  {
+    "id": "tt-001",
+    "prompt": "A group of owls is a ____",
+    "answer": "parliament",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "tt-002",
+    "prompt": "A baby puffin is a ____",
+    "answer": "puffling",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "tt-003",
+    "prompt": "A group of crows is a ____",
+    "answer": "murder",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "tt-004",
+    "prompt": "A young hare is a ____",
+    "answer": "leveret",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "tt-005",
+    "prompt": "A baby swan is a ____",
+    "answer": "cygnet",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "tt-006",
+    "prompt": "A baby pigeon is a ____",
+    "answer": "squab",
+    "alsoAccept": [],
+    "decoys": [
+      "truffle",
+      "biscuit",
+      "wobble"
+    ],
+    "kidFriendly": true,
+    "sourceUrl": "https://example.org"
+  }
+]

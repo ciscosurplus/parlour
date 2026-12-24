@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dr-001",
+    "title": "Duck in a hat",
+    "decoys": [
+      "Dancing Duck",
+      "Duck on skis",
+      "Owl in a hat"
+    ]
+  },
+  {
+    "id": "dr-002",
+    "title": "Owl in a hat",
+    "decoys": [
+      "Dancing Owl",
+      "Owl on skis",
+      "Goose in a hat"
+    ]
+  },
+  {
+    "id": "dr-003",
+    "title": "Goose in a hat",
+    "decoys": [
+      "Dancing Goose",
+      "Goose on skis",
+      "Cat in a hat"
+    ]
+  },
+  {
+    "id": "dr-004",
+    "title": "Cat in a hat",
+    "decoys": [
+      "Dancing Cat",
+      "Cat on skis",
+      "Dog in a hat"
+    ]
+  },
+  {
+    "id": "dr-005",
+    "title": "Dog in a hat",
+    "decoys": [
+      "Dancing Dog",
+      "Dog on skis",
+      "Frog in a hat"
+    ]
+  },
+  {
+    "id": "dr-006",
+    "title": "Frog in a hat",
+    "decoys": [
+      "Dancing Frog",
+      "Frog on skis",
+      "Mouse in a hat"
+    ]
+  },
+  {
+    "id": "dr-007",
+    "title": "Mouse in a hat",
+    "decoys": [
+      "Dancing Mouse",
+      "Mouse on skis",
+      "Fish in a hat"
+    ]
+  },
+  {
+    "id": "dr-008",
+    "title": "Fish in a hat",
+    "decoys": [
+      "Dancing Fish",
+      "Fish on skis",
+      "Bear in a hat"
+    ]
+  },
+  {
+    "id": "dr-009",
+    "title": "Bear in a hat",
+    "decoys": [
+      "Dancing Bear",
+      "Bear on skis",
+      "Lion in a hat"
+    ]
+  },
+  {
+    "id": "dr-010",
+    "title": "Lion in a hat",
+    "decoys": [
+      "Dancing Lion",
+      "Lion on skis",
+      "Bee in a hat"
+    ]
+  },
+  {
+    "id": "dr-011",
+    "title": "Bee in a hat",
+    "decoys": [
+      "Dancing Bee",
+      "Bee on skis",
+      "Fox in a hat"
+    ]
+  },
+  {
+    "id": "dr-012",
+    "title": "Fox in a hat",
+    "decoys": [
+      "Dancing Fox",
+      "Fox on skis",
+      "Pig in a hat"
+    ]
+  },
+  {
+    "id": "dr-013",
+    "title": "Pig in a hat",
+    "decoys": [
+      "Dancing Pig",
+      "Pig on skis",
+      "Bat in a hat"
+    ]
+  },
+  {
+    "id": "dr-014",
+    "title": "Bat in a hat",
+    "decoys": [
+      "Dancing Bat",
+      "Bat on skis",
+      "Wolf in a hat"
+    ]
+  },
+  {
+    "id": "dr-015",
+    "title": "Wolf in a hat",
+    "decoys": [
+      "Dancing Wolf",
+      "Wolf on skis",
+      "Seal in a hat"
+    ]
+  },
+  {
+    "id": "dr-016",
+    "title": "Seal in a hat",
+    "decoys": [
+      "Dancing Seal",
+      "Seal on skis",
+      "Duck in a hat"
+    ]
+  }
+]

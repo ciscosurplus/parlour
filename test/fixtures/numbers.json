@@ -1,0 +1,90 @@
+[
+  {
+    "id": "nu-001",
+    "question": "How many legs on 3 spiders?",
+    "answer": 24,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "3 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-002",
+    "question": "How many legs on 5 spiders?",
+    "answer": 40,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "5 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-003",
+    "question": "How many legs on 7 spiders?",
+    "answer": 56,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "7 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-004",
+    "question": "How many legs on 9 spiders?",
+    "answer": 72,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "9 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-005",
+    "question": "How many legs on 11 spiders?",
+    "answer": 88,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "11 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-006",
+    "question": "How many legs on 13 spiders?",
+    "answer": 104,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "13 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-007",
+    "question": "How many legs on 15 spiders?",
+    "answer": 120,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "15 lots of eight.",
+    "sourceUrl": "https://example.org"
+  },
+  {
+    "id": "nu-008",
+    "question": "How many legs on 17 spiders?",
+    "answer": 136,
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "unit": "legs",
+    "reveal": "17 lots of eight.",
+    "sourceUrl": "https://example.org"
+  }
+]
