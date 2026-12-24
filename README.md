@@ -60,12 +60,14 @@ The Chromium download report includes HTTP transfer bytes and incoming WebSocket
 
 Parlour runs as a single instance on the dev context. Leave automatic deployment off. Any deploy or restart ends all current games. Check with the host first. The private source stays in GitHub. As with the other inline Dockerfile apps, packaging happens on the operator’s machine with existing Git access. The helper stages only tracked build inputs and verifies the saved Dockerfile. It never sends Git credentials to the builder.
 
-After merging and pushing main, run these commands from the checkout.
+After merging and pushing main, use the existing authenticated Git remote, Python 3 and Coolify CLI context `dev`. The release helper uses Coolify’s POST API because CLI 1.0.3 sends the obsolete GET deploy request.
 
 ```sh
-python3 tools/release.py
-coolify --context dev deploy uuid jadbg8glytterez3b0pllaa7
+python3 tools/release.py deploy
+coolify --context dev app get jadbg8glytterez3b0pllaa7
 curl -fsSI https://parlour.ngnc.net/healthz
 ```
 
-Wait for Coolify to report healthy and compare the X-Parlour-Revision header with the staged commit. To roll back, run `python3 tools/release.py <previous-good-commit>` and repeat the deploy and health check. To restart without changing the release, run `coolify --context dev app restart jadbg8glytterez3b0pllaa7` and repeat the health check.
+Wait for Coolify to report healthy and compare the X-Parlour-Revision header with the requested commit. To roll back, run `python3 tools/release.py deploy <previous-good-commit>` and repeat the health check. To restart without changing the release, run `python3 tools/release.py restart` and repeat the health check.
+
+The Docker build fetches a checksum-pinned archive of the public media from the running app. It verifies that archive before extraction and keeps it available for later builds. When the public files change or that archive is unavailable, schedule downtime. Run `python3 tools/release.py media-stage`, wait for the temporary media server to be healthy, then run `python3 tools/release.py media-send` followed by `python3 tools/release.py deploy`. For rollback with different media append the same old commit to each of these three commands. The temporary server accepts only the exact public archive matching the preconfigured length and SHA-256, once, in memory. The game image has no upload handler. Only files intended for public download belong under `public/`.
