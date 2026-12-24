@@ -1,7 +1,7 @@
 import { randomBytes, randomInt } from "node:crypto";
 import type { WebSocket } from "ws";
 import { tt, dr, nu, line } from "./data.ts";
-import { shuffle, clue, numberScore, verdict } from "./rules.ts";
+import { suspects, shuffle, clue, numberScore, verdict } from "./rules.ts";
 export const token = () => randomBytes(24).toString("hex");
 export const choose = (players: number[]) => players[randomInt(players.length)];
 export class Seat {
@@ -319,6 +319,9 @@ export class Room {
       if (m.type === "again" && this.phase === "podium") {
         this.players = this.live;
         this.phase = "lobby";
+        this.art.clear();
+        this.result = {};
+        this.thief = -1;
         this.serial++;
         this.lines = ["welcome"];
         this.round = 0;
@@ -414,8 +417,8 @@ export class Room {
     if (!p.ws || p.ws.readyState !== 1) return;
     if (p.ws.bufferedAmount > 256000) return p.ws.terminate();
     const tv = p === this.tv;
-    const data = { ...this.data };
-    if (this.phase === "drumroll") delete data.thief;
+    const data = this.paused ? {} : { ...this.data };
+
     p.ws.send(
       JSON.stringify({
         code: this.code,
@@ -438,7 +441,13 @@ export class Room {
           score: this.phase === "drumroll" ? undefined : x.score,
         })),
         data,
-        lines: this.lines.map(line),
+        lines: this.paused ? [line("paused")] : this.lines.map(line),
+        warning:
+          tv &&
+          this.live.some((x) => this.can(x)) &&
+          this.earliest < this.end - 10000
+            ? line("ten-seconds")
+            : undefined,
         clues: this.clues,
         suspicions: this.suspicions,
         count: tv ? this.answers.size : undefined,
@@ -456,4 +465,3 @@ export class Room {
     for (const p of [this.tv, ...this.live]) this.send(p);
   }
 }
-import { suspects } from "./rules.ts";
