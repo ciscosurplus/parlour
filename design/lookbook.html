@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parlour: The Great Pudding Heist — Design Lookbook</title>
+  <link rel="stylesheet" href="./theme.css">
+  <style>
+    /* Lookbook gallery chrome ONLY — do not copy into the real game */
+    body.lookbook-mode {
+      background: #0B1914;
+      color: var(--cream-100);
+      font-family: var(--font-body);
+    }
+    .lb-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 33, 26, 0.96);
+      border-bottom: 2px solid var(--candle-500);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lb-nav__brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--candle-300);
+    }
+    .lb-nav__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lb-nav__links a,
+    .lb-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bottle-800);
+      color: var(--cream-50);
+      border: 1px solid var(--candle-500);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-main {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .lb-section-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--candle-300);
+      border-bottom: 2px solid rgba(216, 162, 52, 0.45);
+      padding-bottom: 8px;
+    }
+    .lb-screen-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lb-screen-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lb-screen-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--cream-50);
+    }
+    .lb-screen-head code {
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bottle-800);
+      color: var(--candle-300);
+    }
+    .lb-motion-note {
+      margin: 0;
+      font-size: 14px;
+      color: var(--cream-200);
+    }
+    .lb-tv-frame {
+      width: 100%;
+      max-width: 1440px;
+      border: 3px solid var(--candle-500);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+    .lb-phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 390px));
+      gap: 28px;
+      justify-content: start;
+    }
+    .lb-phone-device {
+      width: 390px;
+      height: 844px;
+      border: 4px solid var(--candle-500);
+      border-radius: 26px;
+      overflow: auto;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      background: var(--bottle-950);
+    }
+
+    /* Solo fullscreen verification mode (?solo=tv-hush or ?solo=phone-envelope) */
+    body.solo-mode {
+      margin: 0;
+      padding: 0;
+      background: var(--bottle-950);
+      overflow: auto;
+    }
+    body.solo-mode .lb-nav,
+    body.solo-mode .lb-section-title,
+    body.solo-mode .lb-screen-head,
+    body.solo-mode .lb-motion-note,
+    body.solo-mode .lb-screen-block:not(.is-solo) {
+      display: none !important;
+    }
+    body.solo-mode .lb-main {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      gap: 0;
+    }
+    body.solo-mode .lb-phone-grid {
+      display: block;
+    }
+    body.solo-mode .lb-tv-frame {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    body.solo-mode .lb-tv-frame .tv-stage {
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+    }
+    body.solo-mode .lb-phone-device {
+      width: 100vw;
+      min-height: 100vh;
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body class="lookbook-mode">
+
+<header class="lb-nav">
+  <div class="lb-nav__brand">Parlour: The Great Pudding Heist · Design Lookbook</div>
+  <nav class="lb-nav__links" aria-label="Lookbook sections">
+    <a href="#tv-screens">TV Screens (21)</a>
+    <a href="#tv-hush">Suspicion Board</a>
+    <a href="#tv-drawing-guess">Pinned Evidence</a>
+    <a href="#tv-clue">Clue Reveal</a>
+    <a href="#tv-thief-reveal">Thief Reveal</a>
+    <a href="#phone-screens">Phone Screens (13)</a>
+    <a href="#phone-envelope">Sealed Envelope</a>
+  </nav>
+</header>
+
+<main class="lb-main">
+
+<!-- =========================================================================
+     PART A: TV STAGE SCREENS (21 screens · 1920x1080 & 1280x720)
+     ========================================================================= -->
+<h2 id="tv-screens" class="lb-section-title">TV Stage Screens (21 · 16:9 Stage)</h2>
+
+<!-- 1. TV: DOORS -->
+<section class="lb-screen-block" id="tv-doors">
+  <div class="lb-screen-head">
+    <h3>1. TV · Doors <code>tv-doors</code></h3>
+    <a class="lb-chip" href="?solo=tv-doors">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Gentle 2.4s settle on the title plaque on load; clicking "Open the doors" unlocks audio, requests fullscreen &amp; wake lock, and cross-fades to <code>hall</code>.</p>
+  <div class="lb-tv-frame">
+    <!-- Motion: Plaque rises 14px with ease-paper on load; button depresses 3px on click -->
+    <div class="tv-stage" data-scene="title" role="region" aria-label="Parlour Title Screen">
+      <div class="tv-doors">
+        <div class="tv-doors__plaque">
+          <div class="tv-doors__eyebrow">Mistletoe Hall · Christmas Day</div>
+          <h1 class="tv-title tv-title--hero">Parlour</h1>
+          <div class="book-rule" aria-hidden="true"><span>&#10022;</span></div>
+          <p class="tv-doors__sub">The Great Pudding Heist</p>
+          <p class="tv-body">Three to eight guests, one television, and a mysteriously empty silver platter.</p>
+          <button type="button" class="btn btn--gold tv-doors__cta">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 3h14v18H5z"/><circle cx="15.5" cy="12" r="1.2" fill="currentColor"/></svg>
+            Open the doors
+          </button>
+        </div>
+        <div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TV: LOBBY -->
+<section class="lb-screen-block" id="tv-lobby">
+  <div class="lb-screen-head">
+    <h3>2. TV · Lobby (8 Players, 14-char Nicknames) <code>tv-lobby</code></h3>
+    <a class="lb-chip" href="?solo=tv-lobby">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Each newly claimed suspect card deals onto the wall with <code>cardDeal</code> (280ms); leader badge settles onto player #1.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hall" role="region" aria-label="Lobby">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Mistletoe Hall · The Drawing-Room Roll Call</div>
+          <div style="display:flex;gap:calc(1*var(--u));align-items:center;">
+            <span class="badge badge--gold">Full Game · 3 Rounds</span>
+            <span class="badge badge--bottle">8 / 8 Guests Ready</span>
+          </div>
+        </header>
+
+        <div class="tv-lobby">
+          <aside class="paper-card paper-card--framed tv-lobby__join">
+            <div class="tv-label">Join on your phone</div>
+            <div class="tv-lobby__code" aria-label="Room code P L U M">PLUM</div>
+            <!-- Local inline SVG QR code placeholder (engine renders real local QR) -->
+            <svg class="tv-lobby__qr" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="QR code to join room PLUM">
+              <rect width="21" height="21" fill="#ffffff"/>
+              <path fill="#16120F" d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z M13,1h7v7h-7z M14,2v5h5v-5z M15,3h3v3h-3z M1,13h7v7h-7z M2,14v5h5v-5z M3,15h3v3h-3z M9,2h2v2h-2z M10,5h2v3h-2z M9,9h3v2h-3z M2,9h3v2h-3z M6,10h2v2h-2z M13,9h2v2h-2z M16,9h4v2h-4z M10,12h2v4h-2z M13,13h3v2h-3z M17,12h3v3h-3z M9,17h3v3h-3z M14,16h2v4h-2z M17,17h3v3h-3z"/>
+            </svg>
+            <div class="tv-label" style="color:var(--bottle-900);">parlour.local/j/PLUM</div>
+          </aside>
+
+          <div class="tv-lobby__roster">
+            <article class="suspect-card">
+              <span class="suspect-card__corner badge badge--gold" style="font-size:calc(1.25*var(--u));">Leader</span>
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/sprout.webp" alt="Lady Araminta Sprout"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">Bartholomew_99</div>
+                <div class="suspect-card__role">Lady Araminta Sprout</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/cranberry.webp" alt="Colonel Cranberry"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">AuntieMabel</div>
+                <div class="suspect-card__role">Colonel Cranberry</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/parsnip.webp" alt="Professor Parsnip"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">DrWobbleton</div>
+                <div class="suspect-card__role">Professor Parsnip</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/clementine.webp" alt="Dame Clementine"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">GwendolynRose</div>
+                <div class="suspect-card__role">Dame Clementine</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/butterworth.webp" alt="Baron Butterworth"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">SirPuddington</div>
+                <div class="suspect-card__role">Baron Butterworth</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/thistle.webp" alt="Miss Holly Thistle"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">Pippa</div>
+                <div class="suspect-card__role">Miss Holly Thistle</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/cracker.webp" alt="Captain Cracker"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">GrandpaArthur</div>
+                <div class="suspect-card__role">Captain Cracker</div>
+              </div>
+            </article>
+            <article class="suspect-card">
+              <div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/nutmeg.webp" alt="Chef Nutmeg"></div>
+              <div class="suspect-card__meta">
+                <div class="suspect-card__nick">Toby-the-Great</div>
+                <div class="suspect-card__role">Chef Nutmeg</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Do hurry along, everyone. Bartholomew_99 may ring the bell to begin whenever all coats are off."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TV: STORY -->
+<section class="lb-screen-block" id="tv-story">
+  <div class="lb-screen-head">
+    <h3>3. TV · Story Introduction <code>tv-story</code></h3>
+    <a class="lb-chip" href="?solo=tv-story">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Figgis's portrait fades in first; story lines reveal in cadence with his voiceover clips <code>story-1..3</code>.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hall" role="region" aria-label="Story Introduction">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Prologue · An Hour Before Lunch</div>
+          <div class="tv-room-pill">Room <strong>PLUM</strong></div>
+        </header>
+
+        <div class="tv-story">
+          <figure class="paper-card tv-story__portrait" style="margin:0;">
+            <img src="../public/art/figgis.webp" alt="Mr Figgis lifting a silver cloche over an empty platter">
+          </figure>
+          <article class="paper-card paper-card--framed tv-story__card">
+            <span class="badge badge--claret" style="align-self:flex-start;">A Household Crisis</span>
+            <h2 class="tv-title tv-title--xl">The Christmas pudding has vanished.</h2>
+            <p class="tv-body" style="font-size:calc(2.05*var(--u));">Snow has drifted right across the lane. Nobody can leave Mistletoe Hall until the plough arrives—which means the culprit is sitting in this very room.</p>
+            <p class="tv-body" style="color:var(--ink-700);">Seven of you are innocent guests. One of you has a rather heavy conscience—and a brandy-soaked pudding hidden somewhere upstairs.</p>
+          </article>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"I lifted the silver dome at half past eleven. Nothing underneath but a single apologetic sprig of holly."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TV: SECRET -->
+<section class="lb-screen-block" id="tv-secret">
+  <div class="lb-screen-head">
+    <h3>4. TV · Secret Envelope Roll-Call <code>tv-secret</code></h3>
+    <a class="lb-chip" href="?solo=tv-secret">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Each tile flips cleanly from cream ("Sealed") to bottle-green with check icon ("Peeked") once the player releases their envelope.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hush" role="region" aria-label="Check your phones">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Eyes Down · Private Envelopes</div>
+          <div class="tv-timer">5 / 8 Peeked</div>
+        </header>
+
+        <div style="display:flex;flex-direction:column;gap:calc(1.5*var(--u));justify-content:center;min-height:0;">
+          <div class="parlour-card" style="padding:calc(1.2*var(--u)) calc(2*var(--u));text-align:center;">
+            <h2 class="tv-title tv-title--lg">Press and hold the wax seal on your phone</h2>
+          </div>
+          <div class="tv-secret-grid">
+            <div class="paper-card tv-secret-tile tv-secret-tile--peeked">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="Lady Araminta Sprout">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">Bartholomew_99</div>
+                <div class="tv-secret-tile__sub">&#10003; Peeked</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile tv-secret-tile--peeked">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/cranberry-thumb.webp" alt="Colonel Cranberry">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">AuntieMabel</div>
+                <div class="tv-secret-tile__sub">&#10003; Peeked</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/parsnip-thumb.webp" alt="Professor Parsnip">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">DrWobbleton</div>
+                <div class="tv-secret-tile__sub">&#9670; Sealed</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile tv-secret-tile--peeked">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/clementine-thumb.webp" alt="Dame Clementine">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">GwendolynRose</div>
+                <div class="tv-secret-tile__sub">&#10003; Peeked</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile tv-secret-tile--peeked">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt="Baron Butterworth">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">SirPuddington</div>
+                <div class="tv-secret-tile__sub">&#10003; Peeked</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/thistle-thumb.webp" alt="Miss Holly Thistle">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">Pippa</div>
+                <div class="tv-secret-tile__sub">&#9670; Sealed</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile tv-secret-tile--peeked">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/cracker-thumb.webp" alt="Captain Cracker">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">GrandpaArthur</div>
+                <div class="tv-secret-tile__sub">&#10003; Peeked</div>
+              </div>
+            </div>
+            <div class="paper-card tv-secret-tile">
+              <img class="tv-secret-tile__thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt="Chef Nutmeg">
+              <div style="min-width:0;">
+                <div class="tv-secret-tile__name">Toby-the-Great</div>
+                <div class="tv-secret-tile__sub">&#9670; Sealed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Keep your face wonderfully blank, please. Especially if your envelope feels rather incriminating."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TV: ROUND INTRO -->
+<section class="lb-screen-block" id="tv-round-intro">
+  <div class="lb-screen-head">
+    <h3>5. TV · Round Intro <code>tv-round-intro</code></h3>
+    <a class="lb-chip" href="?solo=tv-round-intro">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Chapter plate scales in from 0.96 with <code>ease-paper</code> (420ms); scene changes between <code>library</code>, <code>studio</code>, and <code>pantry</code>.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="library" role="region" aria-label="Round 1 Introduction">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">The Library · Chapter I</div>
+          <div class="tv-room-pill">Room <strong>PLUM</strong></div>
+        </header>
+
+        <article class="paper-card paper-card--framed tv-chapter">
+          <div class="tv-chapter__num">Round One of Three</div>
+          <h2 class="tv-title tv-title--hero" style="color:var(--bottle-900);">Tall Tales</h2>
+          <div class="book-rule" style="width:60%;" aria-hidden="true"><span>&#10022;</span></div>
+          <p class="tv-body" style="font-size:calc(2.0*var(--u));max-width:44ch;">A peculiar true fact with a missing piece. Invent a convincing fib, then spot the genuine truth among your friends' tall tales.</p>
+          <div class="tv-chapter__points">
+            <span class="badge badge--bottle">Spot the Truth · +1,000</span>
+            <span class="badge badge--claret">Each Guest You Fool · +500</span>
+          </div>
+        </article>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"The library holds a great many peculiar facts—and I expect you shall invent several more shortly."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TV: QUESTION (Long Question Stress Test) -->
+<section class="lb-screen-block" id="tv-question">
+  <div class="lb-screen-head">
+    <h3>6. TV · Tall Tales Question (Long Question Stress Test) <code>tv-question</code></h3>
+    <a class="lb-chip" href="?solo=tv-question">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Blank underline sweeps left-to-right on arrival; Figgis reads the prompt aloud before opening phone input.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="library" role="region" aria-label="Tall Tales Question">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Round 1 · Tall Tales · Question 1 of 3</div>
+          <div class="tv-room-pill">Room <strong>PLUM</strong></div>
+        </header>
+
+        <article class="paper-card paper-card--framed tv-question-card" style="margin:auto 0;">
+          <span class="badge badge--gold" style="align-self:center;">Strange True Fact</span>
+          <p class="tv-question-text">In 1861, Queen Victoria's royal kitchen staff at Windsor Castle were formally forbidden from ever stirring the Christmas pudding with <span class="tv-blank" aria-label="blank">&nbsp;</span>.</p>
+        </article>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Write something frightfully plausible on your phone—not the truth, mind you, just a jolly good fib."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. TV: WRITING -->
+<section class="lb-screen-block" id="tv-writing">
+  <div class="lb-screen-head">
+    <h3>7. TV · Tall Tales Writing <code>tv-writing</code></h3>
+    <a class="lb-chip" href="?solo=tv-writing">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Each player chip flips to bottle-green with checkmark as answers arrive; timer switches to <code>tv-timer--urgent</code> at 10s.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="library" role="region" aria-label="Writing Tall Tales">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Tall Tales · Invent Your Fib</div>
+          <div class="tv-timer tv-timer--urgent">09s</div>
+        </header>
+
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:calc(1.6*var(--u));">
+          <article class="paper-card tv-question-card" style="padding:calc(1.6*var(--u)) calc(2.2*var(--u));">
+            <p class="tv-question-text tv-question-text--compact">In 1861, Queen Victoria's royal kitchen staff at Windsor Castle were formally forbidden from ever stirring the Christmas pudding with <span class="tv-blank">&nbsp;</span>.</p>
+          </article>
+
+          <div class="tv-status-rail">
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/sprout-thumb.webp" alt=""><span class="tv-status-chip__name">Bartholomew_99</span><span>&#10003;</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span class="tv-status-chip__name">AuntieMabel</span><span>&#10003;</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span class="tv-status-chip__name">DrWobbleton</span><span>&#10003;</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/clementine-thumb.webp" alt=""><span class="tv-status-chip__name">GwendolynRose</span><span>...</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span class="tv-status-chip__name">SirPuddington</span><span>&#10003;</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/thistle-thumb.webp" alt=""><span class="tv-status-chip__name">Pippa</span><span>&#10003;</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/cracker-thumb.webp" alt=""><span class="tv-status-chip__name">GrandpaArthur</span><span>...</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span class="tv-status-chip__name">Toby-the-Great</span><span>&#10003;</span></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Ten seconds remaining! Put the pen down neatly, Captain Cracker."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. TV: VOTING (8 Players + Truth = 9 Slips, Including Long Answer) -->
+<section class="lb-screen-block" id="tv-voting">
+  <div class="lb-screen-head">
+    <h3>8. TV · Tall Tales Voting (9 Slips + Long Answer Stress Test) <code>tv-voting</code></h3>
+    <a class="lb-chip" href="?solo=tv-voting">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Answer slips deal in staggered by 45ms; shuffled server-side so truth position never leaks.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="library" role="region" aria-label="Vote for the Truth">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Tall Tales · Spot the Genuine Truth</div>
+          <div class="tv-timer">24s</div>
+        </header>
+
+        <div style="display:flex;flex-direction:column;gap:calc(1.0*var(--u));min-height:0;">
+          <div class="parlour-card" style="padding:calc(0.8*var(--u)) calc(1.4*var(--u));text-align:center;">
+            <span class="tv-body" style="font-family:var(--font-display);font-weight:700;">Forbidden from stirring the Christmas pudding with ______:</span>
+          </div>
+
+          <div class="tv-answers-grid">
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">A</span><div class="tv-answer-slip__text">a borrowed cavalry sabre</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">B</span><div class="tv-answer-slip__text">the ceremonial silver soup ladle reserved strictly for visiting archbishops</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">C</span><div class="tv-answer-slip__text">Prince Albert's favourite croquet mallet</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">D</span><div class="tv-answer-slip__text">anything made of copper or brass</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">E</span><div class="tv-answer-slip__text">a freshly waxed cricket bat</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">F</span><div class="tv-answer-slip__text">their left hand while humming</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">G</span><div class="tv-answer-slip__text">a broom handle from the stables</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">H</span><div class="tv-answer-slip__text">a silver umbrella ferrule</div></div></div>
+            <div class="paper-card tv-answer-slip"><div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">I</span><div class="tv-answer-slip__text">a rolled-up copy of The Times</div></div></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"One of these is pure historical fact. The rest are shameless parlour fiction. Vote on your phones!"</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TV: TRUTH REVEAL -->
+<section class="lb-screen-block" id="tv-truth-reveal">
+  <div class="lb-screen-head">
+    <h3>9. TV · Tall Tales Truth Reveal <code>tv-truth-reveal</code></h3>
+    <a class="lb-chip" href="?solo=tv-truth-reveal">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Each voted decoy reveals its author and fooled thumbs one by one, culminating with the gilded bottle-green Truth slip stamping forward.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="library" role="region" aria-label="Tall Tales Truth Reveal">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Tall Tales · The Truth Revealed</div>
+          <span class="badge badge--gold">Question 1 of 3</span>
+        </header>
+
+        <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:calc(1.6*var(--u));align-items:center;min-height:0;">
+          <article class="paper-card tv-answer-slip tv-answer-slip--truth" style="padding:calc(1.8*var(--u)) calc(2.0*var(--u));gap:calc(1.1*var(--u));">
+            <span class="badge badge--gold" style="align-self:flex-start;">&#9733; THE GENUINE TRUTH · +1,000 EACH</span>
+            <div class="tv-title tv-title--lg" style="color:var(--cream-50);">"their left hand while humming"</div>
+            <p class="tv-body" style="color:var(--cream-200);">Old Victorian superstition held that stirring anti-clockwise or with the left hand invited bad luck for the coming year.</p>
+            <div class="tv-answer-slip__foot">
+              <span>Spotted by 3 guests:</span>
+              <span class="tv-thumb-row">
+                <img class="tv-mini-thumb" src="../public/art/suspects/sprout-thumb.webp" alt="Bartholomew_99">
+                <img class="tv-mini-thumb" src="../public/art/suspects/thistle-thumb.webp" alt="Pippa">
+                <img class="tv-mini-thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt="Toby-the-Great">
+              </span>
+            </div>
+          </article>
+
+          <div style="display:flex;flex-direction:column;gap:calc(1.0*var(--u));">
+            <article class="paper-card tv-answer-slip">
+              <div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">B</span><div class="tv-answer-slip__text">the ceremonial silver soup ladle reserved strictly for visiting archbishops</div></div>
+              <div class="tv-answer-slip__foot">
+                <span style="color:var(--claret-800);">SirPuddington fooled 3 · +1,500</span>
+                <span class="tv-thumb-row">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/cranberry-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/parsnip-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/cracker-thumb.webp" alt="">
+                </span>
+              </div>
+            </article>
+            <article class="paper-card tv-answer-slip">
+              <div class="tv-answer-slip__head"><span class="tv-answer-slip__letter">A</span><div class="tv-answer-slip__text">a borrowed cavalry sabre</div></div>
+              <div class="tv-answer-slip__foot">
+                <span style="color:var(--claret-800);">AuntieMabel fooled 2 · +1,000</span>
+                <span class="tv-thumb-row">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/clementine-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/butterworth-thumb.webp" alt="">
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Baron Butterworth's archbishop ladle was remarkably persuasive—three guests swallowed it whole."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. TV: DRAWING -->
+<section class="lb-screen-block" id="tv-drawing">
+  <div class="lb-screen-head">
+    <h3>10. TV · Sketchy Evidence — Drawing Phase <code>tv-drawing</code></h3>
+    <a class="lb-chip" href="?solo=tv-drawing">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: 75s studio timer ticks smoothly; each guest's chip flips to "Pinned!" as they submit their drawing.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="studio" role="region" aria-label="Sketchy Evidence Drawing">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Round 2 · Sketchy Evidence · Attic Studio</div>
+          <div class="tv-timer">54s</div>
+        </header>
+
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:calc(1.8*var(--u));">
+          <article class="paper-card paper-card--framed tv-question-card" style="padding:calc(1.8*var(--u)) calc(2.4*var(--u));">
+            <h2 class="tv-title tv-title--xl" style="color:var(--bottle-900);">Draw your secret prompt!</h2>
+            <p class="tv-body" style="color:var(--ink-700);">Everyone has a different silly title on their phone. Keep your screen tilted away from your neighbours—no letters or words!</p>
+          </article>
+
+          <div class="tv-status-rail">
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/sprout-thumb.webp" alt=""><span class="tv-status-chip__name">Bartholomew_99</span><span>Pinned</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span class="tv-status-chip__name">AuntieMabel</span><span>Drawing</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span class="tv-status-chip__name">DrWobbleton</span><span>Pinned</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/clementine-thumb.webp" alt=""><span class="tv-status-chip__name">GwendolynRose</span><span>Drawing</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span class="tv-status-chip__name">SirPuddington</span><span>Pinned</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/thistle-thumb.webp" alt=""><span class="tv-status-chip__name">Pippa</span><span>Pinned</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/cracker-thumb.webp" alt=""><span class="tv-status-chip__name">GrandpaArthur</span><span>Drawing</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span class="tv-status-chip__name">Toby-the-Great</span><span>Drawing</span></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Bold strokes, everyone. Nobody is expecting the National Gallery—merely recognizable evidence."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. TV: DRAWING GUESS — SIGNATURE MOMENT #3: PINNED EVIDENCE -->
+<section class="lb-screen-block" id="tv-drawing-guess">
+  <div class="lb-screen-head">
+    <h3>11. TV · Drawing Guess — Pinned Evidence (Signature Moment) <code>tv-drawing-guess</code></h3>
+    <a class="lb-chip" href="?solo=tv-drawing-guess">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: The sketchbook sheet drops onto the wall at <code>-1.4deg</code> and the brass drawing pin punches in with <code>stampSlam</code> (320ms); choices slide in right-to-left.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="studio" role="region" aria-label="Guess the Drawing">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Sketchy Evidence · Exhibit 3 of 8</div>
+          <div class="tv-timer">18s</div>
+        </header>
+
+        <div class="tv-evidence-layout">
+          <!-- Motion: Drop onto cork wall with brass pin punch (stampSlam) -->
+          <figure class="evidence-sheet" style="margin:0;">
+            <span class="evidence-sheet__pin" aria-hidden="true"></span>
+            <div class="evidence-sheet__canvas">
+              <!-- Sample player sketch (inline SVG stroke paths) -->
+              <svg viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-label="Hand-drawn sketch of a pug balancing a flaming Christmas pudding on its head">
+                <rect width="400" height="300" fill="#FFFDF7"/>
+                <g fill="none" stroke="#16120F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <!-- Flaming pudding on head -->
+                  <path d="M160 112 C160 72, 240 72, 240 112 Z" fill="#59402E"/>
+                  <path d="M168 92 Q180 105 194 94 Q208 106 222 93 Q232 102 238 96" stroke="#FCF8EE" stroke-width="7"/>
+                  <path d="M196 64 C194 46, 206 42, 202 64" stroke="#D8A234" stroke-width="6"/>
+                  <circle cx="200" cy="75" r="5" fill="#7A1C24" stroke="#7A1C24"/>
+                  <path d="M188 76 C178 68, 180 62, 195 72" stroke="#1D4335" stroke-width="5"/>
+                  <path d="M212 76 C222 68, 220 62, 205 72" stroke="#1D4335" stroke-width="5"/>
+                  <!-- Plump pug face -->
+                  <ellipse cx="200" cy="182" rx="72" ry="62" fill="#EADEC2"/>
+                  <path d="M138 148 Q112 152 122 184 Q138 176 144 162" fill="#4A3F35"/>
+                  <path d="M262 148 Q288 152 278 184 Q262 176 256 162" fill="#4A3F35"/>
+                  <circle cx="174" cy="172" r="8" fill="#16120F"/>
+                  <circle cx="226" cy="172" r="8" fill="#16120F"/>
+                  <ellipse cx="200" cy="196" rx="26" ry="18" fill="#4A3F35"/>
+                  <path d="M188 202 Q200 212 212 202" stroke="#FCF8EE" stroke-width="3.5"/>
+                  <!-- Curly tail -->
+                  <path d="M272 232 C298 228, 304 202, 286 198 C272 195, 272 214, 284 214" stroke-width="5.5"/>
+                  <path d="M144 238 L142 268 M254 238 L258 268"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="evidence-sheet__tag">
+              <span>Exhibit #3</span>
+              <span class="badge badge--bottle" style="font-size:calc(1.3*var(--u));">Artist Hidden</span>
+            </figcaption>
+          </figure>
+
+          <div class="tv-choice-stack">
+            <div class="parlour-card" style="padding:calc(0.65*var(--u)) calc(1.2*var(--u));align-self:flex-start;">
+              <h2 class="tv-title tv-title--md" style="color:var(--candle-300);">What on earth is this?</h2>
+            </div>
+            <div class="paper-card tv-choice-plaque"><span class="tv-answer-slip__letter">A</span><span>A badger escaping down a chimney</span></div>
+            <div class="paper-card tv-choice-plaque"><span class="tv-answer-slip__letter">B</span><span>A pug balancing the stolen pudding</span></div>
+            <div class="paper-card tv-choice-plaque"><span class="tv-answer-slip__letter">C</span><span>A walnut wearing a festive wig</span></div>
+            <div class="paper-card tv-choice-plaque"><span class="tv-answer-slip__letter">D</span><span>Mr Figgis losing his temper</span></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Pick the real title on your phones. The artist sits quietly and tries not to smirk."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. TV: DRAWING REVEAL -->
+<section class="lb-screen-block" id="tv-drawing-reveal">
+  <div class="lb-screen-head">
+    <h3>12. TV · Drawing Reveal <code>tv-drawing-reveal</code></h3>
+    <a class="lb-chip" href="?solo=tv-drawing-reveal">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Correct choice plaque highlights in bottle-green and gold; artist tag unmasks on the evidence sheet.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="studio" role="region" aria-label="Drawing Reveal">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Sketchy Evidence · Exhibit 3 Revealed</div>
+          <span class="badge badge--gold">Artist Bonus · +1,250</span>
+        </header>
+
+        <div class="tv-evidence-layout">
+          <figure class="evidence-sheet" style="margin:0;">
+            <span class="evidence-sheet__pin" aria-hidden="true"></span>
+            <div class="evidence-sheet__canvas">
+              <svg viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-label="Hand-drawn sketch of a pug balancing a flaming Christmas pudding on its head">
+                <rect width="400" height="300" fill="#FFFDF7"/>
+                <g fill="none" stroke="#16120F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M160 112 C160 72, 240 72, 240 112 Z" fill="#59402E"/>
+                  <path d="M168 92 Q180 105 194 94 Q208 106 222 93 Q232 102 238 96" stroke="#FCF8EE" stroke-width="7"/>
+                  <path d="M196 64 C194 46, 206 42, 202 64" stroke="#D8A234" stroke-width="6"/>
+                  <circle cx="200" cy="75" r="5" fill="#7A1C24" stroke="#7A1C24"/>
+                  <ellipse cx="200" cy="182" rx="72" ry="62" fill="#EADEC2"/>
+                  <path d="M138 148 Q112 152 122 184 Q138 176 144 162" fill="#4A3F35"/>
+                  <path d="M262 148 Q288 152 278 184 Q262 176 256 162" fill="#4A3F35"/>
+                  <circle cx="174" cy="172" r="8" fill="#16120F"/>
+                  <circle cx="226" cy="172" r="8" fill="#16120F"/>
+                  <ellipse cx="200" cy="196" rx="26" ry="18" fill="#4A3F35"/>
+                  <path d="M272 232 C298 228, 304 202, 286 198 C272 195, 272 214, 284 214" stroke-width="5.5"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="evidence-sheet__tag">
+              <span style="display:inline-flex;align-items:center;gap:calc(0.5*var(--u));">
+                <img class="tv-mini-thumb" src="../public/art/suspects/sprout-thumb.webp" alt="">
+                Drawn by Bartholomew_99
+              </span>
+              <span class="badge badge--bottle" style="font-size:calc(1.3*var(--u));">5 Right · +1,250</span>
+            </figcaption>
+          </figure>
+
+          <div class="tv-choice-stack">
+            <div class="paper-card tv-choice-plaque tv-choice-plaque--decoy"><span class="tv-answer-slip__letter">A</span><span>A badger escaping down a chimney</span></div>
+            <div class="paper-card tv-choice-plaque tv-choice-plaque--correct" style="flex-direction:column;align-items:stretch;gap:calc(0.6*var(--u));">
+              <div style="display:flex;align-items:center;gap:calc(0.9*var(--u));">
+                <span class="tv-answer-slip__letter" style="background:var(--candle-400);color:var(--ink-950);">&#10003;</span>
+                <span>A pug balancing the stolen pudding</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:calc(1.67*var(--u));color:var(--candle-300);">
+                <span>5 guests guessed right · +500 each</span>
+                <span class="tv-thumb-row">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/cranberry-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/parsnip-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/clementine-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/thistle-thumb.webp" alt="">
+                  <img class="tv-mini-thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt="">
+                </span>
+              </div>
+            </div>
+            <div class="paper-card tv-choice-plaque tv-choice-plaque--decoy"><span class="tv-answer-slip__letter">C</span><span>A walnut wearing a festive wig</span></div>
+            <div class="paper-card tv-choice-plaque tv-choice-plaque--decoy"><span class="tv-answer-slip__letter">D</span><span>Mr Figgis losing his temper</span></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"A splendid likeness of Lady Araminta's pug—though I do hope the real pudding stays off its head."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. TV: NUMBER QUESTION -->
+<section class="lb-screen-block" id="tv-number-question">
+  <div class="lb-screen-head">
+    <h3>13. TV · Wild Guess Question <code>tv-number-question</code></h3>
+    <a class="lb-chip" href="?solo=tv-number-question">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Unit badge settles; player lock-in medallions flip bottle-green as guesses arrive.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="pantry" role="region" aria-label="Wild Guess Question">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Round 3 · Wild Guess · The Pantry · 2 of 4</div>
+          <div class="tv-timer">16s</div>
+        </header>
+
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:calc(1.5*var(--u));">
+          <article class="paper-card paper-card--framed tv-question-card">
+            <span class="badge badge--claret" style="align-self:center;">Guess Between 1,000 and 25,000 · Unit: Raisins</span>
+            <p class="tv-question-text">How many raisins went into the world's largest Christmas pudding baked in Aughton, Lancashire in 1992?</p>
+          </article>
+
+          <div class="tv-status-rail">
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/sprout-thumb.webp" alt=""><span class="tv-status-chip__name">Bartholomew_99</span><span>Locked</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span class="tv-status-chip__name">AuntieMabel</span><span>Locked</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span class="tv-status-chip__name">DrWobbleton</span><span>Locked</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/clementine-thumb.webp" alt=""><span class="tv-status-chip__name">GwendolynRose</span><span>Locked</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span class="tv-status-chip__name">SirPuddington</span><span>...</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/thistle-thumb.webp" alt=""><span class="tv-status-chip__name">Pippa</span><span>Locked</span></div>
+            <div class="tv-status-chip tv-status-chip--done"><img class="tv-status-chip__thumb" src="../public/art/suspects/cracker-thumb.webp" alt=""><span class="tv-status-chip__name">GrandpaArthur</span><span>Locked</span></div>
+            <div class="tv-status-chip"><img class="tv-status-chip__thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span class="tv-status-chip__name">Toby-the-Great</span><span>...</span></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Closest takes a thousand, second six hundred, third three hundred—and an exact bullseye earns five hundred more."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. TV: NUMBER REVEAL -->
+<section class="lb-screen-block" id="tv-number-reveal">
+  <div class="lb-screen-head">
+    <h3>14. TV · Wild Guess Number Reveal <code>tv-number-reveal</code></h3>
+    <a class="lb-chip" href="?solo=tv-number-reveal">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Player pins drop onto the brass scale first, then the claret Exact Answer line drops from above with <code>stampSlam</code>.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="pantry" role="region" aria-label="Wild Guess Reveal">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Wild Guess · The Pantry Scale</div>
+          <span class="badge badge--gold">Closest: Toby-the-Great · +1,000</span>
+        </header>
+
+        <article class="paper-card paper-card--framed tv-scale-card" style="margin:auto 0;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:calc(1*var(--u));">
+            <h2 class="tv-title tv-title--lg" style="color:var(--bottle-900);">Exact Answer: <span style="color:var(--claret-800);">14,000 raisins</span></h2>
+            <span class="badge badge--bottle">Weighed 3.28 tonnes!</span>
+          </div>
+
+          <div class="tv-scale-track-wrap">
+            <div class="tv-scale-track">
+              <!-- Player pins plotted along 1,000..25,000 -->
+              <div class="tv-scale-pin" style="left:16%;">
+                <span class="tv-scale-pin__val">4,800</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/cracker-thumb.webp" alt="GrandpaArthur">
+              </div>
+              <div class="tv-scale-pin tv-scale-pin--low" style="left:36%;">
+                <span class="tv-scale-pin__val">9,500</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/cranberry-thumb.webp" alt="AuntieMabel">
+              </div>
+              <div class="tv-scale-pin" style="left:50%;">
+                <span class="tv-scale-pin__val">13,200</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/thistle-thumb.webp" alt="Pippa">
+              </div>
+              <div class="tv-scale-pin tv-scale-pin--low" style="left:57%;">
+                <span class="tv-scale-pin__val" style="background:var(--candle-400);">14,250</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt="Toby-the-Great">
+              </div>
+              <div class="tv-scale-pin" style="left:68%;">
+                <span class="tv-scale-pin__val">17,400</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/sprout-thumb.webp" alt="Bartholomew_99">
+              </div>
+              <div class="tv-scale-pin tv-scale-pin--low" style="left:84%;">
+                <span class="tv-scale-pin__val">21,000</span>
+                <img class="tv-mini-thumb" src="../public/art/suspects/butterworth-thumb.webp" alt="SirPuddington">
+              </div>
+
+              <!-- Exact answer vertical drop line at 54.1% -->
+              <div class="tv-scale-answer-marker" style="left:54.1%;">
+                <span class="badge badge--claret tv-scale-answer-badge">EXACT · 14,000</span>
+              </div>
+            </div>
+            <div class="tv-scale-ticks">
+              <span>1,000</span>
+              <span>7,000</span>
+              <span>13,000</span>
+              <span>19,000</span>
+              <span>25,000</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:calc(1.0*var(--u));justify-content:center;">
+            <span class="badge badge--gold">1st · Toby-the-Great (+1,000)</span>
+            <span class="badge badge--bottle">2nd · Pippa (+600)</span>
+            <span class="badge badge--paper">3rd · Bartholomew_99 (+300)</span>
+          </div>
+        </article>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Chef Nutmeg missed by a mere two hundred and fifty raisins—a professional instinct, clearly."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15. TV: HUSH — SIGNATURE MOMENT #1: THE SUSPICION BOARD -->
+<section class="lb-screen-block" id="tv-hush">
+  <div class="lb-screen-head">
+    <h3>15. TV · The Hush — Suspicion Board (Signature Moment) <code>tv-hush</code></h3>
+    <a class="lb-chip" href="?solo=tv-hush">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Suspicion tally pins pop onto portraits as counts tally; then the right-hand Spoiled Dossier slams its claret double-ruled stamp with <code>stampSlam</code> (420ms). Never reveals who did it.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hush" role="region" aria-label="The Suspicion Board">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">The Hush · Suspicion Board</div>
+          <span class="badge badge--claret">After Round 2 · 7 Suspicions Tallied</span>
+        </header>
+
+        <div class="suspicion-board">
+          <div class="suspicion-grid">
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/sprout.webp" alt="Lady Araminta Sprout">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">Bartholomew_99</span><span class="suspicion-tally suspicion-tally--zero">0</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/cranberry.webp" alt="Colonel Cranberry">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">AuntieMabel</span><span class="suspicion-tally">2</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/parsnip.webp" alt="Professor Parsnip">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">DrWobbleton</span><span class="suspicion-tally suspicion-tally--zero">0</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/clementine.webp" alt="Dame Clementine">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">GwendolynRose</span><span class="suspicion-tally">1</span></div>
+            </article>
+            <article class="suspicion-pin suspicion-pin--hot">
+              <img class="suspicion-pin__img" src="../public/art/suspects/butterworth.webp" alt="Baron Butterworth">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">SirPuddington</span><span class="suspicion-tally">3</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/thistle.webp" alt="Miss Holly Thistle">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">Pippa</span><span class="suspicion-tally suspicion-tally--zero">0</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/cracker.webp" alt="Captain Cracker">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">GrandpaArthur</span><span class="suspicion-tally">1</span></div>
+            </article>
+            <article class="suspicion-pin">
+              <img class="suspicion-pin__img" src="../public/art/suspects/nutmeg.webp" alt="Chef Nutmeg">
+              <div class="suspicion-pin__foot"><span class="suspicion-pin__name">Toby-the-Great</span><span class="suspicion-tally suspicion-tally--zero">0</span></div>
+            </article>
+          </div>
+
+          <!-- Motion: Stamp slams in after suspicion tally completes -->
+          <aside class="claret-card spoiled-dossier">
+            <div class="spoiled-dossier__stamp">Score Spoiled!</div>
+            <img class="spoiled-dossier__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="Lady Araminta Sprout">
+            <h2 class="tv-title tv-title--md" style="color:var(--cream-50);">Bartholomew_99</h2>
+            <p class="tv-body" style="color:var(--candle-300);font-weight:700;">Lost half their round points (-625)</p>
+            <p class="tv-body" style="color:var(--cream-200);">The thief struck in the dark—quiet as a mouse.</p>
+          </aside>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Eyes are turning toward Baron Butterworth—meanwhile, someone has tampered with Lady Araminta's ledger."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. TV: CLUE REVEAL — SIGNATURE MOMENT #4 -->
+<section class="lb-screen-block" id="tv-clue">
+  <div class="lb-screen-head">
+    <h3>16. TV · Clue Reveal (Signature Moment) <code>tv-clue</code></h3>
+    <a class="lb-chip" href="?solo=tv-clue">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Figgis slides in from the left; clue headline fades up on cream parchment; ruled-out suspects cross through with dashed borders + strikethrough (never colour alone).</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hush" role="region" aria-label="Mr Figgis Clue Reveal">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Evidence Dossier · Clue 2 of 3</div>
+          <span class="badge badge--gold">4 Suspects Still Match</span>
+        </header>
+
+        <div class="clue-stage">
+          <figure class="paper-card clue-figgis-card" style="margin:0;">
+            <img src="../public/art/figgis.webp" alt="Mr Figgis">
+          </figure>
+
+          <article class="paper-card paper-card--framed clue-dossier">
+            <div style="display:flex;flex-direction:column;gap:calc(0.9*var(--u));">
+              <span class="badge badge--claret" style="align-self:flex-start;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+                A Fresh Clue From the Pantry
+              </span>
+              <h2 class="tv-title tv-title--xl" style="color:var(--bottle-900);">The thief wears red.</h2>
+              <p class="tv-body" style="color:var(--ink-700);">"I found a bright claret thread snagged on the pantry latch. Look closely at everyone's portraits."</p>
+            </div>
+
+            <div class="clue-strip" aria-label="Suspects matching this clue">
+              <div class="clue-suspect-pill clue-suspect-pill--ruled-out"><img class="tv-mini-thumb" src="../public/art/suspects/sprout-thumb.webp" alt=""><span>&#10005; Sprout</span></div>
+              <div class="clue-suspect-pill"><img class="tv-mini-thumb" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span>&#10003; Cranberry</span></div>
+              <div class="clue-suspect-pill clue-suspect-pill--ruled-out"><img class="tv-mini-thumb" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span>&#10005; Parsnip</span></div>
+              <div class="clue-suspect-pill"><img class="tv-mini-thumb" src="../public/art/suspects/clementine-thumb.webp" alt=""><span>&#10003; Clementine</span></div>
+              <div class="clue-suspect-pill"><img class="tv-mini-thumb" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span>&#10003; Butterworth</span></div>
+              <div class="clue-suspect-pill clue-suspect-pill--ruled-out"><img class="tv-mini-thumb" src="../public/art/suspects/thistle-thumb.webp" alt=""><span>&#10005; Thistle</span></div>
+              <div class="clue-suspect-pill"><img class="tv-mini-thumb" src="../public/art/suspects/cracker-thumb.webp" alt=""><span>&#10003; Cracker</span></div>
+              <div class="clue-suspect-pill clue-suspect-pill--ruled-out"><img class="tv-mini-thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span>&#10005; Nutmeg</span></div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Four guests remain in the frame. Keep your wits about you for the final round."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. TV: SCORES -->
+<section class="lb-screen-block" id="tv-scores">
+  <div class="lb-screen-head">
+    <h3>17. TV · Scores Standings (All 8 Players) <code>tv-scores</code></h3>
+    <a class="lb-chip" href="?solo=tv-scores">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Rows reorder smoothly via FLIP animation; round deltas briefly flash beside totals.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hall" role="region" aria-label="Standings">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">House Ledger · Standings After Round 2</div>
+          <span class="badge badge--gold">Next: Round 3 · Wild Guess</span>
+        </header>
+
+        <div class="paper-card paper-card--framed tv-ledger" style="margin:auto 0;">
+          <div class="tv-score-row tv-score-row--leader">
+            <span class="tv-score-rank">1</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/butterworth-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">SirPuddington</div><div class="suspect-card__role">Baron Butterworth · +1,500</div></div>
+            <div class="tv-score-pts">4,750</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">2</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/sprout-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">Bartholomew_99</div><div class="suspect-card__role">Lady Araminta · +625 (spoiled)</div></div>
+            <div class="tv-score-pts">4,125</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">3</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/nutmeg-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">Toby-the-Great</div><div class="suspect-card__role">Chef Nutmeg · +1,000</div></div>
+            <div class="tv-score-pts">3,900</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">4</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/thistle-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">Pippa</div><div class="suspect-card__role">Miss Holly Thistle · +1,000</div></div>
+            <div class="tv-score-pts">3,500</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">5</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/cranberry-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">AuntieMabel</div><div class="suspect-card__role">Colonel Cranberry · +500</div></div>
+            <div class="tv-score-pts">3,100</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">6</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/clementine-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">GwendolynRose</div><div class="suspect-card__role">Dame Clementine · +750</div></div>
+            <div class="tv-score-pts">2,850</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">7</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/parsnip-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">DrWobbleton</div><div class="suspect-card__role">Professor Parsnip · +500</div></div>
+            <div class="tv-score-pts">2,400</div>
+          </div>
+          <div class="tv-score-row">
+            <span class="tv-score-rank">8</span>
+            <img class="tv-status-chip__thumb" style="width:calc(3.6*var(--u));height:calc(3.6*var(--u));" src="../public/art/suspects/cracker-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="suspect-card__nick">GrandpaArthur</div><div class="suspect-card__role">Captain Cracker · +250</div></div>
+            <div class="tv-score-pts">1,950</div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Baron Butterworth leads the ledger, though the Accusation can overturn everything in a heartbeat."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18. TV: ACCUSATION -->
+<section class="lb-screen-block" id="tv-accusation">
+  <div class="lb-screen-head">
+    <h3>18. TV · The Accusation <code>tv-accusation</code></h3>
+    <a class="lb-chip" href="?solo=tv-accusation">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: All gathered clues remain pinned in the top rail; each suspect card stamps "Accused" as that player submits their final verdict.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="accusation" role="region" aria-label="The Accusation">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">The Final Accusation</div>
+          <div class="tv-clue-rail" style="flex-wrap:nowrap;">
+            <span class="badge badge--gold">No Hat</span>
+            <span class="badge badge--gold">Wears Red</span>
+            <span class="badge badge--gold">Has an Animal</span>
+          </div>
+          <div class="tv-timer">21s</div>
+        </header>
+
+        <div class="tv-lobby__roster" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/sprout.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">Bartholomew_99</div><div class="suspect-card__role">Lady Araminta Sprout</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/cranberry.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">AuntieMabel</div><div class="suspect-card__role">Colonel Cranberry</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--muted" style="font-size:calc(1.25*var(--u));">Deciding</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/parsnip.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">DrWobbleton</div><div class="suspect-card__role">Professor Parsnip</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/clementine.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">GwendolynRose</div><div class="suspect-card__role">Dame Clementine</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/butterworth.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">SirPuddington</div><div class="suspect-card__role">Baron Butterworth</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/thistle.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">Pippa</div><div class="suspect-card__role">Miss Holly Thistle</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--muted" style="font-size:calc(1.25*var(--u));">Deciding</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/cracker.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">GrandpaArthur</div><div class="suspect-card__role">Captain Cracker</div></div></article>
+          <article class="suspect-card"><span class="suspect-card__corner badge badge--bottle" style="font-size:calc(1.25*var(--u));">&#10003; Voted</span><div class="suspect-card__media"><img class="suspect-card__img" src="../public/art/suspects/nutmeg.webp" alt=""></div><div class="suspect-card__meta"><div class="suspect-card__nick">Toby-the-Great</div><div class="suspect-card__role">Chef Nutmeg</div></div></article>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Check the portraits carefully—no hat, wears red, has an animal. Lock in your accusation on your phone."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19. TV: THIEF REVEAL — SIGNATURE MOMENT #5 -->
+<section class="lb-screen-block" id="tv-thief-reveal">
+  <div class="lb-screen-head">
+    <h3>19. TV · Thief Reveal — Caught / Escaped (Signature Moment) <code>tv-thief-reveal</code></h3>
+    <a class="lb-chip" href="?solo=tv-thief-reveal">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: After <code>drumroll</code>, the portrait frame swings out from behind the dark curtain; the claret "THE THIEF" ribbon stamps across the base with <code>stampSlam</code>. Switch <code>data-scene="caught"</code> vs <code>"escaped"</code> for the two endings.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="caught" role="region" aria-label="Thief Reveal">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">The Truth Comes Out · Mistletoe Hall</div>
+          <span class="badge badge--gold">5 of 7 Innocents Were Right!</span>
+        </header>
+
+        <div class="thief-reveal">
+          <figure class="thief-portrait-frame" style="margin:0;">
+            <img src="../public/art/suspects/butterworth.webp" alt="Baron Butterworth">
+            <span class="thief-ribbon">THE THIEF</span>
+          </figure>
+
+          <article class="paper-card paper-card--framed thief-verdict-card">
+            <span class="badge badge--bottle" style="align-self:flex-start;">&#10003; Pudding Recovered · Innocents Win</span>
+            <h2 class="tv-title tv-title--hero" style="color:var(--claret-800);">Caught red-handed!</h2>
+            <p class="tv-body" style="font-family:var(--font-display);font-weight:700;font-size:calc(2.2*var(--u));">Baron Butterworth (SirPuddington) hid the pudding behind the goose coop!</p>
+            <div style="display:flex;flex-wrap:wrap;gap:calc(0.9*var(--u));margin-top:calc(0.4*var(--u));">
+              <span class="badge badge--bottle">5 Sharp Sleuths · +1,500 each</span>
+              <span class="badge badge--claret">Thief Fooled 2 · +1,500</span>
+            </div>
+            <div class="tv-thumb-row" style="gap:calc(0.6*var(--u));margin-top:calc(0.4*var(--u));">
+              <span class="tv-label" style="color:var(--ink-700);">Caught by:</span>
+              <img class="tv-mini-thumb" style="width:calc(3.2*var(--u));height:calc(3.2*var(--u));" src="../public/art/suspects/sprout-thumb.webp" alt="Bartholomew_99">
+              <img class="tv-mini-thumb" style="width:calc(3.2*var(--u));height:calc(3.2*var(--u));" src="../public/art/suspects/cranberry-thumb.webp" alt="AuntieMabel">
+              <img class="tv-mini-thumb" style="width:calc(3.2*var(--u));height:calc(3.2*var(--u));" src="../public/art/suspects/thistle-thumb.webp" alt="Pippa">
+              <img class="tv-mini-thumb" style="width:calc(3.2*var(--u));height:calc(3.2*var(--u));" src="../public/art/suspects/cracker-thumb.webp" alt="GrandpaArthur">
+              <img class="tv-mini-thumb" style="width:calc(3.2*var(--u));height:calc(3.2*var(--u));" src="../public/art/suspects/nutmeg-thumb.webp" alt="Toby-the-Great">
+            </div>
+          </article>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Warm up the brandy, Chef Nutmeg—Baron Butterworth's goose is well and truly cooked."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20. TV: PODIUM -->
+<section class="lb-screen-block" id="tv-podium">
+  <div class="lb-screen-head">
+    <h3>20. TV · Prize-Giving Podium (All 8 Players) <code>tv-podium</code></h3>
+    <a class="lb-chip" href="?solo=tv-podium">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: 3rd, 2nd, then 1st plinth rise sequentially with gentle paper settle; leader sees "Play again" on phone.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="caught" role="region" aria-label="Final Prize-Giving Podium">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Prize-Giving · Mistletoe Hall Champions</div>
+          <span class="badge badge--gold">Leader Can Tap "Play Again"</span>
+        </header>
+
+        <div class="tv-podium-wrap">
+          <div class="tv-podium-top3">
+            <article class="paper-card podium-plinth podium-plinth--2">
+              <span class="badge badge--bottle">2nd Place</span>
+              <img class="podium-plinth__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt="Baron Butterworth">
+              <div class="suspect-card__nick">SirPuddington</div>
+              <div class="tv-score-pts">6,250</div>
+            </article>
+            <article class="paper-card paper-card--framed podium-plinth podium-plinth--1">
+              <span class="badge badge--claret">&#9733; Champion</span>
+              <img class="podium-plinth__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="Lady Araminta Sprout">
+              <div class="tv-title tv-title--md" style="color:var(--bottle-900);">Bartholomew_99</div>
+              <div class="tv-score-pts" style="font-size:calc(2.5*var(--u));color:var(--claret-800);">6,625</div>
+            </article>
+            <article class="paper-card podium-plinth podium-plinth--3">
+              <span class="badge badge--paper">3rd Place</span>
+              <img class="podium-plinth__thumb" src="../public/art/suspects/nutmeg-thumb.webp" alt="Chef Nutmeg">
+              <div class="suspect-card__nick">Toby-the-Great</div>
+              <div class="tv-score-pts">5,900</div>
+            </article>
+          </div>
+
+          <div class="tv-podium-rest">
+            <div class="parlour-card" style="padding:calc(0.6*var(--u)) calc(0.8*var(--u));text-align:center;"><div style="color:var(--candle-300);font-weight:700;">4th · Pippa</div><div>5,000</div></div>
+            <div class="parlour-card" style="padding:calc(0.6*var(--u)) calc(0.8*var(--u));text-align:center;"><div style="color:var(--candle-300);font-weight:700;">5th · AuntieMabel</div><div>4,600</div></div>
+            <div class="parlour-card" style="padding:calc(0.6*var(--u)) calc(0.8*var(--u));text-align:center;"><div style="color:var(--candle-300);font-weight:700;">6th · GrandpaArthur</div><div>3,450</div></div>
+            <div class="parlour-card" style="padding:calc(0.6*var(--u)) calc(0.8*var(--u));text-align:center;"><div style="color:var(--candle-300);font-weight:700;">7th · GwendolynRose</div><div>2,850</div></div>
+            <div class="parlour-card" style="padding:calc(0.6*var(--u)) calc(0.8*var(--u));text-align:center;"><div style="color:var(--candle-300);font-weight:700;">8th · DrWobbleton</div><div>2,400</div></div>
+          </div>
+        </div>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"Bravo, Lady Araminta Sprout! Shall we shuffle a fresh deck of questions for another round?"</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21. TV: PAUSED -->
+<section class="lb-screen-block" id="tv-paused">
+  <div class="lb-screen-head">
+    <h3>21. TV · Paused Intermission <code>tv-paused</code></h3>
+    <a class="lb-chip" href="?solo=tv-paused">Solo View</a>
+  </div>
+  <p class="lb-motion-note">Motion: Calm 250ms veil fade; timers freeze cleanly until the leader taps Resume.</p>
+  <div class="lb-tv-frame">
+    <div class="tv-stage" data-scene="hall" role="region" aria-label="Game Paused">
+      <div class="tv-shell">
+        <header class="tv-topbar">
+          <div class="tv-kicker">Intermission · Timers Held</div>
+          <div class="tv-room-pill">Room <strong>PLUM</strong></div>
+        </header>
+
+        <article class="paper-card paper-card--framed tv-paused-veil">
+          <img src="../public/art/figgis.webp" alt="Mr Figgis" style="width:100%;border-radius:var(--radius-sm);border:2px solid var(--ink-900);">
+          <div style="display:flex;flex-direction:column;gap:calc(1.0*var(--u));">
+            <span class="badge badge--gold" style="align-self:flex-start;">Paused by Bartholomew_99</span>
+            <h2 class="tv-title tv-title--xl" style="color:var(--bottle-900);">A brief intermission.</h2>
+            <p class="tv-body" style="color:var(--ink-700);">Top up the tea, fetch a mince pie, and tap <strong>Resume</strong> on the leader's phone whenever everyone is back on the sofa.</p>
+          </div>
+        </article>
+
+        <footer class="tv-caption">
+          <img class="tv-caption__avatar" src="../public/art/figgis.webp" alt="Mr Figgis">
+          <div><span class="tv-caption__speaker">Mr Figgis:</span>"No rush at all. I shall keep an eye on the clock—and the remaining sherry."</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     PART B: PHONE CONTROLLER SCREENS (13 screens · 390x844 & 375x667)
+     ========================================================================= -->
+<h2 id="phone-screens" class="lb-section-title">Phone Controller Screens (13 · 390×844 &amp; 375×667)</h2>
+
+<div class="lb-phone-grid">
+
+  <!-- 1. PHONE: JOIN -->
+  <section class="lb-screen-block" id="phone-join">
+    <div class="lb-screen-head">
+      <h3>1. Phone · Join <code>phone-join</code></h3>
+      <a class="lb-chip" href="?solo=phone-join">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Parlour · Mistletoe Hall</div>
+          <span class="badge badge--gold" style="font-size:12px;">Guest Pass</span>
+        </header>
+        <div class="phone-body" style="justify-content:center;">
+          <form class="paper-card paper-card--framed" style="padding:22px 18px;display:flex;flex-direction:column;gap:16px;" onsubmit="return false;">
+            <div style="text-align:center;">
+              <h1 class="phone-heading" style="color:var(--bottle-900);font-size:28px;">Step Inside</h1>
+              <p class="phone-lead">Enter the four-letter code on the television.</p>
+            </div>
+            <label class="field">
+              <span class="field__label"><span>Room code</span><span>4 letters</span></span>
+              <input class="field__input field__input--code" type="text" maxlength="4" value="PLUM" aria-label="Room code">
+            </label>
+            <label class="field">
+              <span class="field__label"><span>Your nickname</span><span>14 / 14</span></span>
+              <input class="field__input" type="text" maxlength="14" value="Bartholomew_99" aria-label="Your nickname">
+            </label>
+            <button type="submit" class="btn btn--primary btn--full" style="font-size:19px;">Enter the Hall</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PHONE: PICK SUSPECT -->
+  <section class="lb-screen-block" id="phone-pick-suspect">
+    <div class="lb-screen-head">
+      <h3>2. Phone · Pick Suspect <code>phone-pick-suspect</code></h3>
+      <a class="lb-chip" href="?solo=phone-pick-suspect">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__who">
+            <img class="phone-header__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="phone-header__title">Bartholomew_99</div><div class="phone-header__sub">Room PLUM · Leader</div></div>
+          </div>
+          <span class="badge badge--gold" style="font-size:12px;">8 / 8</span>
+        </header>
+        <div class="phone-body">
+          <div>
+            <h1 class="phone-heading" style="color:var(--cream-50);">Choose your suspect</h1>
+            <p class="phone-lead phone-lead--dark">Look closely—later clues describe what you wear.</p>
+          </div>
+          <div class="phone-suspect-grid">
+            <button type="button" class="phone-suspect-btn phone-suspect-btn--selected" aria-pressed="true">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/sprout-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Lady Araminta</span><span class="phone-suspect-btn__meta">&#10003; Yours</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn phone-suspect-btn--taken" disabled>
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/cranberry-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Col. Cranberry</span><span class="phone-suspect-btn__meta">Taken · Mabel</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/parsnip-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Prof. Parsnip</span><span class="phone-suspect-btn__meta">Available</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn phone-suspect-btn--taken" disabled>
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/clementine-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Dame Clementine</span><span class="phone-suspect-btn__meta">Taken · Gwen</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/butterworth-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Baron Butterworth</span><span class="phone-suspect-btn__meta">Available</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/thistle-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Miss Thistle</span><span class="phone-suspect-btn__meta">Available</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/cracker-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Capt. Cracker</span><span class="phone-suspect-btn__meta">Available</span></span>
+            </button>
+            <button type="button" class="phone-suspect-btn">
+              <img class="phone-suspect-btn__img" src="../public/art/suspects/nutmeg-thumb.webp" alt="">
+              <span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Chef Nutmeg</span><span class="phone-suspect-btn__meta">Available</span></span>
+            </button>
+          </div>
+          <div class="paper-card" style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+            <span class="field__label"><span>Game length (Leader)</span></span>
+            <div class="segmented">
+              <button type="button" class="segmented__opt">Short (~15m)</button>
+              <button type="button" class="segmented__opt segmented__opt--active" aria-pressed="true">Full (~25m)</button>
+            </div>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--gold btn--full" style="font-size:18px;">Start the Mystery</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PHONE: WAITING -->
+  <section class="lb-screen-block" id="phone-waiting">
+    <div class="lb-screen-head">
+      <h3>3. Phone · Waiting (Leader Controls) <code>phone-waiting</code></h3>
+      <a class="lb-chip" href="?solo=phone-waiting">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__who">
+            <img class="phone-header__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="phone-header__title">Bartholomew_99</div><div class="phone-header__sub">Lady Araminta Sprout</div></div>
+          </div>
+          <span class="badge badge--gold" style="font-size:12px;">4,125 pts</span>
+        </header>
+        <div class="phone-body" style="justify-content:center;">
+          <article class="paper-card paper-card--framed" style="padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <img src="../public/art/suspects/sprout-thumb.webp" alt="Lady Araminta Sprout" style="width:92px;height:92px;border-radius:50%;border:3px solid var(--ink-950);">
+            <h1 class="phone-heading" style="color:var(--bottle-900);">Eyes on the telly</h1>
+            <p class="phone-lead">Your tall tale is sealed in the library. Waiting for two more guests to finish writing.</p>
+            <div class="brass-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          </article>
+
+          <div class="parlour-card" style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-weight:700;font-size:14px;color:var(--candle-300);">Leader Controls</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn--paper" style="font-size:15px;">Pause</button>
+              <button type="button" class="btn btn--paper" style="font-size:15px;">Skip Timer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PHONE: ENVELOPE — SIGNATURE MOMENT #2 -->
+  <section class="lb-screen-block" id="phone-envelope">
+    <div class="lb-screen-head">
+      <h3>4. Phone · Sealed Envelope (Signature Moment) <code>phone-envelope</code></h3>
+      <a class="lb-chip" href="?solo=phone-envelope">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__who">
+            <img class="phone-header__thumb" src="../public/art/suspects/butterworth-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="phone-header__title">SirPuddington</div><div class="phone-header__sub">Baron Butterworth</div></div>
+          </div>
+          <span class="badge badge--claret" style="font-size:12px;">Private</span>
+        </header>
+        <!-- Motion: Pointerdown opens envelope flap (rotateX 155deg) and lifts secret card; pointerup immediately re-seals so passers-by cannot peek -->
+        <div class="phone-body">
+          <div style="text-align:center;">
+            <h1 class="phone-heading" style="color:var(--cream-50);">Your Private Envelope</h1>
+            <p class="phone-lead phone-lead--dark">Press and hold the wax seal. Let go to hide it again.</p>
+          </div>
+
+          <div class="envelope-stage">
+            <div class="envelope" role="button" tabindex="0" aria-label="Press and hold to open your secret envelope" id="demo-envelope">
+              <div class="envelope__flap" aria-hidden="true"></div>
+              <div class="envelope__seam-bottom" aria-hidden="true"></div>
+              <div class="wax-seal envelope__seal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 17a7 7 0 0 1 14 0v2H5v-2zm7-12c1.4 0 2.5 1.1 2.5 2.5S13.4 10 12 10 9.5 8.9 9.5 7.5 10.6 5 12 5z"/></svg>
+                <span>Hold</span>
+              </div>
+              <div class="envelope__prompt">Hold to peek inside</div>
+
+              <div class="envelope__secret envelope__secret--thief">
+                <span class="badge badge--gold" style="font-size:12px;">Shhh · Secret Role</span>
+                <div class="phone-heading" style="color:var(--cream-50);font-size:24px;">You took the pudding!</div>
+                <p style="margin:0;font-size:14px;color:var(--cream-100);">Blend in, spoil a rival's round score during the Hush, and throw everyone off your trail.</p>
+              </div>
+            </div>
+
+            <!-- Static preview of the Innocent open state for engine reference -->
+            <div class="paper-card" style="width:100%;max-width:330px;padding:12px 14px;background:var(--bottle-900);color:var(--cream-50);border-color:var(--candle-400);text-align:center;">
+              <div style="font-size:12px;font-weight:700;color:var(--candle-300);text-transform:uppercase;letter-spacing:0.08em;">Innocent State Preview</div>
+              <div style="font-family:var(--font-display);font-weight:800;font-size:19px;margin-top:2px;">You are innocent</div>
+              <div style="font-size:13px;color:var(--cream-200);margin-top:2px;">Watch the clues carefully and unmask the thief.</div>
+            </div>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--paper btn--full" id="demo-envelope-toggle" style="font-size:16px;">Preview Open / Sealed</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHONE: WRITE (Long Answer + Safe Above Keyboard) -->
+  <section class="lb-screen-block" id="phone-write">
+    <div class="lb-screen-head">
+      <h3>5. Phone · Write Tall Tale <code>phone-write</code></h3>
+      <a class="lb-chip" href="?solo=phone-write">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Round 1 · Tall Tales</div>
+          <span class="badge badge--gold" style="font-size:13px;">38s</span>
+        </header>
+        <div class="phone-body">
+          <div class="paper-card" style="padding:12px 14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--claret-800);text-transform:uppercase;">Fill the blank</div>
+            <p style="margin:4px 0 0;font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.25;">Queen Victoria's royal kitchen staff were formally forbidden from stirring the Christmas pudding with ______.</p>
+          </div>
+          <form class="paper-card" style="padding:14px;display:flex;flex-direction:column;gap:12px;" onsubmit="return false;">
+            <label class="field">
+              <span class="field__label"><span>Your convincing fib</span><span>75 / 90</span></span>
+              <textarea class="field__textarea" maxlength="90" aria-label="Your tall tale">the ceremonial silver soup ladle reserved strictly for visiting archbishops</textarea>
+            </label>
+            <button type="submit" class="btn btn--primary btn--full" style="font-size:18px;">Seal My Tall Tale</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PHONE: VOTE -->
+  <section class="lb-screen-block" id="phone-vote">
+    <div class="lb-screen-head">
+      <h3>6. Phone · Vote Tall Tale <code>phone-vote</code></h3>
+      <a class="lb-chip" href="?solo=phone-vote">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Spot the Genuine Truth</div>
+          <span class="badge badge--gold" style="font-size:13px;">22s</span>
+        </header>
+        <div class="phone-body">
+          <p class="phone-lead phone-lead--dark" style="font-weight:700;">Forbidden from stirring the pudding with ______:</p>
+          <div class="phone-choice-list">
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">A</span><span>a borrowed cavalry sabre</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">B</span><span>the ceremonial silver soup ladle reserved strictly for visiting archbishops</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">C</span><span>Prince Albert's favourite croquet mallet</span></button>
+            <button type="button" class="phone-choice-btn phone-choice-btn--selected" aria-pressed="true"><span class="phone-choice-btn__key">&#10003;</span><span>their left hand while humming</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">E</span><span>a freshly waxed cricket bat</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">F</span><span>a silver umbrella ferrule</span></button>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--gold btn--full" style="font-size:18px;">Lock In My Vote</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PHONE: DRAW -->
+  <section class="lb-screen-block" id="phone-draw">
+    <div class="lb-screen-head">
+      <h3>7. Phone · Sketchy Evidence Draw <code>phone-draw</code></h3>
+      <a class="lb-chip" href="?solo=phone-draw">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Sketchy Evidence</div>
+          <span class="badge badge--gold" style="font-size:13px;">54s</span>
+        </header>
+        <div class="phone-body" style="gap:10px;">
+          <div class="paper-card" style="padding:10px 12px;text-align:center;">
+            <div style="font-size:12px;font-weight:700;color:var(--claret-800);text-transform:uppercase;">Draw this (no words!)</div>
+            <div style="font-family:var(--font-display);font-weight:800;font-size:18px;">A pug balancing the stolen pudding</div>
+          </div>
+
+          <div class="draw-canvas-box" aria-label="Drawing canvas">
+            <svg viewBox="0 0 400 300" width="100%" height="100%" aria-hidden="true">
+              <rect width="400" height="300" fill="#FFFDF7"/>
+              <g fill="none" stroke="#16120F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M160 112 C160 72, 240 72, 240 112 Z" fill="#59402E"/>
+                <path d="M196 64 C194 46, 206 42, 202 64" stroke="#D8A234" stroke-width="6"/>
+                <ellipse cx="200" cy="182" rx="72" ry="62" fill="#EADEC2"/>
+                <circle cx="174" cy="172" r="8" fill="#16120F"/>
+                <circle cx="226" cy="172" r="8" fill="#16120F"/>
+                <ellipse cx="200" cy="196" rx="26" ry="18" fill="#4A3F35"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="draw-toolbar" role="group" aria-label="Ink colours">
+            <button type="button" class="swatch-btn swatch-btn--active" style="background:#16120F;" aria-label="Charcoal Ink"><span class="sr-only">Ink</span></button>
+            <button type="button" class="swatch-btn" style="background:#7A1C24;" aria-label="Claret Red"></button>
+            <button type="button" class="swatch-btn" style="background:#1D4335;" aria-label="Bottle Green"></button>
+            <button type="button" class="swatch-btn" style="background:#D8A234;" aria-label="Candle Ochre"></button>
+            <button type="button" class="swatch-btn" style="background:#59402E;" aria-label="Walnut Brown"></button>
+          </div>
+
+          <div class="draw-actions">
+            <button type="button" class="btn btn--paper" style="font-size:14px;padding:8px;">Thin / Bold</button>
+            <button type="button" class="btn btn--paper" style="font-size:14px;padding:8px;">Undo</button>
+            <button type="button" class="btn btn--paper" style="font-size:14px;padding:8px;">Clear</button>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--primary btn--full" style="font-size:18px;">Pin Up Sketch</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PHONE: GUESS -->
+  <section class="lb-screen-block" id="phone-guess">
+    <div class="lb-screen-head">
+      <h3>8. Phone · Guess Drawing <code>phone-guess</code></h3>
+      <a class="lb-chip" href="?solo=phone-guess">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Exhibit #3 · Pick Title</div>
+          <span class="badge badge--gold" style="font-size:13px;">18s</span>
+        </header>
+        <div class="phone-body" style="justify-content:center;">
+          <div style="text-align:center;">
+            <h1 class="phone-heading" style="color:var(--cream-50);">Look at the telly!</h1>
+            <p class="phone-lead phone-lead--dark">Which title was the artist trying to draw?</p>
+          </div>
+          <div class="phone-choice-list">
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">A</span><span>A badger escaping down a chimney</span></button>
+            <button type="button" class="phone-choice-btn phone-choice-btn--selected" aria-pressed="true"><span class="phone-choice-btn__key">&#10003;</span><span>A pug balancing the stolen pudding</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">C</span><span>A walnut wearing a festive wig</span></button>
+            <button type="button" class="phone-choice-btn"><span class="phone-choice-btn__key">D</span><span>Mr Figgis losing his temper</span></button>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--gold btn--full" style="font-size:18px;">Submit Guess</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PHONE: NUMBER -->
+  <section class="lb-screen-block" id="phone-number">
+    <div class="lb-screen-head">
+      <h3>9. Phone · Wild Guess Number <code>phone-number</code></h3>
+      <a class="lb-chip" href="?solo=phone-number">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Round 3 · Wild Guess</div>
+          <span class="badge badge--gold" style="font-size:13px;">16s</span>
+        </header>
+        <div class="phone-body">
+          <div class="paper-card" style="padding:12px 14px;">
+            <p style="margin:0;font-family:var(--font-display);font-weight:700;font-size:16px;line-height:1.25;">How many raisins went into the world's largest Christmas pudding (1992)?</p>
+          </div>
+          <div class="paper-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+            <div class="number-readout">
+              <div class="number-readout__val">14,250</div>
+              <div class="number-readout__unit">raisins</div>
+            </div>
+            <input class="number-range" type="range" min="1000" max="25000" step="50" value="14250" aria-label="Your guess in raisins">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink-700);">
+              <span>1,000</span><span>13,000</span><span>25,000</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="stepper-btn">-500</button>
+              <button type="button" class="stepper-btn">-50</button>
+              <button type="button" class="stepper-btn">+50</button>
+              <button type="button" class="stepper-btn">+500</button>
+            </div>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--primary btn--full" style="font-size:18px;">Lock In 14,250</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. PHONE: HUSH (Identical Grid for Innocent & Thief!) -->
+  <section class="lb-screen-block" id="phone-hush">
+    <div class="lb-screen-head">
+      <h3>10. Phone · The Hush (Identical Grid) <code>phone-hush</code></h3>
+      <a class="lb-chip" href="?solo=phone-hush">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">The Hush · Secret Tap</div>
+          <span class="badge badge--gold" style="font-size:13px;">15s</span>
+        </header>
+        <div class="phone-body">
+          <!-- Innocent prompt: "Who do you suspect?" | Thief prompt: "Whose score shall we spoil?" (Same exact grid below!) -->
+          <div class="parlour-card" style="padding:12px 14px;text-align:center;">
+            <h1 class="phone-heading" style="color:var(--candle-300);font-size:22px;">Who do you suspect?</h1>
+            <p class="phone-lead phone-lead--dark" style="font-size:13px;margin-top:2px;">Thief sees the exact same grid ("Whose score shall we spoil?").</p>
+          </div>
+          <div class="phone-suspect-grid">
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Col. Cranberry</span><span class="phone-suspect-btn__meta">AuntieMabel</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Prof. Parsnip</span><span class="phone-suspect-btn__meta">DrWobbleton</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/clementine-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Dame Clementine</span><span class="phone-suspect-btn__meta">GwendolynRose</span></span></button>
+            <button type="button" class="phone-suspect-btn phone-suspect-btn--selected" aria-pressed="true"><img class="phone-suspect-btn__img" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Baron Butterworth</span><span class="phone-suspect-btn__meta">&#10003; Selected</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/thistle-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Miss Thistle</span><span class="phone-suspect-btn__meta">Pippa</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/cracker-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Capt. Cracker</span><span class="phone-suspect-btn__meta">GrandpaArthur</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Chef Nutmeg</span><span class="phone-suspect-btn__meta">Toby-the-Great</span></span></button>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--primary btn--full" style="font-size:18px;">Confirm Quietly</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. PHONE: ACCUSE -->
+  <section class="lb-screen-block" id="phone-accuse">
+    <div class="lb-screen-head">
+      <h3>11. Phone · Final Accusation <code>phone-accuse</code></h3>
+      <a class="lb-chip" href="?solo=phone-accuse">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Final Accusation</div>
+          <span class="badge badge--claret" style="font-size:13px;">21s</span>
+        </header>
+        <div class="phone-body">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge--gold" style="font-size:12px;">No Hat</span>
+            <span class="badge badge--gold" style="font-size:12px;">Wears Red</span>
+            <span class="badge badge--gold" style="font-size:12px;">Has an Animal</span>
+          </div>
+          <div class="phone-suspect-grid">
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/cranberry-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Col. Cranberry</span><span class="phone-suspect-btn__meta">AuntieMabel</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/parsnip-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Prof. Parsnip</span><span class="phone-suspect-btn__meta">DrWobbleton</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/clementine-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Dame Clementine</span><span class="phone-suspect-btn__meta">GwendolynRose</span></span></button>
+            <button type="button" class="phone-suspect-btn phone-suspect-btn--selected" aria-pressed="true"><img class="phone-suspect-btn__img" src="../public/art/suspects/butterworth-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Baron Butterworth</span><span class="phone-suspect-btn__meta">&#10003; Accusing</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/thistle-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Miss Thistle</span><span class="phone-suspect-btn__meta">Pippa</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/cracker-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Capt. Cracker</span><span class="phone-suspect-btn__meta">GrandpaArthur</span></span></button>
+            <button type="button" class="phone-suspect-btn"><img class="phone-suspect-btn__img" src="../public/art/suspects/nutmeg-thumb.webp" alt=""><span class="phone-suspect-btn__info"><span class="phone-suspect-btn__name">Chef Nutmeg</span><span class="phone-suspect-btn__meta">Toby-the-Great</span></span></button>
+          </div>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--primary btn--full" style="font-size:18px;">Accuse Baron Butterworth</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. PHONE: RESULT -->
+  <section class="lb-screen-block" id="phone-result">
+    <div class="lb-screen-head">
+      <h3>12. Phone · Final Result <code>phone-result</code></h3>
+      <a class="lb-chip" href="?solo=phone-result">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__who">
+            <img class="phone-header__thumb" src="../public/art/suspects/sprout-thumb.webp" alt="">
+            <div style="min-width:0;"><div class="phone-header__title">Bartholomew_99</div><div class="phone-header__sub">Lady Araminta Sprout</div></div>
+          </div>
+          <span class="badge badge--gold" style="font-size:12px;">1st of 8</span>
+        </header>
+        <div class="phone-body" style="justify-content:center;">
+          <article class="paper-card paper-card--framed" style="padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
+            <span class="badge badge--bottle">&#9733; Champion Sleuth</span>
+            <img src="../public/art/suspects/sprout-thumb.webp" alt="Lady Araminta Sprout" style="width:96px;height:96px;border-radius:50%;border:3px solid var(--claret-800);">
+            <h1 class="phone-heading" style="color:var(--bottle-900);font-size:32px;">6,625 pts</h1>
+            <p class="phone-lead">You caught Baron Butterworth red-handed (+1,500) and won the whole afternoon!</p>
+            <div style="width:100%;border-top:1px dashed var(--ink-700);padding-top:10px;display:flex;flex-direction:column;gap:6px;text-align:left;font-size:14px;">
+              <div style="display:flex;justify-content:space-between;"><span>Tall Tales</span><strong>+2,000</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Sketchy Evidence (spoiled)</span><strong>+625</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Wild Guess</span><strong>+2,500</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Correct Accusation</span><strong>+1,500</strong></div>
+            </div>
+          </article>
+        </div>
+        <footer class="phone-footer">
+          <button type="button" class="btn btn--gold btn--full" style="font-size:18px;">Play Again (Fresh Questions)</button>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. PHONE: RECONNECTING -->
+  <section class="lb-screen-block" id="phone-reconnecting">
+    <div class="lb-screen-head">
+      <h3>13. Phone · Reconnecting <code>phone-reconnecting</code></h3>
+      <a class="lb-chip" href="?solo=phone-reconnecting">Solo</a>
+    </div>
+    <div class="lb-phone-device">
+      <div class="phone-stage">
+        <header class="phone-header">
+          <div class="phone-header__title">Parlour · Room PLUM</div>
+          <span class="badge badge--claret" style="font-size:12px;">Reconnecting</span>
+        </header>
+        <div class="phone-body" style="justify-content:center;">
+          <article class="paper-card paper-card--framed" style="padding:24px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <img src="../public/art/figgis.webp" alt="Mr Figgis" style="width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:center 16%;border:3px solid var(--ink-950);">
+            <h1 class="phone-heading" style="color:var(--bottle-900);">Holding your seat...</h1>
+            <p class="phone-lead">The Wi-Fi flickered for a moment, Bartholomew_99. We are restoring you right back to Lady Araminta Sprout.</p>
+            <div class="brass-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <button type="button" class="btn btn--bottle btn--full" style="margin-top:6px;">Reconnect Now</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<script>
+  // Lookbook helper: ?solo=<section-id> isolates one TV or phone screen fullscreen for visual QA.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var solo = params.get('solo');
+    if (solo) {
+      var target = document.getElementById(solo);
+      if (target) {
+        document.body.classList.remove('lookbook-mode');
+        document.body.classList.add('solo-mode');
+        target.classList.add('is-solo');
+      }
+    }
+    // Interactive demo for the Sealed Envelope hold-to-open gesture
+    var env = document.getElementById('demo-envelope');
+    var toggle = document.getElementById('demo-envelope-toggle');
+    if (env && toggle) {
+      toggle.addEventListener('click', function () {
+        env.classList.toggle('envelope--open');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
