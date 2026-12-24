@@ -85,3 +85,7 @@ export function nickname(parent: HTMLElement, text: string) {
   observer.observe(slot);
   observer.observe(ink);
 }
+export function clueBadge(text: string) {
+  const phrase = text.replace(/^The thief /, "").replace(/\.$/, "");
+  return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+}

@@ -50,6 +50,14 @@ function connect(onOpen: () => void = restore) {
   ws.onopen = onOpen;
   ws.onmessage = (e) => {
     const v = JSON.parse(e.data);
+    if (v.retry) {
+      if (v.serial === state?.serial) {
+        const alert = main.querySelector(".retry");
+        if (alert) alert.textContent = v.retry;
+        main.querySelector("input")?.select();
+      }
+      return;
+    }
     if (v.error) {
       if (v.error.includes("expired") || v.error.includes("not found"))
         localStorage.removeItem(key);
@@ -58,6 +66,7 @@ function connect(onOpen: () => void = restore) {
         const c = box(main, "tv-doors");
         const p = box(c, "tv-doors__plaque", v.error);
         button(p, "Try again", restore);
+        button(p, "Return to doors", () => location.reload(), "btn btn--paper");
       } else entry(v.error);
       return;
     }
@@ -70,7 +79,10 @@ function connect(onOpen: () => void = restore) {
       );
     localStorage.setItem(key, JSON.stringify({ code: v.code, token: v.token }));
     const fresh =
-      !state || state.serial !== v.serial || state.paused !== v.paused;
+      !state ||
+      state.serial !== v.serial ||
+      state.paused !== v.paused ||
+      state.waiting !== v.waiting;
     const previous = state;
     state = v;
     deadline = Date.now() + v.remaining;
@@ -111,8 +123,35 @@ function connect(onOpen: () => void = restore) {
       main.dataset.cue = "";
       window.scrollTo(0, 0);
     }
-    if (tv) stage(v, phase, fresh);
-    else phone(v, phase, send);
+    if (tv) {
+      stage(v, phase, fresh);
+      if (v.needsAck && !v.paused) {
+        // Wait for the actual TV cue, then two paints before releasing phone results.
+        const shown = () => {
+          if (state?.serial !== v.serial || state.paused) return;
+          const cue = main.dataset.cue || "";
+          if (
+            (phase === "clue" && (!cue || cue.startsWith("clue-intro"))) ||
+            (phase === "thief-reveal" && !["caught", "escaped"].includes(cue))
+          ) {
+            setTimeout(shown, 60);
+            return;
+          }
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() =>
+              setTimeout(
+                () => {
+                  if (state?.serial === v.serial && !state.paused)
+                    send("presented");
+                },
+                phase === "podium" ? 1100 : 500,
+              ),
+            ),
+          );
+        };
+        shown();
+      }
+    } else phone(v, phase, send);
     tick();
   };
   ws.onclose = (e) => {
@@ -138,6 +177,8 @@ function connect(onOpen: () => void = restore) {
       return;
     }
     if (e.code === 4001 || e.code === 4002) {
+      main.dataset.phase = "departed";
+      if (!tv) tag(main, "header", "phone-header", "Parlour · Mistletoe Hall");
       if (e.code === 4001) localStorage.removeItem(key);
       const p = box(
         main,
@@ -172,14 +213,14 @@ if (tv) {
   const film = tag(document.head, "link");
   film.rel = "stylesheet";
   film.href = "/film/story.css";
-  doors(() => {
+  doors((roomCode?: string) => {
     if (opened) return;
     opened = true;
     unlock();
     fx("tap");
     void document.documentElement.requestFullscreen?.().catch(() => {});
     void navigator.wakeLock?.request("screen").catch(() => {});
-    connect();
+    connect(roomCode ? () => send("tv-join", { code: roomCode }) : restore);
   });
 } else {
   const viewport = window.visualViewport;

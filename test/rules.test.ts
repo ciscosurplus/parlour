@@ -122,15 +122,22 @@ test("serialised per-client frames hide roles, other tokens, private work and ou
         if (p.id !== m.me) assert(!JSON.stringify(m).includes(p.token));
       assert.equal(m.data.thief, undefined);
       assert.equal(m.answers, undefined);
-      assert.equal(m.data.guesses !== undefined, m.phase === "number-reveal");
+      assert.equal(
+        m.data.guesses !== undefined,
+        m.phase === "number-reveal" && !m.waiting,
+      );
       if (!m.phase.endsWith("reveal")) assert.equal(m.data.answer, undefined);
       if (m.phase === "drawing-guess") assert.equal(m.data.artist, undefined);
-      if (m.phase === "drawing-reveal") assert(Number.isInteger(m.data.artist));
+      if (!m.waiting && m.phase === "drawing-reveal")
+        assert(Number.isInteger(m.data.artist));
       if (m.phase === "drawing") assert.equal(m.own, titles.get(m.me));
       if (m.phase === "drumroll")
         assert(m.players.every((p: any) => p.score === undefined));
     }
   r.next();
+  for (const log of messages.slice(1))
+    assert.equal(log.at(-1).data.thief, undefined);
+  r.action(r.tv, { type: "presented", serial: r.serial });
   for (const log of messages) assert.equal(log.at(-1).data.thief, r.thief);
 });
 test("truth, fooling votes, sabotage, artist points and accusation", () => {
@@ -239,10 +246,13 @@ test("lie authors and fooled voters appear individually before the silent truth"
   answer(0, r.data.options.indexOf("Tin"));
   const shown: string[] = [];
   r.next();
+  assert.equal(String(r.phase), "missed-lies");
+  assert.equal(r.data.missed.length, 1);
+  r.next();
   while (r.phase === "lie-reveal") {
     shown.push(r.data.lie);
     assert.equal(r.data.answer, undefined);
-    assert.equal(r.end - r.started, 5000);
+    assert.equal(r.end - r.started, 6000);
     assert.deepEqual(
       r.players.map((p) => p.score),
       [0, 0, 0],
@@ -253,7 +263,7 @@ test("lie authors and fooled voters appear individually before the silent truth"
     }
     r.next();
   }
-  assert.equal(shown.length, 3);
+  assert.equal(shown.length, 2);
   assert(shown.includes("Copper") && shown.includes("Tin"));
   assert.equal(r.phase, "truth-intro");
   r.next();
@@ -383,4 +393,40 @@ test("shuffled exhibits retain each artist's title and eligibility", () => {
     assert.deepEqual(order.sort(), [0, 1, 2]);
   }
   assert(orders.size > 1);
+});
+
+test("typing the truth stays private and permits a new lie", () => {
+  const { r, go, messages, answer } = setup();
+  go("writing");
+  const q = tt.find((x) => x.prompt === r.data.prompt)!;
+  const before = messages.map((a) => a.length);
+  for (const v of [q.answer, ...q.alsoAccept]) {
+    answer(0, " " + v.toUpperCase() + ".");
+    assert(r.can(r.players[0]));
+    assert.equal(
+      messages[1].at(-1).retry,
+      "Too close to the truth. Invent something else.",
+    );
+    for (const i of [0, 2, 3]) assert.equal(messages[i].length, before[i]);
+  }
+  answer(0, "An orange nose");
+  assert.equal(r.answers.get(0), "An orange nose");
+});
+test("phone reveals, scores and clues wait for the TV to paint", () => {
+  const { r, messages } = setup();
+  while (r.steps.length) {
+    r.next();
+    if (!messages[0].at(-1).needsAck) continue;
+    const ack = { type: "presented", serial: r.serial };
+    r.action(r.players[0], ack);
+    for (const log of messages.slice(1)) {
+      const m = log.at(-1);
+      assert(m.waiting);
+      assert.deepEqual(m.data, {});
+      assert(m.players.every((x: any) => x.score === undefined));
+      assert.equal(m.clues.length, 0);
+    }
+    r.action(r.tv, ack);
+    assert(messages.slice(1).every((log) => !log.at(-1).waiting));
+  }
 });

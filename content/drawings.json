@@ -47,7 +47,7 @@
   {"id": "dr-046", "title": "A parrot telling a secret", "decoys": ["A parrot being rude to a pirate", "A pigeon on the telephone", "A parrot whispering to a cat"]},
   {"id": "dr-047", "title": "A sausage on the run", "decoys": ["A sausage dog with no dog", "A sausage escaping from a frying pan", "A gherkin in trainers"]},
   {"id": "dr-048", "title": "A knight who cannot sit down", "decoys": ["A knight stuck in his armour", "A robot riding a horse", "A knight with an itch"]},
-  {"id": "dr-049", "title": "A submarine in a bathtub", "decoys": ["A whale in a bathtub", "A duck being followed by a submarine", "A boat that has sunk in the bath"]},
+  {"id": "dr-049", "title": "A submarine in a bath", "decoys": ["A whale in a bath", "A duck being followed by a submarine", "A boat that has sunk in the bath"]},
   {"id": "dr-050", "title": "A cake that is far too tall", "decoys": ["A wedding cake falling over", "A baker standing on a cake", "A leaning tower made of pudding"]},
   {"id": "dr-051", "title": "A frog in a top hat", "decoys": ["A frog going to the opera", "A magician who became a frog", "A toad selling a house"]},
   {"id": "dr-052", "title": "A mole with a map", "decoys": ["A mole who came up in the kitchen", "A mole digging for treasure", "A badger lost underground"]},

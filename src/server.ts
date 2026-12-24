@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { createReadStream, statSync } from "node:fs";
 import { randomInt } from "node:crypto";
 import { WebSocketServer, type WebSocket } from "ws";
-import { Room, Seat } from "./game.ts";
+import { Room, Seat, token } from "./game.ts";
 export const rooms = new Map<string, Room>();
 export const server = createServer((req, res) => {
   res.setHeader("X-Robots-Tag", "noindex, nofollow");
@@ -278,7 +278,11 @@ wss.on("connection", (ws, req) => {
     } else {
       r = rooms.get(m.code);
       if (!r) return error("Room not found.");
-      if (m.type === "resume") {
+      if (m.type === "tv-join") {
+        if (r.tv.ws) return error("The television is still connected.");
+        p = r.tv;
+        p.token = token();
+      } else if (m.type === "resume") {
         p = returning;
         if (!p) return error("Seat expired.");
       } else {
@@ -320,6 +324,7 @@ wss.on("connection", (ws, req) => {
     p.ws?.close(4002);
     p.ws = ws;
     r.active = now;
+    r.checkTV(now);
     r.broadcast();
   }
 });
@@ -348,7 +353,10 @@ export function maintain(now = Date.now()) {
       if (since !== undefined) {
         if (now - since >= 600000) endRoom(r, 4001);
       } else if (now - r.active >= 7200000) endRoom(r, 4001);
-      else r.tick(now);
+      else {
+        r.checkTV(now);
+        r.tick(now);
+      }
     });
 }
 setInterval(maintain, 150).unref();

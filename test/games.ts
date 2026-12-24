@@ -133,7 +133,6 @@ async function game(size: number, full: boolean, ios: boolean) {
       await lead.getByText("Pause", { exact: true }).click();
       await tv.locator("[data-phase=paused]").waitFor();
       await shot(tv, "tv-paused");
-      await lead.locator("summary").click();
       await lead.getByText("Resume", { exact: true }).click();
       await sync(tv);
     }

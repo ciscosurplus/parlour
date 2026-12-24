@@ -189,7 +189,7 @@ async function render(width: number, height: number) {
   }
   if (tv) {
     await shot("doors");
-    await p.locator("button").click();
+    await p.getByText("Open the doors").click();
   } else {
     await p.getByPlaceholder("Nickname").fill(players[0].name);
     await shot("join");
@@ -376,6 +376,13 @@ async function render(width: number, height: number) {
     [],
     { can: false },
   );
+  if (tv)
+    await view(
+      "missed-lies",
+      { missed: lies.map((lie, i) => ({ lie, authors: [i] })) },
+      [],
+      { can: false },
+    );
   await view("truth-intro", { prompt }, ["truth"], { can: false });
   await view("truth-reveal", { prompt, answer, right: 3 }, [], { can: false });
   await view("hush", {}, ["hush-1"], { role: false });
@@ -429,7 +436,12 @@ async function render(width: number, height: number) {
   await view("drawing-guess", evidence);
   await view(
     "drawing-reveal",
-    { ...evidence, answer: titles[0], right: 7 },
+    {
+      ...evidence,
+      answer: titles[0],
+      right: 7,
+      correct: [0, 2, 3, 4, 5, 6, 7],
+    },
     ["truth"],
     { can: false },
   );
@@ -439,7 +451,7 @@ async function render(width: number, height: number) {
     await view("number-question", data, [], {}, "year-slider");
     if (!tv) await p.locator(".stepper-btn").nth(2).click();
     assert(
-      !/\d,\d{3}/.test(
+      !/(?<!\+)\d,\d{3}/.test(
         await p.locator(tv ? ".action" : ".phone-body").innerText(),
       ),
     );
@@ -451,7 +463,7 @@ async function render(width: number, height: number) {
       "year-answer",
     );
     assert(
-      !/\d,\d{3}/.test(
+      !/(?<!\+)\d,\d{3}/.test(
         await p.locator(tv ? ".action" : ".phone-body").innerText(),
       ),
     );
@@ -469,6 +481,21 @@ async function render(width: number, height: number) {
     { ...q, guesses: [12, 13, 14, 26, 335, 400, 590, 600] },
     [],
     { can: false },
+  );
+  await view(
+    "number-reveal",
+    {
+      min: 1,
+      max: 100,
+      unit: "miles",
+      step: 1,
+      reveal: "A long walk.",
+      answer: 73,
+      guesses: [73, 73, 72, 74, 65, 65, 75, 76],
+    },
+    [],
+    { can: false },
+    "cluster",
   );
   await view("accusation", {}, ["accuse"]);
   await view("drumroll", {}, ["accuse-locked", "drumroll"], { can: false });

@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import {
   tag,
+  clueBadge,
   nickname,
   box,
   badge,
@@ -18,13 +19,14 @@ import {
   type Guest,
 } from "./ui.ts";
 import { fx, speak } from "./music.ts";
+import { numberScore } from "./rules.ts";
 import { pad } from "./pad.ts";
 
 const paper = "paper-card paper-card--framed ";
 const title = (p: HTMLElement, t: string, size = "lg") =>
   tag(p, "h1", "tv-title tv-title--" + size, t);
 const rule = (p: HTMLElement) => tag(box(p, "book-rule"), "span", "", "✦");
-export function doors(open: () => void) {
+export function doors(open: (code?: string) => void) {
   main.dataset.phase = "doors";
   main.dataset.scene = "title";
   const plaque = box(box(main, "tv-doors"), "tv-doors__plaque");
@@ -37,13 +39,37 @@ export function doors(open: () => void) {
     "tv-body",
     "Three to eight guests, one television, and a mysteriously empty silver platter.",
   );
-  button(plaque, "Open the doors", open, "btn btn--gold tv-doors__cta");
+  button(plaque, "Open the doors", () => open(), "btn btn--gold tv-doors__cta");
+  const link = button(
+    plaque,
+    "Rejoin an existing room",
+    () => {
+      link.hidden = true;
+      form.hidden = false;
+      input.focus();
+    },
+    "tv-rejoin",
+  );
+  const form = tag(plaque, "form", "tv-rejoin-form");
+  form.hidden = true;
+  const input = tag(form, "input", "field__input field__input--code");
+  input.placeholder = "ABCD";
+  input.ariaLabel = "Room code";
+  input.maxLength = 4;
+  input.pattern = "[a-zA-Z]{4}";
+  input.required = true;
+  tag(form, "button", "btn btn--gold", "Rejoin");
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    open(input.value.toUpperCase());
+  };
 }
 function roster(
   parent: HTMLElement,
   guests: Guest[],
   leader?: number,
   ready?: number[],
+  possible?: number[],
 ) {
   const list = box(parent, "tv-lobby__roster");
   if (guests.length <= 4) list.classList.add("few");
@@ -52,6 +78,7 @@ function roster(
       list,
       "suspect-card" + (!p.name ? " suspect-card--empty" : ""),
     );
+    if (possible && !possible.includes(p.id)) row.classList.add("eliminated");
     if (p.id === leader || ready?.includes(p.id))
       badge(
         row,
@@ -130,43 +157,46 @@ function scale(parent: HTMLElement, d: any, guests: Guest[]) {
   const chart = box(panel, "tv-scale-track-wrap");
   box(chart, "tv-scale-track");
   const pos = (v: number) => (100 * (v - d.min)) / (d.max - d.min) + "%";
-  const groups = new Map<number, Guest[]>();
-  for (const p of guests) {
-    const n = d.guesses[p.id];
-    if (n === undefined) continue;
-    groups.set(n, [...(groups.get(n) ?? []), p]);
-  }
-  const last = [-Infinity, -Infinity];
-  const pins = [...groups.entries()].sort(([a], [b]) => a - b);
-  pins.forEach(([v, ps], i) => {
-    // Cluster dense guesses on the track. The list below retains every value.
-    const x = parseFloat(pos(v));
-    const lane = last.findIndex((left) => x - left > 11);
-    if (lane < 0) {
-      const dot = box(chart, "scale-dot");
-      dot.style.left = pos(v);
-      return;
-    }
-    last[lane] = x;
-    const pin = box(chart, "tv-scale-pin" + (lane ? " tv-scale-pin--low" : ""));
-    pin.style.left = pos(v);
-    box(pin, "tv-scale-pin__val", formatGuess(v, d.unit));
-    image(pin, ps[0].id, "tv-mini-thumb");
-  });
+  const guesses = guests
+    .filter((p) => d.guesses[p.id] !== undefined)
+    .map((p) => ({ guest: p, value: d.guesses[p.id] as number }))
+    .sort(
+      (a, b) => Math.abs(a.value - d.answer) - Math.abs(b.value - d.answer),
+    );
+  const all = guesses.map((x) => x.value);
   const marker = box(chart, "tv-scale-answer-marker");
   marker.style.left = pos(d.answer);
   const labels = box(panel, "tv-topbar");
-  for (const n of [d.min, (d.min + d.max) / 2, d.max])
+  const step = d.step || 1;
+  for (const n of [
+    d.min,
+    d.min + Math.floor((d.max - d.min) / (2 * step)) * step,
+    d.max,
+  ])
     box(labels, "", formatGuess(n, d.unit));
   const results = box(panel, "tv-status-rail");
-  for (const [v, ps] of pins.sort(
-    ([a], [b]) => Math.abs(a - d.answer) - Math.abs(b - d.answer),
-  ))
-    for (const p of ps) {
-      const cell = box(results, "guess-result");
-      nickname(cell, p.name);
-      cell.append(" · " + formatGuess(v, d.unit));
-    }
+  for (const { guest, value } of guesses) {
+    const earned = numberScore(value, all, d.answer);
+    const winner = earned >= 1000;
+    const pin = box(chart, "guess-dot" + (winner ? " best" : ""));
+    pin.style.left = pos(value);
+    const cell = box(
+      results,
+      "tv-status-chip guess-cell" + (winner ? " best" : ""),
+    );
+    image(cell, guest.id, "tv-status-chip__thumb");
+    const text = box(cell, "rail-info");
+    nickname(text, guest.name);
+    box(
+      text,
+      "",
+      formatGuess(value, d.unit) +
+        " · " +
+        (value === d.answer ? "Exact " : "") +
+        "+" +
+        points(earned),
+    );
+  }
 }
 const headings: Record<string, string> = {
   story: "Prologue · The Suspects",
@@ -176,6 +206,7 @@ const headings: Record<string, string> = {
   writing: "Tall Tales · Invent Your Fib",
   voting: "Tall Tales · Spot the Genuine Truth",
   "truth-intro": "Tall Tales · The Truth",
+  "missed-lies": "Tall Tales · Nobody fell for these",
   "lie-reveal": "Tall Tales · Caught Out",
   "truth-reveal": "Tall Tales · The Truth Revealed",
   drawing: "Sketchy Evidence · Artists’ Studio",
@@ -246,7 +277,7 @@ export function stage(s: any, phase: string, fresh: boolean) {
     const rail = box(head, "tv-clue-rail");
     for (const c of s.clues)
       if (!c.startsWith("I ") && !c.startsWith("The evidence"))
-        badge(rail, c.replace(/^The thief /, ""));
+        badge(rail, clueBadge(c));
   }
   if (phase === "lobby")
     badge(head, guests.filter((p) => p.online).length + " / 8 Guests Ready");
@@ -388,6 +419,16 @@ export function stage(s: any, phase: string, fresh: boolean) {
       });
       break;
     }
+    case "missed-lies": {
+      const grid = box(centre(), "tv-answers-grid");
+      for (const x of d.missed) {
+        const row = box(grid, "paper-card unused-lie");
+        box(row, "tv-answer-slip__text", x.lie);
+        const by = box(row, "", x.authors.length ? "" : "House decoy");
+        names(by, x.authors);
+      }
+      break;
+    }
     case "lie-reveal":
     case "truth-reveal": {
       const c = centre();
@@ -419,6 +460,14 @@ export function stage(s: any, phase: string, fresh: boolean) {
             : "Nobody fell for it.",
       );
       if (!truth && d.fooled.length) names(fooled, d.fooled);
+      if (!truth && d.authors.length && d.fooled.length)
+        badge(
+          panel,
+          "+" +
+            points(d.fooled.length * 500) +
+            (d.authors.length > 1 ? " each" : "") +
+            " · 500 per guest",
+        );
       break;
     }
     case "drawing-guess":
@@ -433,6 +482,8 @@ export function stage(s: any, phase: string, fresh: boolean) {
         nickname(credit, nick(d.artist));
         credit.append(" · +" + points(d.right * 250));
       } else credit.textContent = "Exhibit " + d.exhibit + " · Artist hidden";
+      if (d.correct?.length)
+        names(box(sheet, "correct-guests", "Correct · "), d.correct);
       const choices = box(layout, "tv-choice-stack");
       box(
         choices,
@@ -533,7 +584,7 @@ export function stage(s: any, phase: string, fresh: boolean) {
       break;
     }
     case "accusation":
-      roster(area, guests, undefined, ready);
+      roster(area, guests, undefined, ready, s.possible);
       break;
     case "thief-reveal": {
       const reveal = box(area, "thief-reveal");
@@ -558,7 +609,14 @@ export function stage(s: any, phase: string, fresh: boolean) {
       const identity = title(panel, "", "md");
       nickname(identity, nick(d.thief));
       identity.append(" · " + role(d.thief));
-      box(panel, "tv-body", d.right + " correct accusations · +1,500 each");
+      box(
+        panel,
+        "tv-body",
+        d.right +
+          " correct accusation" +
+          (d.right === 1 ? "" : "s") +
+          " · +1,500 each",
+      );
       if (!d.absent)
         badge(
           panel,

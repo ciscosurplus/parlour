@@ -102,11 +102,39 @@ try {
       );
       assert.equal(rooms.size, 1);
       console.log(engine.name(), "TV retry resumed original game and seat");
+      const fresh = await browser.newPage();
+      fresh.setDefaultTimeout(10000);
+      const rejoin = async () => {
+        await fresh.goto(urlForTv);
+        await fresh.getByText("Rejoin an existing room").click();
+        await fresh.locator("input").fill(room.code);
+        await fresh.locator("form button").click();
+      };
+      const urlForTv = base + "/tv";
+      await rejoin();
+      await fresh.getByText("The television is still connected.").waitFor();
+      await tv.close();
+      await leader
+        .getByText("The television has wandered off")
+        .waitFor({ timeout: 9000 });
+      assert(room.paused);
+      await rejoin();
+      await fresh.locator("[data-phase=number-question]").waitFor();
+      await leader.locator("input[type=range]").waitFor();
+      assert(!room.paused);
+      assert.notEqual(
+        await fresh.evaluate(() => localStorage.getItem("stage")),
+        saved,
+      );
+      console.log(
+        engine.name(),
+        "takeover refused while active, paused after 5s, new TV restored room",
+      );
       room.tick = () => {
         throw Error("isolated fault");
       };
       maintain();
-      for (const p of [tv, ...phones])
+      for (const p of [fresh, ...phones])
         await p.getByText(/room closed because of a game error/).waitFor();
       console.log(engine.name(), "room fault explained on all screens");
     } finally {

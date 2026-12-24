@@ -12,9 +12,9 @@ Mistletoe Hall, an hour before lunch. The Christmas pudding has vanished. Snow h
 
 1. **Lobby.** The TV shows a four-letter code and a QR code. Players type a nickname and choose a free suspect. The first player to join is the leader and can start, skip, pause, or remove someone. Leader picks Short or Full.
 2. **The secret.** Every phone shows a sealed envelope that opens only while it is held down. One says "You took the pudding". The others say "You are innocent".
-3. **Round 1, Tall Tales.** A strange true fact with a blank. Everyone invents a fake answer, then votes for the one they believe. 1000 for finding the truth, 500 for each person you fool. Short 2 questions, Full 3.
+3. **Round 1, Tall Tales.** A strange true fact with a blank. Everyone invents a fake answer, then votes for the one they believe. 1000 for finding the truth, 500 for each person you fool. Short 2 questions, Full 4.
 4. **Round 2, Sketchy Evidence.** Everyone draws a different silly prompt on their phone for 75 seconds. Each drawing is shown on the TV and everybody else picks its title from four options (one real, three decoys supplied with the prompt). 500 for a right answer, 250 to the artist for each right answer. Nobody has to type.
-5. **Round 3, Wild Guess.** A question with a number for an answer. Closest 1000, next 600, next 300, exact answer 500 bonus. Ties share the higher score. Short 2 questions, Full 4.
+5. **Round 3, Wild Guess.** A question with a number for an answer. Closest 1000, next 600, next 300, exact answer 500 bonus. Ties share the higher score. Short 2 questions, Full 5.
 6. **After each round: the Hush.** Every phone shows the same grid of the other suspects at the same time and everyone taps one, so nobody can spot the thief by watching hands. For innocents it asks "Who do you suspect?" and the totals go on the TV's suspicion board. For the thief it asks "Whose score shall we spoil?" and that player loses half the points earned in that round. The TV says who was hit, never who did it. Then Figgis gives one clue.
 7. **The Accusation.** Everyone accuses one suspect. 1500 for each innocent who is right. The thief gets 750 for each innocent who is wrong. If more than half of the innocents are right, the thief is caught.
 8. **Reveal and prize-giving**, then "Play again" with the same players and unused questions.

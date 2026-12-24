@@ -137,7 +137,10 @@ const punchAt: Record<string, number> = {
   "joke-20": 3488,
 };
 for (const r of tt) captions.set(r.id, r.prompt);
-for (const r of nu) captions.set(r.id, r.question);
+for (const r of nu) {
+  r.question = r.question.replace("V and A museum", "V&A Museum");
+  captions.set(r.id, r.question);
+}
 const path = "public/voice/manifest.json";
 const voice = existsSync(path) ? read(path) : {};
 if (!voice || Array.isArray(voice) || typeof voice !== "object")

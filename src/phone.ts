@@ -1,5 +1,6 @@
 import {
   main,
+  clueBadge,
   nickname,
   tag,
   box,
@@ -71,9 +72,11 @@ export function join(
   badge(header("Parlour · Mistletoe Hall"), "Guest Pass");
   const f = tag(box(main, "phone-body middle"), "form", paper);
   heading(f, "Step Inside");
-  lead(f, error || "Enter the four-letter code on the television.");
+  if (error) tag(f, "p", "retry", error).role = "alert";
+  else lead(f, "Enter the four-letter code on the television.");
   const c = field(f, "Room code", 4, code);
   c.classList.add("field__input--code");
+  c.placeholder = "ABCD";
   c.pattern = "[A-Za-z]{4}";
   const n = field(f, "Nickname", 14, name);
   n.pattern = ".*\\S.*";
@@ -283,13 +286,8 @@ function controls(h: HTMLElement, s: any, send: Send) {
   const tools = tag(h, "details", "controls");
   tag(tools, "summary", "", "Leader");
   const popup = box(tools, "parlour-card menu");
-  if (s.remaining || s.paused) {
-    button(
-      popup,
-      s.paused ? "Resume" : "Pause",
-      () => send("pause"),
-      "btn btn--paper",
-    );
+  if (s.remaining && !s.paused) {
+    button(popup, "Pause", () => send("pause"), "btn btn--paper");
     if (!s.paused) button(popup, "Skip", () => send("skip"), "btn btn--paper");
   }
   for (const p of s.players)
@@ -329,6 +327,12 @@ export function phone(s: any, phase: string, send: Send) {
   else if (self.score !== undefined) badge(h, points(self.score) + " pts");
   if (leader) controls(h, s, send);
   const body = box(main, "phone-body");
+  if (s.waiting && !s.paused) {
+    const p = box(body, paper);
+    heading(p, "Eyes on the telly");
+    dots(p);
+    return;
+  }
   if (phase === "lobby") return lobby(body, leader, guests, me, send);
   if (phase === "secret") return envelope(body, s.role, send);
   if (phase === "podium" || phase === "thief-reveal") {
@@ -387,12 +391,17 @@ export function phone(s: any, phase: string, send: Send) {
   if (!can || s.paused) {
     const panel = box(body, paper);
     image(panel, me, "guest-photo");
+    if (s.tvAway) {
+      heading(panel, "The television has wandered off");
+      lead(panel, "Open the TV page again or rejoin with room " + s.code + ".");
+      return;
+    }
     heading(panel, s.paused ? "A brief intermission" : "Eyes on the telly");
     lead(
       panel,
       s.paused
         ? leader
-          ? "Use Leader to resume."
+          ? "Resume when everyone is ready."
           : "Your leader will resume the game."
         : d.answer !== undefined
           ? String(d.answer) + " " + (d.unit || "")
@@ -402,13 +411,17 @@ export function phone(s: any, phase: string, send: Send) {
               ? rounds[r] + " · " + points(self.score) + " pts"
               : "The mystery is about to begin.",
     );
-    dots(panel);
+    if (s.paused && leader) button(panel, "Resume", () => send("pause"));
+    else dots(panel);
     return;
   }
   if (phase === "writing") {
     box(body, paper + " prompt", d.prompt);
     const f = tag(body, "form", paper);
     const input = field(f, "Your convincing fib", 60, "");
+    const message = tag(f, "p", "retry");
+    message.role = "alert";
+    input.oninput = () => (message.textContent = "");
     tag(f, "button", "btn btn--primary btn--full", "Seal My Tall Tale");
     f.onsubmit = (e) => {
       e.preventDefault();
@@ -434,8 +447,7 @@ export function phone(s: any, phase: string, send: Send) {
   else if (accuse) {
     const rail = box(body, "clues");
     for (const clue of s.clues)
-      if (clue.startsWith("The thief"))
-        badge(rail, clue.replace("The thief ", ""));
+      if (clue.startsWith("The thief")) badge(rail, clueBadge(clue));
   } else if (d.prompt) lead(body, d.prompt, true);
   else heading(body, "Look at the telly!");
   let selected = -1;
@@ -466,6 +478,7 @@ export function phone(s: any, phase: string, send: Send) {
     for (const p of guests)
       if (p.id !== me) {
         const b = suspect(list, p.id, p.name, () => choose(p.id, b));
+        if (accuse && !s.possible.includes(p.id)) b.classList.add("eliminated");
       }
   } else
     d.options.forEach((text: string, i: number) => {
