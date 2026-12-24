@@ -3,7 +3,7 @@ import { strict as assert } from "node:assert";
 import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import { rooms, server } from "../src/server.ts";
-import { Seat } from "../src/game.ts";
+import WebSocket from "ws";
 import { line } from "../src/data.ts";
 
 // Keep real Web Audio time. Advance only silent holds and input waits.
@@ -11,6 +11,7 @@ server.listen(0, "127.0.0.1");
 await once(server, "listening");
 const url = "http://127.0.0.1:" + (server.address() as any).port;
 const browser = await chromium.launch();
+const phones: WebSocket[] = [];
 try {
   const tv = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const errors: string[] = [];
@@ -55,13 +56,22 @@ try {
   }
   await open();
   const room = [...rooms.values()][0];
-  room.players = [0, 1, 2].map((id) =>
-    Object.assign(new Seat(), {
-      id,
-      name: "Guest " + id,
-      ws: { readyState: 1, send() {} },
-    }),
-  );
+  // Join over the wire so the server knows the lobby has been claimed.
+  for (let id = 0; id < 3; id++) {
+    const phone = new WebSocket(url.replace("http:", "ws:") + "/socket");
+    phones.push(phone);
+    await once(phone, "open");
+    phone.send(
+      JSON.stringify({
+        type: "join",
+        id,
+        code: room.code,
+        name: "Guest " + id,
+      }),
+    );
+    const [frame] = await once(phone, "message");
+    assert.equal(JSON.parse(frame.toString()).me, id);
+  }
   const events = () => tv.evaluate(() => (window as any).events);
   const ended = async (n: number) => {
     await tv.waitForFunction((i) => (window as any).events[i - 1]?.end > 0, n, {
@@ -153,6 +163,7 @@ try {
   assert.deepEqual(errors, []);
   console.log(count, "manifest files decoded in Chromium");
 } finally {
+  for (const p of phones) p.close();
   await browser.close();
   server.close();
 }
