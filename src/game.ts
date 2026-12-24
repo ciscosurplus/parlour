@@ -54,6 +54,8 @@ export class Room {
   prompts = new Map<number, string>();
   future = new Set<string>();
   clues: string[] = [];
+  clueIds: string[] = [];
+  peeked = new Set<number>();
   possible: number[] = [];
   suspicions: Record<number, number> = {};
   deck<T extends { id: string }>(bank: T[], count: number) {
@@ -71,6 +73,8 @@ export class Room {
     this.possible = this.players.map((p) => p.id);
     this.thief = choose(this.possible);
     this.clues = [];
+    this.clueIds = [];
+    this.peeked.clear();
     this.suspicions = {};
     this.round = 0;
     this.result = {};
@@ -103,7 +107,8 @@ export class Room {
         } else this.lines = [];
       });
       add("clue", 8, ["clue-intro-" + n], () => {
-        const { id, left } = clue(this.possible, this.thief);
+        const { id, left } = clue(this.possible, this.thief, this.clueIds);
+        this.clueIds.push(id);
         this.possible = left;
         this.lines.push(id);
         this.clues.push(line(id).text);
@@ -119,7 +124,7 @@ export class Room {
     add("story", 12, ["story-1", "story-2", "story-3"]);
     add("secret", 16, ["secret"]);
     intro(1, "tales");
-    for (const q of this.deck(tt, full ? 3 : 2)) {
+    for (const q of this.deck(tt, full ? 4 : 2)) {
       const { prompt, answer } = q;
       let finalVotes = new Map<number, number>();
       let lies = new Map<number, string>(),
@@ -200,14 +205,21 @@ export class Room {
         this.future.add(drawings[i].id);
       });
     });
-    add("guess-intro", 1, ["guess-drawing"]);
+
     for (const [i, { id: artist }] of this.players.entries()) {
       const { title, decoys } = drawings[i],
         options = shuffle([title, ...decoys]);
+      const narrated = i === 0 || i === drawings.length - 1;
+      if (narrated) add("guess-intro", 1, ["guess-drawing"]);
       add("drawing-guess", 18, [], () => {
-        this.data = { artist, options, art: this.art.get(artist) };
+        this.data = {
+          exhibit: i + 1,
+          artist,
+          options,
+          art: this.art.get(artist),
+        };
       });
-      add("drawing-reveal", 6, ["truth"], () => {
+      add("drawing-reveal", 6, narrated ? ["truth"] : [], () => {
         let right = 0;
         for (const [id, v] of this.answers)
           if (options[+v] === title) {
@@ -215,12 +227,19 @@ export class Room {
             this.award(artist, 250);
             right++;
           }
-        this.data = { artist, art: this.art.get(artist), answer: title, right };
+        this.data = {
+          exhibit: i + 1,
+          options,
+          artist,
+          art: this.art.get(artist),
+          answer: title,
+          right,
+        };
       });
     }
     hush(2);
     intro(3, "numbers");
-    for (const q of this.deck(nu, full ? 4 : 2)) {
+    for (const q of this.deck(nu, full ? 5 : 2)) {
       const { question: prompt, min, max, unit, step, answer, reveal } = q;
       add("number-reading", 1, [q.id], () => {
         this.future.add(q.id);
@@ -239,6 +258,8 @@ export class Room {
           answer,
           unit,
           reveal,
+          min,
+          max,
           guesses: Object.fromEntries(this.answers),
         };
       });
@@ -375,6 +396,16 @@ export class Room {
   }
   action(p: Seat, m: any) {
     if (m.serial !== this.serial) return;
+    if (
+      m.type === "peek" &&
+      p !== this.tv &&
+      this.phase === "secret" &&
+      !this.paused
+    ) {
+      this.peeked.add(p.id);
+      this.send(this.tv);
+      return;
+    }
     if (p === this.leader) {
       if (
         m.type === "start" &&
@@ -395,6 +426,8 @@ export class Room {
         this.round = 0;
         this.data = {};
         this.clues = [];
+        this.clueIds = [];
+        this.peeked.clear();
         this.suspicions = {};
         this.players.forEach((p) => (p.score = 0));
         return this.broadcast();
@@ -505,6 +538,7 @@ export class Room {
         players: this.players.map((x) => ({
           id: x.id,
           name: x.name,
+          delta: this.phase === "scores" ? x.score - x.base : undefined,
           online: !!x.ws,
           removed: x.removed,
           score: this.phase === "drumroll" ? undefined : x.score,
@@ -517,6 +551,12 @@ export class Room {
         warning: warning ? line("ten-seconds") : undefined,
         clues: this.clues,
         suspicions: this.suspicions,
+        possible: this.clues.length ? this.possible : undefined,
+        ready: tv
+          ? this.phase === "secret"
+            ? [...this.peeked]
+            : [...this.answers.keys()]
+          : undefined,
         count: tv ? this.answers.size : undefined,
         can: this.can(p),
         own: this.prompts.get(p.id),

@@ -39,6 +39,8 @@
   {"id": "clue-pet-yes", "text": "The thief keeps an animal close by."},
   {"id": "clue-pet-no", "text": "The thief has no animal."},
   {"id": "clue-none-1", "text": "I had a clue, but it was a crumb, and I am afraid I tidied it."},
+  {"id": "clue-none-2", "text": "I found a footprint. It was mine."},
+  {"id": "clue-none-3", "text": "The evidence has been eaten. I suspect everybody."},
   {"id": "scores-1", "text": "The scores. Please be brave."},
   {"id": "scores-2", "text": "Here is how matters stand. Some of you may wish to sit down."},
   {"id": "scores-3", "text": "The scores again. I have checked them twice, and I am sorry."},

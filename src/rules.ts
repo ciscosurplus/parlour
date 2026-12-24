@@ -16,20 +16,25 @@ export function shuffle<T>(a: T[]) {
   }
   return b;
 }
-export function clue(pool: number[], thief: number) {
-  for (const i of shuffle([0, 1, 2, 3])) {
-    const bit = suspects[thief][2][i],
-      left = pool.filter((p) => suspects[p][2][i] === bit);
-    if (left.length >= 2 && left.length < pool.length)
+export function clue(pool: number[], thief: number, used: string[] = []) {
+  const choices = shuffle(
+    ["hat", "specs", "red", "pet"].map((name, i) => {
+      const bit = suspects[thief][2][i];
       return {
-        left,
-        id:
-          "clue-" +
-          ["hat", "specs", "red", "pet"][i] +
-          (bit === "1" ? "-yes" : "-no"),
+        id: "clue-" + name + (bit === "1" ? "-yes" : "-no"),
+        left: pool.filter((p) => suspects[p][2][i] === bit),
       };
-  }
-  return { left: pool, id: "clue-none-1" };
+    }),
+  ).filter((c) => !used.includes(c.id));
+  return (
+    choices.find((c) => c.left.length >= 2 && c.left.length < pool.length) ??
+    choices.find((c) => c.left.length === pool.length) ?? {
+      left: pool,
+      id: ["clue-none-1", "clue-none-2", "clue-none-3"].find(
+        (id) => !used.includes(id),
+      )!,
+    }
+  );
 }
 export function numberScore(guess: number, all: number[], answer: number) {
   const distance = Math.abs(guess - answer);

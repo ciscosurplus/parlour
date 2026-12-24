@@ -11,7 +11,7 @@ SUSPECTS = "sprout cranberry parsnip clementine butterworth thistle cracker nutm
 FIXED = ("welcome lobby-1 lobby-2 lobby-3 story-1 story-2 story-3 secret tales-intro draw-intro numbers-intro "
          "ten-seconds times-up write-now vote-now truth nobody-knew everybody-knew draw-now guess-drawing closest exact "
          "hush-1 hush-2 hush-3 spoiled-1 spoiled-2 spoiled-3 clue-intro-1 clue-intro-2 clue-intro-3 clue-hat-yes "
-         "clue-hat-no clue-specs-yes clue-specs-no clue-red-yes clue-red-no clue-pet-yes clue-pet-no clue-none-1 "
+         "clue-hat-no clue-specs-yes clue-specs-no clue-red-yes clue-red-no clue-pet-yes clue-pet-no clue-none-1 clue-none-2 clue-none-3 "
          "scores-1 scores-2 scores-3 accuse accuse-locked drumroll caught escaped winner-tie again goodbye paused").split()
 FIXED += [f"{k}-{s}" for k in ("thief", "winner") for s in SUSPECTS]
 SHAPE = {

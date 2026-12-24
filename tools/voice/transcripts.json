@@ -199,6 +199,16 @@
   "heard": "I had a clue, but it was a crumb, and I am afraid I tidied it.",
   "diff": []
  },
+ "clue-none-2": {
+  "sha": "025d9975f74abf55",
+  "heard": "I found a footprint, it was mine.",
+  "diff": []
+ },
+ "clue-none-3": {
+  "sha": "19b8d0877d0e8c9a",
+  "heard": "The evidence has been eaten, I suspect everybody.",
+  "diff": []
+ },
  "scores-1": {
   "sha": "550f61fc674d15c5",
   "heard": "The scores, please be brave.",

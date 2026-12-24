@@ -52,7 +52,7 @@ const source = (r: any) =>
 export const tt: typeof tales = load(
   "tall-tales",
   "tt-",
-  3,
+  4,
   (r) =>
     str(r.prompt) &&
     r.prompt.includes("____") &&
@@ -68,7 +68,7 @@ export const dr: typeof drawings = load("drawings", "dr-", 8, (r) =>
 export const nu: typeof numbers = load(
   "numbers",
   "nu-",
-  4,
+  5,
   (r) =>
     str(r.question) &&
     typeof r.unit === "string" &&
@@ -88,7 +88,7 @@ for (const r of load(
 ))
   captions.set(r.id, r.text);
 const fixed =
-  "welcome secret tales-intro draw-intro numbers-intro ten-seconds times-up write-now vote-now truth nobody-knew everybody-knew draw-now guess-drawing closest exact clue-none-1 accuse accuse-locked drumroll caught escaped winner-tie again goodbye paused".split(
+  "welcome secret tales-intro draw-intro numbers-intro ten-seconds times-up write-now vote-now truth nobody-knew everybody-knew draw-now guess-drawing closest exact clue-none-1 clue-none-2 clue-none-3 accuse accuse-locked drumroll caught escaped winner-tie again goodbye paused".split(
     " ",
   );
 for (const n of [1, 2, 3])

@@ -148,7 +148,7 @@ wss.on("connection", (ws, req) => {
           m.type !== "join" ||
           typeof m.name !== "string" ||
           !m.name.trim() ||
-          m.name.length > 18 ||
+          m.name.length > 14 ||
           !Number.isInteger(m.id) ||
           m.id < 0 ||
           m.id > 7

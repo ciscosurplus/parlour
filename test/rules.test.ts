@@ -19,7 +19,10 @@ test("all groups and thieves retain two possibilities through every useful trait
           )
           .filter((a) => a.length >= 2 && a.length < pool.length);
         if (!available.length) {
-          assert.equal(result.id, "clue-none-1");
+          const shared = [0, 1, 2, 3].some((i) =>
+            pool.every((p) => suspects[p][2][i] === suspects[thief][2][i]),
+          );
+          assert.equal(result.id.startsWith("clue-none"), !shared);
           assert.deepEqual(result.left, pool);
         } else {
           assert(available.some((a) => a.join() === result.left.join()));
@@ -27,6 +30,15 @@ test("all groups and thieves retain two possibilities through every useful trait
         }
       }
       verify(group, 1);
+      let remaining = group;
+      const used: string[] = [];
+      for (let i = 0; i < 3; i++) {
+        const c = clue(remaining, thief, used);
+        assert(c.id && !used.includes(c.id));
+        assert(c.left.includes(thief) && c.left.length >= 2);
+        remaining = c.left;
+        used.push(c.id);
+      }
     }
   }
   assert.equal(cases, 960);
