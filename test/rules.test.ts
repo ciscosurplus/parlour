@@ -1,0 +1,212 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { clue, numberScore, verdict, suspects } from "../src/rules.ts";
+import { Room, Seat, choose } from "../src/game.ts";
+import { tt } from "../src/data.ts";
+test("all groups and thieves retain two possibilities through every useful trait sequence", () => {
+  let cases = 0;
+  for (let mask = 0; mask < 256; mask++) {
+    const group = suspects.map((_, i) => i).filter((i) => mask & (1 << i));
+    if (group.length < 3) continue;
+    for (const thief of group) {
+      cases++;
+      function verify(pool: number[], depth: number) {
+        const result = clue(pool, thief);
+        assert(result.left.includes(thief) && result.left.length >= 2);
+        const available = [0, 1, 2, 3]
+          .map((j) =>
+            pool.filter((i) => suspects[i][2][j] === suspects[thief][2][j]),
+          )
+          .filter((a) => a.length >= 2 && a.length < pool.length);
+        if (!available.length) {
+          assert.equal(result.id, "clue-none-1");
+          assert.deepEqual(result.left, pool);
+        } else {
+          assert(available.some((a) => a.join() === result.left.join()));
+          if (depth < 3) available.forEach((a) => verify(a, depth + 1));
+        }
+      }
+      verify(group, 1);
+    }
+  }
+  assert.equal(cases, 960);
+});
+test("thief drawn only from occupied seats, including last", () => {
+  const group = [1, 4, 7];
+  assert.deepEqual(
+    new Set(Array.from({ length: 500 }, () => choose(group))),
+    new Set(group),
+  );
+});
+test("competition ties, exact bonus and strict majority", () => {
+  const guesses = [9, 11, 8, 7];
+  assert.deepEqual(
+    guesses.map((x) => numberScore(x, guesses, 10)),
+    [1000, 1000, 300, 0],
+  );
+  assert.equal(numberScore(7, [7, 7], 7), 1500);
+  assert.deepEqual(verdict(2, 4), { caught: false, bonus: 1500 });
+  assert.deepEqual(verdict(2, 3), { caught: true, bonus: 750 });
+});
+function setup() {
+  const r = new Room();
+  r.players = [0, 1, 2].map((id) => Object.assign(new Seat(), { id }));
+  const messages: any[][] = [];
+  for (const p of [r.tv, ...r.players]) {
+    const log: any[] = [];
+    messages.push(log);
+    p.ws = {
+      readyState: 1,
+      send: (s: string) => log.push(JSON.parse(s)),
+    } as any;
+  }
+  r.start(false);
+  function go(phase: string) {
+    while (r.phase !== phase) {
+      assert(r.steps.length);
+      r.next();
+    }
+  }
+  function answer(id: number, value: unknown) {
+    r.action(r.players[id], { type: "answer", value, serial: r.serial });
+  }
+  return { r, messages, go, answer };
+}
+test("serialised per-client frames hide roles, other tokens, private work and outcomes until reveal", () => {
+  const { r, messages, go, answer } = setup();
+  go("writing");
+  answer(0, "SECRET DRAFT");
+  for (const log of messages)
+    assert(!JSON.stringify(log).includes("SECRET DRAFT"));
+  go("voting");
+  answer(0, 0);
+  go("drawing");
+  const titles = new Map(r.prompts);
+  r.action(r.players[0], {
+    type: "ink",
+    value: [[0, 321, 678]],
+    serial: r.serial,
+  });
+  r.broadcast();
+  for (const log of messages.slice(2))
+    assert(!JSON.stringify(log).includes("321,678"));
+  go("number-question");
+  answer(0, r.data.min);
+  go("accusation");
+  answer(0, 1);
+  answer(1, 2);
+  answer(2, 0);
+  go("drumroll");
+  for (const [index, log] of messages.entries())
+    for (const m of log) {
+      assert.equal(m.me, index - 1);
+      assert.equal(
+        m.role,
+        index > 0 && ["secret", "hush"].includes(m.phase)
+          ? m.me === r.thief
+          : undefined,
+      );
+      for (const p of [r.tv, ...r.players])
+        if (p.id !== m.me) assert(!JSON.stringify(m).includes(p.token));
+      assert.equal(m.data.thief, undefined);
+      assert.equal(m.answers, undefined);
+      assert.equal(m.data.guesses !== undefined, m.phase === "number-reveal");
+      if (!m.phase.endsWith("reveal")) assert.equal(m.data.answer, undefined);
+      if (m.phase === "drawing") assert.equal(m.own, titles.get(m.me));
+      if (m.phase === "drumroll")
+        assert(m.players.every((p: any) => p.score === undefined));
+    }
+  r.next();
+  for (const log of messages) assert.equal(log.at(-1).data.thief, r.thief);
+});
+test("truth, fooling votes, sabotage, artist points and accusation", () => {
+  const { r, go, answer } = setup();
+  r.thief = 2;
+  go("writing");
+  answer(0, "Pie lie");
+  go("voting");
+  const truth = tt.find((q) => q.prompt === r.data.prompt)!.answer;
+  answer(0, r.data.options.indexOf("Pie lie"));
+  assert(!r.answers.has(0));
+  answer(0, r.data.options.indexOf(truth));
+  answer(1, r.data.options.indexOf("Pie lie"));
+  go("truth-reveal");
+  assert.equal(r.players[0].score, 1500);
+  go("hush");
+  answer(2, 0);
+  answer(1, 2);
+  go("spoiled");
+  assert.equal(r.players[0].score, 750);
+  assert.deepEqual(r.suspicions, { 2: 1 });
+  go("drawing");
+  const title = r.prompts.get(0);
+  go("drawing-guess");
+  answer(1, r.data.options.indexOf(title));
+  r.next();
+  assert.deepEqual(
+    r.players.map((p) => p.score),
+    [1000, 500, 0],
+  );
+  go("accusation");
+  answer(0, 2);
+  answer(1, 0);
+  go("thief-reveal");
+  assert.deepEqual(
+    r.players.map((p) => p.score),
+    [2500, 500, 750],
+  );
+  assert(!r.result.caught);
+});
+test("only the current leader can pause, skip or remove a seat", () => {
+  const { r, go } = setup();
+  const command = (id: number, type: string) =>
+    r.action(r.players[id], { type, id: 2, serial: r.serial });
+  command(1, "skip");
+  assert.equal(r.phase, "story");
+  command(0, "skip");
+  assert.equal(r.phase, "secret");
+  command(0, "pause");
+  r.tick(r.end + 1);
+  assert.equal(r.phase, "secret");
+  r.players[0].ws = undefined;
+  command(1, "pause");
+  assert.equal(r.paused, 0);
+  r.players[2].ws!.close = () => {};
+  command(1, "remove");
+  assert.equal(r.players[2].token, "");
+  assert.deepEqual(
+    r.live.map((p) => p.id),
+    [1],
+  );
+  go("writing");
+  command(1, "skip");
+  assert.equal(r.phase, "voting");
+});
+test("bad ink, oversized messages at application level and late votes are ignored", () => {
+  const { r, go, answer } = setup();
+  go("writing");
+  answer(0, "x".repeat(61));
+  assert.equal(r.answers.size, 0);
+  const old = r.serial;
+  go("drawing");
+  for (const value of [
+    [[0, 1001, 2]],
+    [[0, 2]],
+    [[5, 0, 2]],
+    [Array(8001).fill(1)],
+  ])
+    r.action(r.players[1], { type: "ink", value, serial: r.serial });
+  assert.equal(r.art.size, 0);
+  r.action(r.players[1], { type: "answer", value: true, serial: old });
+  assert.equal(r.answers.size, 0);
+});
+test("replay uses unseen questions before recycling", () => {
+  const { r, go } = setup();
+  go("podium");
+  const used = new Set(r.future);
+  r.start(false);
+  go("question");
+  assert(!used.has(r.lines[0]));
+  go("number-question");
+  assert(!used.has(r.lines[0]));
+});
