@@ -16,7 +16,7 @@ The requested Seedance 4.5 Draft mode was absent from the catalogues. There was 
 
 An independent Claude safety review found two requests that could end every room. One exceeded a socket message limit. The other asked for a filename too long for the filesystem. The server now isolates faults, closes cancelled streams and limits abandoned rooms. Offline seats survive a start or replay. When the leader changes, a half-written lie stays in its box.
 
-The Antigravity playtest caught something the server tests could never see. The thief’s phone flashed red and the innocent phones went green. Now both envelopes look alike from across the sofa. The playtest also led to private retries for true answers, shorter reveals for unsuccessful lies and a face, value and score for every number guess. Phones wait for a TV acknowledgement before showing results.
+One giveaway was something the server tests could never see. The thief’s phone flashed red and the innocent phones went green. A review of the screens had asked for that check, and it was fixed while the Antigravity playtest was still running. The playtest, working from the earlier version, found the same fault independently. Now both envelopes look alike from across the sofa. The playtest led to private retries for true answers, shorter reveals for unsuccessful lies and a face, value and score for every number guess. Phones wait for a TV acknowledgement before showing results.
 
 ## What we actually checked
 
