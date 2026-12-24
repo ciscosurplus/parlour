@@ -1,0 +1,570 @@
+{
+ "welcome": {
+  "file": "welcome.m4a",
+  "ms": 6398
+ },
+ "lobby-1": {
+  "file": "lobby-1.m4a",
+  "ms": 4072
+ },
+ "lobby-2": {
+  "file": "lobby-2.m4a",
+  "ms": 5075
+ },
+ "lobby-3": {
+  "file": "lobby-3.m4a",
+  "ms": 3642
+ },
+ "story-1": {
+  "file": "story-1.m4a",
+  "ms": 11422
+ },
+ "story-2": {
+  "file": "story-2.m4a",
+  "ms": 11020
+ },
+ "story-3": {
+  "file": "story-3.m4a",
+  "ms": 9999
+ },
+ "secret": {
+  "file": "secret.m4a",
+  "ms": 5828
+ },
+ "tales-intro": {
+  "file": "tales-intro.m4a",
+  "ms": 6785
+ },
+ "draw-intro": {
+  "file": "draw-intro.m4a",
+  "ms": 7418
+ },
+ "numbers-intro": {
+  "file": "numbers-intro.m4a",
+  "ms": 6771
+ },
+ "ten-seconds": {
+  "file": "ten-seconds.m4a",
+  "ms": 3573
+ },
+ "times-up": {
+  "file": "times-up.m4a",
+  "ms": 2883
+ },
+ "write-now": {
+  "file": "write-now.m4a",
+  "ms": 2754
+ },
+ "vote-now": {
+  "file": "vote-now.m4a",
+  "ms": 4302
+ },
+ "truth": {
+  "file": "truth.m4a",
+  "ms": 2635
+ },
+ "nobody-knew": {
+  "file": "nobody-knew.m4a",
+  "ms": 3899
+ },
+ "everybody-knew": {
+  "file": "everybody-knew.m4a",
+  "ms": 3348
+ },
+ "draw-now": {
+  "file": "draw-now.m4a",
+  "ms": 4249
+ },
+ "guess-drawing": {
+  "file": "guess-drawing.m4a",
+  "ms": 4053
+ },
+ "closest": {
+  "file": "closest.m4a",
+  "ms": 4783
+ },
+ "exact": {
+  "file": "exact.m4a",
+  "ms": 4107
+ },
+ "hush-1": {
+  "file": "hush-1.m4a",
+  "ms": 4812
+ },
+ "hush-2": {
+  "file": "hush-2.m4a",
+  "ms": 4182
+ },
+ "hush-3": {
+  "file": "hush-3.m4a",
+  "ms": 4679
+ },
+ "spoiled-1": {
+  "file": "spoiled-1.m4a",
+  "ms": 3533
+ },
+ "spoiled-2": {
+  "file": "spoiled-2.m4a",
+  "ms": 4176
+ },
+ "spoiled-3": {
+  "file": "spoiled-3.m4a",
+  "ms": 3485
+ },
+ "clue-intro-1": {
+  "file": "clue-intro-1.m4a",
+  "ms": 3853
+ },
+ "clue-intro-2": {
+  "file": "clue-intro-2.m4a",
+  "ms": 3038
+ },
+ "clue-intro-3": {
+  "file": "clue-intro-3.m4a",
+  "ms": 4092
+ },
+ "clue-hat-yes": {
+  "file": "clue-hat-yes.m4a",
+  "ms": 2218
+ },
+ "clue-hat-no": {
+  "file": "clue-hat-no.m4a",
+  "ms": 2363
+ },
+ "clue-specs-yes": {
+  "file": "clue-specs-yes.m4a",
+  "ms": 2342
+ },
+ "clue-specs-no": {
+  "file": "clue-specs-no.m4a",
+  "ms": 2599
+ },
+ "clue-red-yes": {
+  "file": "clue-red-yes.m4a",
+  "ms": 2238
+ },
+ "clue-red-no": {
+  "file": "clue-red-no.m4a",
+  "ms": 2910
+ },
+ "clue-pet-yes": {
+  "file": "clue-pet-yes.m4a",
+  "ms": 3003
+ },
+ "clue-pet-no": {
+  "file": "clue-pet-no.m4a",
+  "ms": 2405
+ },
+ "clue-none-1": {
+  "file": "clue-none-1.m4a",
+  "ms": 4669
+ },
+ "scores-1": {
+  "file": "scores-1.m4a",
+  "ms": 2345
+ },
+ "scores-2": {
+  "file": "scores-2.m4a",
+  "ms": 4259
+ },
+ "scores-3": {
+  "file": "scores-3.m4a",
+  "ms": 4155
+ },
+ "accuse": {
+  "file": "accuse.m4a",
+  "ms": 5898
+ },
+ "accuse-locked": {
+  "file": "accuse-locked.m4a",
+  "ms": 4273
+ },
+ "drumroll": {
+  "file": "drumroll.m4a",
+  "ms": 3341
+ },
+ "thief-sprout": {
+  "file": "thief-sprout.m4a",
+  "ms": 3716
+ },
+ "thief-cranberry": {
+  "file": "thief-cranberry.m4a",
+  "ms": 3854
+ },
+ "thief-parsnip": {
+  "file": "thief-parsnip.m4a",
+  "ms": 4770
+ },
+ "thief-clementine": {
+  "file": "thief-clementine.m4a",
+  "ms": 5215
+ },
+ "thief-butterworth": {
+  "file": "thief-butterworth.m4a",
+  "ms": 3560
+ },
+ "thief-thistle": {
+  "file": "thief-thistle.m4a",
+  "ms": 3706
+ },
+ "thief-cracker": {
+  "file": "thief-cracker.m4a",
+  "ms": 3267
+ },
+ "thief-nutmeg": {
+  "file": "thief-nutmeg.m4a",
+  "ms": 4167
+ },
+ "caught": {
+  "file": "caught.m4a",
+  "ms": 5072
+ },
+ "escaped": {
+  "file": "escaped.m4a",
+  "ms": 5431
+ },
+ "winner-sprout": {
+  "file": "winner-sprout.m4a",
+  "ms": 4919
+ },
+ "winner-cranberry": {
+  "file": "winner-cranberry.m4a",
+  "ms": 4410
+ },
+ "winner-parsnip": {
+  "file": "winner-parsnip.m4a",
+  "ms": 4807
+ },
+ "winner-clementine": {
+  "file": "winner-clementine.m4a",
+  "ms": 3916
+ },
+ "winner-butterworth": {
+  "file": "winner-butterworth.m4a",
+  "ms": 4314
+ },
+ "winner-thistle": {
+  "file": "winner-thistle.m4a",
+  "ms": 4802
+ },
+ "winner-cracker": {
+  "file": "winner-cracker.m4a",
+  "ms": 4207
+ },
+ "winner-nutmeg": {
+  "file": "winner-nutmeg.m4a",
+  "ms": 4678
+ },
+ "winner-tie": {
+  "file": "winner-tie.m4a",
+  "ms": 4606
+ },
+ "again": {
+  "file": "again.m4a",
+  "ms": 3113
+ },
+ "goodbye": {
+  "file": "goodbye.m4a",
+  "ms": 5100
+ },
+ "paused": {
+  "file": "paused.m4a",
+  "ms": 3658
+ },
+ "tt-001": {
+  "file": "tt-001.m4a",
+  "ms": 8268
+ },
+ "tt-002": {
+  "file": "tt-002.m4a",
+  "ms": 7018
+ },
+ "tt-003": {
+  "file": "tt-003.m4a",
+  "ms": 5010
+ },
+ "tt-004": {
+  "file": "tt-004.m4a",
+  "ms": 7297
+ },
+ "tt-005": {
+  "file": "tt-005.m4a",
+  "ms": 6072
+ },
+ "tt-006": {
+  "file": "tt-006.m4a",
+  "ms": 7247
+ },
+ "tt-007": {
+  "file": "tt-007.m4a",
+  "ms": 7467
+ },
+ "tt-008": {
+  "file": "tt-008.m4a",
+  "ms": 5740
+ },
+ "tt-009": {
+  "file": "tt-009.m4a",
+  "ms": 4602
+ },
+ "tt-010": {
+  "file": "tt-010.m4a",
+  "ms": 5542
+ },
+ "tt-011": {
+  "file": "tt-011.m4a",
+  "ms": 3960
+ },
+ "tt-012": {
+  "file": "tt-012.m4a",
+  "ms": 8851
+ },
+ "tt-013": {
+  "file": "tt-013.m4a",
+  "ms": 5042
+ },
+ "tt-014": {
+  "file": "tt-014.m4a",
+  "ms": 6337
+ },
+ "tt-015": {
+  "file": "tt-015.m4a",
+  "ms": 8269
+ },
+ "tt-016": {
+  "file": "tt-016.m4a",
+  "ms": 4469
+ },
+ "tt-017": {
+  "file": "tt-017.m4a",
+  "ms": 5892
+ },
+ "tt-018": {
+  "file": "tt-018.m4a",
+  "ms": 4566
+ },
+ "tt-019": {
+  "file": "tt-019.m4a",
+  "ms": 6109
+ },
+ "tt-020": {
+  "file": "tt-020.m4a",
+  "ms": 5683
+ },
+ "tt-021": {
+  "file": "tt-021.m4a",
+  "ms": 8809
+ },
+ "tt-022": {
+  "file": "tt-022.m4a",
+  "ms": 6800
+ },
+ "tt-023": {
+  "file": "tt-023.m4a",
+  "ms": 5421
+ },
+ "tt-024": {
+  "file": "tt-024.m4a",
+  "ms": 6478
+ },
+ "tt-025": {
+  "file": "tt-025.m4a",
+  "ms": 7418
+ },
+ "tt-026": {
+  "file": "tt-026.m4a",
+  "ms": 6044
+ },
+ "tt-027": {
+  "file": "tt-027.m4a",
+  "ms": 2996
+ },
+ "tt-028": {
+  "file": "tt-028.m4a",
+  "ms": 4936
+ },
+ "tt-029": {
+  "file": "tt-029.m4a",
+  "ms": 5568
+ },
+ "tt-030": {
+  "file": "tt-030.m4a",
+  "ms": 5911
+ },
+ "nu-001": {
+  "file": "nu-001.m4a",
+  "ms": 3338
+ },
+ "nu-002": {
+  "file": "nu-002.m4a",
+  "ms": 8034
+ },
+ "nu-003": {
+  "file": "nu-003.m4a",
+  "ms": 8256
+ },
+ "nu-004": {
+  "file": "nu-004.m4a",
+  "ms": 5854
+ },
+ "nu-005": {
+  "file": "nu-005.m4a",
+  "ms": 4992
+ },
+ "nu-006": {
+  "file": "nu-006.m4a",
+  "ms": 4546
+ },
+ "nu-007": {
+  "file": "nu-007.m4a",
+  "ms": 6939
+ },
+ "nu-008": {
+  "file": "nu-008.m4a",
+  "ms": 3298
+ },
+ "nu-009": {
+  "file": "nu-009.m4a",
+  "ms": 4179
+ },
+ "nu-010": {
+  "file": "nu-010.m4a",
+  "ms": 4964
+ },
+ "nu-011": {
+  "file": "nu-011.m4a",
+  "ms": 4334
+ },
+ "nu-012": {
+  "file": "nu-012.m4a",
+  "ms": 6545
+ },
+ "nu-013": {
+  "file": "nu-013.m4a",
+  "ms": 3045
+ },
+ "nu-014": {
+  "file": "nu-014.m4a",
+  "ms": 7804
+ },
+ "nu-015": {
+  "file": "nu-015.m4a",
+  "ms": 4703
+ },
+ "nu-016": {
+  "file": "nu-016.m4a",
+  "ms": 5014
+ },
+ "nu-017": {
+  "file": "nu-017.m4a",
+  "ms": 3653
+ },
+ "nu-018": {
+  "file": "nu-018.m4a",
+  "ms": 5288
+ },
+ "nu-019": {
+  "file": "nu-019.m4a",
+  "ms": 4428
+ },
+ "nu-020": {
+  "file": "nu-020.m4a",
+  "ms": 4376
+ },
+ "nu-021": {
+  "file": "nu-021.m4a",
+  "ms": 3129
+ },
+ "nu-022": {
+  "file": "nu-022.m4a",
+  "ms": 4691
+ },
+ "nu-023": {
+  "file": "nu-023.m4a",
+  "ms": 5023
+ },
+ "nu-024": {
+  "file": "nu-024.m4a",
+  "ms": 5323
+ },
+ "joke-01": {
+  "file": "joke-01.m4a",
+  "ms": 6107
+ },
+ "joke-02": {
+  "file": "joke-02.m4a",
+  "ms": 5709
+ },
+ "joke-03": {
+  "file": "joke-03.m4a",
+  "ms": 5633
+ },
+ "joke-04": {
+  "file": "joke-04.m4a",
+  "ms": 4789
+ },
+ "joke-05": {
+  "file": "joke-05.m4a",
+  "ms": 4508
+ },
+ "joke-06": {
+  "file": "joke-06.m4a",
+  "ms": 6768
+ },
+ "joke-07": {
+  "file": "joke-07.m4a",
+  "ms": 6914
+ },
+ "joke-08": {
+  "file": "joke-08.m4a",
+  "ms": 6072
+ },
+ "joke-09": {
+  "file": "joke-09.m4a",
+  "ms": 4672
+ },
+ "joke-10": {
+  "file": "joke-10.m4a",
+  "ms": 4932
+ },
+ "joke-11": {
+  "file": "joke-11.m4a",
+  "ms": 5834
+ },
+ "joke-12": {
+  "file": "joke-12.m4a",
+  "ms": 5151
+ },
+ "joke-13": {
+  "file": "joke-13.m4a",
+  "ms": 6103
+ },
+ "joke-14": {
+  "file": "joke-14.m4a",
+  "ms": 5108
+ },
+ "joke-15": {
+  "file": "joke-15.m4a",
+  "ms": 4504
+ },
+ "joke-16": {
+  "file": "joke-16.m4a",
+  "ms": 5599
+ },
+ "joke-17": {
+  "file": "joke-17.m4a",
+  "ms": 4743
+ },
+ "joke-18": {
+  "file": "joke-18.m4a",
+  "ms": 5954
+ },
+ "joke-19": {
+  "file": "joke-19.m4a",
+  "ms": 6120
+ },
+ "joke-20": {
+  "file": "joke-20.m4a",
+  "ms": 5230
+ }
+}
