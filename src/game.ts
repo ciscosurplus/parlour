@@ -11,6 +11,7 @@ export class Seat {
   removed = false;
   score = 0;
   base = 0;
+  breakdown: number[] = [];
   name = "";
   id = -1;
 }
@@ -78,7 +79,10 @@ export class Room {
     this.suspicions = {};
     this.round = 0;
     this.result = {};
-    this.players.forEach((p) => (p.score = p.base = 0));
+    this.players.forEach((p) => {
+      p.score = p.base = 0;
+      p.breakdown = [];
+    });
     const add = (
       phase: string,
       seconds: number,
@@ -113,7 +117,9 @@ export class Room {
         this.lines.push(id);
         this.clues.push(line(id).text);
       });
-      add("scores", 8, ["scores-" + n]);
+      add("scores", 8, ["scores-" + n], () => {
+        for (const p of this.players) p.breakdown.push(p.score - p.base);
+      });
       if (n < 3)
         add("joke", 1, [], () => {
           const [j] = this.deck(jokes, 1);
@@ -294,6 +300,8 @@ export class Room {
       };
     });
     add("thief-reveal", 12, [], () => {
+      for (const p of this.players)
+        p.breakdown.push(p.score - p.breakdown.reduce((a, b) => a + b, 0));
       this.data = this.result;
       this.lines = [
         "thief-" + this.slug(this.thief),
@@ -550,6 +558,9 @@ export class Room {
         elapsed: this.paused ? 0 : Math.max(0, Date.now() - this.started),
         warning: warning ? line("ten-seconds") : undefined,
         clues: this.clues,
+        revealAt:
+          this.phase === "clue" ? line(this.lines[0]).ms + 350 : undefined,
+        breakdown: this.phase === "podium" && !tv ? p.breakdown : undefined,
         suspicions: this.suspicions,
         possible: this.clues.length ? this.possible : undefined,
         ready: tv

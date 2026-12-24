@@ -132,6 +132,10 @@ export async function speak(
           if (key === epoch) fn();
         }, ms - offset);
     };
+    document.querySelector("main")!.dataset.cue = l.id;
+    if (l.id === "drumroll" || l.id === "caught" || l.id === "escaped")
+      fx(l.id);
+    if (next === "clue" && i === 1) fx("clue");
     caption().textContent = l.text;
     if (l.id === "story-1") {
       caption().textContent = l.text.replace(/has vanished[.]$/, "…");
@@ -167,6 +171,7 @@ export async function speak(
       source.start(0, offset / 1000);
     });
     if (key !== epoch) return;
+    caption().textContent = "";
     voice = undefined;
     bus.gain.value = 1;
   }

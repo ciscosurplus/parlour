@@ -1,217 +1,3 @@
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #103c34;
-  color: #fff5d8;
-  text-align: center;
-  font: 18px/1.25 system-ui;
-  overflow-wrap: anywhere;
-}
-main {
-  margin: auto;
-  max-width: 540px;
-  padding: 16px 14px 48px;
-}
-h1,
-h2 {
-  font-family: Georgia, serif;
-  color: #ffde84;
-  margin: 0.4em auto;
-}
-h2 {
-  font-size: 1.35em;
-}
-p {
-  margin: 0.5em 0;
-}
-header,
-summary {
-  font-weight: bold;
-  padding: 12px;
-}
-time {
-  margin-left: 1em;
-  color: #ffde84;
-}
-button,
-input,
-article,
-summary {
-  font: inherit;
-  min-height: 50px;
-  padding: 12px 10px;
-  border: 0;
-  border-radius: 8px;
-  margin: 4px;
-  vertical-align: middle;
-}
-button,
-summary {
-  background: #ffdf89;
-  color: #182929;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-button:disabled {
-  background: #e3bda9;
-  outline: 3px solid white;
-}
-input {
-  width: 94%;
-}
-article {
-  background: #fff5d8;
-  color: #182929;
-}
-div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-small,
-strong {
-  display: block;
-  font-size: 0.9em;
-}
-small {
-  font-size: 0.8em;
-}
-img {
-  width: 64px;
-  border-radius: 50%;
-}
-main > img {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.14;
-  z-index: -1;
-  border-radius: 0;
-}
-main > img[src*="figgis"] {
-  inset: auto 1vw 1vw auto;
-  width: 12vw;
-  height: auto;
-  opacity: 0.85;
-}
-canvas,
-.envelope {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  background: #fff5d8;
-  color: #702232;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  margin: 8px auto;
-}
-canvas {
-  max-width: 42dvh;
-}
-.tv {
-  font-size: max(32px, 1.7vw);
-}
-.tv main {
-  max-width: 94vw;
-  padding-bottom: 12vh;
-}
-.tv h1 {
-  font-size: 2.3em;
-}
-.tv h2 {
-  font-size: 1.6em;
-}
-.tv div {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.tv small,
-.tv strong {
-  font-size: 1em;
-}
-.tv img:not(main > img) {
-  width: 7vh;
-}
-.tv section img:not(main > img) {
-  width: 28vh;
-}
-.tv .qr {
-  width: 21vh;
-}
-.tv aside {
-  position: fixed;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  padding: 0.45em;
-  background: #092c27;
-}
-aside:empty {
-  display: none;
-}
-.phone main[data-phase="drawing"] {
-  touch-action: none;
-  padding-top: 0;
-}
-.phone main[data-phase="drawing"] h1 {
-  display: none;
-}
-@media (max-height: 740px) {
-  .phone canvas {
-    max-width: 36dvh;
-  }
-}
-.badge {
-  display: inline-grid;
-  place-items: center;
-  width: 1.65em;
-  height: 1.65em;
-  border-radius: 50%;
-  background: #76263b;
-  color: #fff5d8;
-  font-family: Georgia, serif;
-  margin-bottom: 4px;
-}
-.tv .badge,
-.tv img:not(main > img) {
-  float: left;
-  margin-right: 0.4em;
-}
-.tv [data-phase="lobby"] h1,
-.tv [data-phase="accusation"] h1,
-.tv [data-phase="drawing-guess"] h1 {
-  font-size: 1.65em;
-  margin: 0.2em;
-}
-.tv [data-phase="drawing-guess"] canvas {
-  max-width: 36vh;
-}
-.tv [data-phase="voting"] article {
-  max-height: 4em;
-  overflow: auto;
-}
-.tv [data-phase="accusation"] p {
-  margin: 0.22em 0;
-}
-.tv [data-phase="podium"] h2 {
-  font-size: 1.2em;
-}
-.phone [data-phase="hush"] .badge,
-.phone [data-phase="accusation"] .badge {
-  display: none;
-}
-.tv aside {
-  z-index: 2;
-}
-.tv [data-phase="truth-reveal"] h2:last-of-type,
-.tv [data-phase="number-reveal"] h2:last-of-type,
-.tv [data-phase="lie-reveal"] h2:last-of-type {
-  font-size: 2.25em;
-}
 .cracker {
   display: flex;
   justify-content: center;
@@ -251,4 +37,761 @@ aside:empty {
       transform: translateX(-35%) rotate(-12deg);
     }
   }
+}
+body.surface-tv {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+}
+.tv-shell {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  pointer-events: auto;
+}
+.tv-caption:has(aside:empty) {
+  visibility: hidden;
+}
+.tv-caption {
+  min-height: 5.2cqw;
+  position: relative;
+  z-index: 3;
+}
+.tv-caption__speaker {
+  white-space: nowrap;
+}
+.tv-stage[data-phase="story"] .tv-shell {
+  z-index: auto;
+}
+.tv-stage .opening-film {
+  z-index: 2;
+}
+.tv-stage .action {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.centred {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5cqw;
+  min-width: 0;
+}
+.tv-stage .badge,
+.tv-stage .btn,
+.suspect-card .suspect-card__role,
+.tv-stage .tv-doors__eyebrow,
+.tv-stage .tv-room-pill,
+.tv-stage .tv-secret-tile__sub,
+.tv-stage .tv-chapter__num,
+.tv-stage .tv-answer-slip__letter,
+.tv-stage .tv-answer-slip__foot,
+.tv-stage .suspicion-pin__name,
+.tv-stage .suspicion-tally,
+.tv-stage .spoiled-dossier__stamp,
+.tv-stage .clue-suspect-pill,
+.tv-stage .thief-ribbon,
+.tv-stage .tv-kicker,
+.tv-stage .tv-caption__speaker,
+.tv-stage .tv-answer-slip__text {
+  font-size: 1.68cqw;
+}
+.tv-stage .badge {
+  align-self: center;
+  white-space: normal;
+  line-height: 1.13;
+}
+.tv-stage .tv-lobby__qr {
+  width: 14cqw !important;
+  height: 14cqw !important;
+}
+.tv-stage .tv-lobby__join {
+  text-align: center;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tv-stage .suspect-card__nick,
+.tv-stage .suspect-card__role,
+.tv-stage .suspicion-pin__name,
+.tv-stage .tv-secret-tile__name,
+.tv-stage .tv-status-chip__name {
+  white-space: normal;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  font-size: 1.68cqw;
+}
+.tv-stage .suspect-card__media {
+  flex: 1 1 0;
+}
+.tv-stage .suspect-card__img {
+  position: absolute;
+  inset: 0;
+}
+.tv-stage .suspect-card__meta {
+  flex: none;
+}
+.tv-stage .traits {
+  font-size: 1.68cqw;
+  line-height: 1.06;
+  font-weight: 700;
+  color: var(--claret-800);
+}
+.tv-stage .tv-title,
+.tv-stage .banner,
+.tv-stage .rail-info,
+.tv-stage .placing,
+.tv-stage .guess-result,
+.tv-stage .clue-suspect-pill,
+.tv-stage .tv-score-row,
+.tv-stage .tv-answer-slip {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tv-stage .tv-title {
+  max-width: 100%;
+}
+.tv-stage .tv-answers-grid {
+  min-height: 0;
+  gap: 0.8cqw;
+}
+.tv-stage .tv-answer-slip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55cqw;
+  padding: 0.7cqw;
+}
+.tv-stage .tv-answer-slip__text {
+  line-height: 1.12;
+}
+.tv-stage .banner,
+.tv-stage .placing {
+  text-align: center;
+  padding: 0.85cqw 1cqw;
+  font: 700 1.9cqw/1.2 var(--font-display);
+}
+.tv-stage .placing {
+  font-size: 1.68cqw;
+}
+.tv-stage .podium-plinth {
+  min-width: 0;
+}
+.tv-stage .tv-question-card .badge {
+  align-self: center;
+}
+.tv-stage .evidence-sheet__canvas {
+  max-height: 29cqw;
+  aspect-ratio: auto;
+  height: 29cqw;
+}
+.evidence-sheet__canvas section,
+.evidence-sheet__canvas canvas {
+  height: 100%;
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  min-height: 0;
+}
+.tv-stage .clue-dossier {
+  min-height: 0;
+  min-width: 0;
+}
+.clue-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1cqw;
+}
+.clue-content .tv-title {
+  font-size: 4.05cqw;
+}
+.clue-content .tv-title:has(+ .clue-strip) {
+  line-height: 1.06;
+}
+.tv-stage .clue-suspect-pill {
+  padding: 0.45cqw;
+  line-height: 1.06;
+  gap: 0.3cqw;
+}
+.clue-suspect-pill > div {
+  min-width: 0;
+}
+.tv-clue-rail .badge {
+  font-size: 1.68cqw;
+}
+.tv-stage .tv-status-chip {
+  padding: 0.55cqw;
+}
+.tv-stage .tv-secret-tile {
+  min-width: 0;
+}
+.tv-stage .tv-score-row {
+  line-height: 1.08;
+}
+.tv-stage .tv-scale-card {
+  text-align: center;
+}
+.tv-stage .tv-scale-track-wrap {
+  margin: 1.5cqw 3.6cqw 0;
+  padding: 9cqw 0 2cqw;
+}
+.tv-stage .tv-scale-answer-marker {
+  top: 2cqw;
+  bottom: 0;
+}
+.tv-stage .tv-scale-pin {
+  bottom: 6cqw;
+}
+.tv-stage .tv-scale-pin--low {
+  bottom: 3.2cqw;
+}
+.tv-stage .tv-scale-pin::after {
+  height: 3.2cqw;
+}
+.tv-stage .tv-scale-pin--low::after {
+  height: 0.65cqw;
+}
+.tv-scale-card .tv-status-rail {
+  margin-top: 1cqw;
+}
+.guess-result {
+  border-top: 2px solid var(--candle-500);
+  padding: 0.35cqw;
+}
+.pause-panel {
+  display: flex;
+  gap: 2cqw;
+  width: 70cqw;
+  align-items: center;
+  align-self: center;
+  padding: 2cqw;
+}
+.pause-panel img {
+  width: 16cqw;
+}
+.tv-stage[data-phase="clue"]:is([data-cue=""], [data-cue^="clue-intro"])
+  .clue-content,
+.tv-stage[data-phase="thief-reveal"]:not(
+    [data-cue="caught"],
+    [data-cue="escaped"]
+  )
+  .thief-verdict-card {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tv-doors__plaque,
+  .tv-chapter,
+  .tv-answers-grid .tv-answer-slip,
+  .tv-secret-tile--peeked,
+  .tv-status-chip--done,
+  .podium-plinth,
+  .clue-content,
+  .clue-figgis-card,
+  .thief-verdict-card {
+    animation: cardDeal 0.46s var(--ease-paper) backwards;
+  }
+  .tv-stage[data-phase="clue"]:is([data-cue=""], [data-cue^="clue-intro"])
+    .clue-content,
+  .tv-stage[data-phase="thief-reveal"]:not(
+      [data-cue="caught"],
+      [data-cue="escaped"]
+    )
+    .thief-verdict-card {
+    animation: none;
+  }
+  .tv-stage .podium-plinth--1 {
+    animation-delay: 0.6s;
+  }
+  .tv-stage .podium-plinth--2 {
+    animation-delay: 0.3s;
+  }
+  .tv-stage[data-phase="spoiled"] .spoiled-dossier__stamp,
+  .suspicion-tally {
+    animation: stampSlam 0.38s var(--ease-stamp) backwards;
+  }
+  .tv-stage[data-phase="spoiled"] .spoiled-dossier__stamp {
+    animation-delay: 0.64s;
+  }
+  .suspicion-pin:nth-child(even) .suspicion-tally {
+    animation-delay: 0.14s;
+  }
+  .suspicion-pin:nth-child(3n) .suspicion-tally {
+    animation-delay: 0.28s;
+  }
+  .evidence-sheet,
+  .thief-portrait-frame {
+    animation: drop 0.56s var(--ease-paper) backwards;
+    transform-origin: 50% 0;
+  }
+  .evidence-sheet__pin,
+  .thief-ribbon,
+  .tv-scale-answer-marker {
+    animation: pin 0.32s 0.4s var(--ease-stamp) backwards;
+  }
+  @keyframes drop {
+    from {
+      translate: 0 -35%;
+      rotate: -9deg;
+      opacity: 0;
+    }
+    70% {
+      rotate: 3deg;
+    }
+  }
+  @keyframes pin {
+    from {
+      opacity: 0;
+      scale: 1.6;
+    }
+  }
+}
+.phone-stage {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  margin: auto;
+  max-width: 790px;
+}
+.phone-body {
+  justify-content: center;
+  text-align: center;
+}
+.phone-body > * {
+  flex-shrink: 0;
+}
+.phone-header {
+  position: relative;
+  gap: 7px;
+}
+.identity,
+.phone-header__who {
+  min-width: 0;
+}
+.phone-header__who {
+  flex: 1;
+}
+.identity .phone-header__title,
+.identity .phone-header__sub {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+}
+.panel .field {
+  text-align: left;
+}
+.panel .badge,
+.brass-dots,
+.guest-photo {
+  align-self: center;
+}
+.guest-photo {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 15%;
+  border: 3px solid var(--ink-950);
+}
+.phone-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.phone-body .prompt {
+  font: 800 18px/1.24 var(--font-display);
+  padding: 16px;
+}
+.controls summary {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  font-weight: 700;
+  color: var(--candle-300);
+  cursor: pointer;
+}
+.controls summary::-webkit-details-marker {
+  display: none;
+}
+.menu {
+  position: absolute;
+  z-index: 12;
+  top: 100%;
+  right: 12px;
+  max-height: 70dvh;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+.joined,
+.clues {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.phone-stage .badge {
+  font-size: 13px;
+}
+.phone-suspect-btn {
+  position: relative;
+  overflow-wrap: anywhere;
+  line-height: 1.14;
+}
+.phone-suspect-btn .phone-suspect-btn__meta {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.phone-suspect-btn--taken .badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+}
+.phone-stage [aria-pressed="true"] {
+  outline: 3px solid var(--candle-400);
+  background: var(--bottle-800);
+  color: var(--cream-50);
+}
+.phone-stage [aria-pressed="true"] .phone-suspect-btn__meta {
+  color: var(--cream-100);
+}
+.phone-stage [aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 1px;
+  top: -5px;
+  border-radius: 50%;
+  background: var(--candle-400);
+  color: var(--ink-950);
+  padding: 1px 4px;
+}
+.phone-choice-btn {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.out {
+  text-decoration: line-through;
+  opacity: 0.78;
+}
+.hush-question {
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font: 800 19px/1.12 var(--font-display);
+  color: var(--candle-300);
+}
+.envelope,
+.envelope * {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.envelope__seal {
+  border: 0;
+}
+.envelope__secret {
+  animation: cardDeal 0.24s var(--ease-paper);
+}
+.sketch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.sketch canvas {
+  width: min(
+    100%,
+    max(
+      200px,
+      100dvh - 390px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    )
+  );
+  aspect-ratio: 1;
+  display: block;
+  touch-action: none;
+  background: #fffdf7;
+  border-radius: 8px;
+  -webkit-touch-callout: none;
+}
+.sketch > div {
+  width: 100%;
+}
+.swatch-btn:disabled {
+  outline: 3px solid var(--candle-400);
+  opacity: 1;
+}
+.swatch-btn:disabled::after {
+  content: "✓";
+  font-size: 24px;
+  color: white;
+  text-shadow: 0 1px 3px black;
+}
+.draw-actions {
+  grid-template-columns: 1fr 1fr;
+}
+.phone-stage[data-phase="drawing"] .phone-body {
+  touch-action: none;
+}
+.phone-stage[data-phase="drawing"] .prompt {
+  padding: 11px;
+}
+.phone-stage[data-phase="writing"] form,
+.phone-stage[data-phase="join"] form {
+  margin-block: auto 6dvh;
+}
+.phone-stage[data-phase="writing"] .prompt {
+  margin-top: auto;
+}
+@media (max-height: 720px) {
+  .phone-body {
+    padding: 9px 11px;
+    gap: 8px;
+  }
+  .phone-header,
+  .phone-footer {
+    padding: 6px 11px;
+  }
+  .phone-suspect-btn .phone-suspect-btn__img {
+    width: 38px;
+    height: 40px;
+  }
+  .phone-suspect-btn .phone-suspect-btn__meta {
+    font-size: 11.5px;
+  }
+  .phone-body .panel {
+    padding: 13px;
+    gap: 10px;
+  }
+  .phone-stage[data-phase="writing"] form,
+  .phone-stage[data-phase="join"] form {
+    margin-block: auto;
+  }
+}
+@media (min-width: 650px) {
+  .phone-stage {
+    font-size: 19px;
+  }
+  .phone-suspect-btn {
+    min-height: 114px;
+  }
+  .phone-suspect-btn .phone-suspect-btn__name {
+    font-size: 18px;
+  }
+  .phone-suspect-btn .phone-suspect-btn__meta {
+    font-size: 16px;
+  }
+  .phone-suspect-btn .phone-suspect-btn__img {
+    width: 80px;
+    height: 88px;
+  }
+}
+.tv-stage .tv-doors__cta {
+  font-size: 2.1cqw;
+}
+.tv-lobby__roster.few {
+  align-self: center;
+  height: 94%;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(18cqw, 1fr));
+}
+.few .suspect-card__img {
+  object-fit: contain;
+  background: var(--cream-100);
+}
+.tv-stage .tv-secret-tile--peeked {
+  background: var(--bottle-900);
+  color: var(--cream-50);
+}
+.tv-stage .tv-scale-track-wrap {
+  padding-inline: 0;
+  margin-inline: 5cqw;
+}
+.tv-stage .tv-scale-pin {
+  bottom: 6.8cqw;
+}
+.tv-stage .tv-scale-pin--low {
+  bottom: 2.6cqw;
+}
+.scale-dot {
+  position: absolute;
+  bottom: 2.1cqw;
+  width: 1cqw;
+  height: 1cqw;
+  background: var(--candle-400);
+  border-radius: 50%;
+  translate: -50%;
+  border: 2px solid var(--ink-950);
+}
+.verdict {
+  color: var(--claret-800);
+}
+.tv-stage .tv-question-card .badge {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tv-stage .tv-answer-slip--truth .tv-title,
+.tv-stage .tv-answer-slip--truth .tv-body {
+  color: var(--cream-50);
+}
+.tv-stage .clue-suspect-pill {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+.tv-stage .clue-suspect-pill .tv-mini-thumb {
+  display: none;
+}
+.tv-stage .clue-suspect-pill div > div:first-child {
+  font-weight: 700;
+}
+.tv-stage .clue-suspect-pill--ruled-out {
+  opacity: 0.85;
+}
+.phone-stage {
+  min-height: var(--visible, 100dvh);
+}
+.phone-stage [hidden] {
+  display: none;
+}
+.phone-stage .menu {
+  width: min(330px, 92vw);
+}
+.phone-stage .menu button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.phone-stage .phone-header {
+  padding-block: 7px;
+}
+.phone-stage .phone-footer .btn:disabled {
+  color: var(--cream-50);
+  opacity: 1;
+  background: var(--bottle-700);
+  border-style: dashed;
+}
+.phone-stage .joined {
+  display: grid;
+  grid-template-columns: repeat(4, 38px);
+  gap: 7px;
+}
+.breakdown .field__label {
+  padding-block: 6px;
+  border-top: 1px dashed var(--ink-700);
+}
+.phone-stage [aria-pressed="true"].segmented__opt::after {
+  display: none;
+}
+.phone-stage[data-phase="writing"] .prompt {
+  margin-block: auto 0;
+}
+.phone-stage[data-phase="writing"] form {
+  margin-top: 0;
+}
+@media (max-height: 720px) {
+  .phone-stage .phone-choice-list {
+    gap: 6px;
+  }
+  .phone-stage .phone-choice-btn {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 5px 8px;
+    gap: 7px;
+  }
+  .phone-stage .sketch canvas {
+    width: min(
+      100%,
+      max(
+        200px,
+        100dvh - 340px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+      )
+    );
+  }
+  .phone-stage .draw-actions button {
+    min-height: 48px;
+    padding: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tv-stage .clue-figgis-card {
+    animation: slide-in 0.58s var(--ease-paper);
+  }
+  .tv-stage .tv-scale-answer-marker {
+    animation-delay: 0.85s;
+  }
+  .tv-stage .tv-scale-pin {
+    animation: drop 0.45s var(--ease-paper);
+  }
+
+  .tv-stage .tv-doors__plaque {
+    animation-duration: 1.35s;
+  }
+  @keyframes slide-in {
+    from {
+      translate: -45% 0;
+      opacity: 0;
+    }
+  }
+}
+/* A phone keyboard can leave a visual viewport much shorter than 100dvh. */
+.compact-entry:is([data-phase="join"], [data-phase="writing"]) .phone-header,
+.compact-entry[data-phase="join"] .phone-heading {
+  display: none;
+}
+.compact-entry:is([data-phase="join"], [data-phase="writing"]) .phone-body {
+  padding: 6px 11px;
+  gap: 6px;
+}
+.compact-entry:is([data-phase="join"], [data-phase="writing"]) .panel {
+  padding: 10px;
+  gap: 6px;
+  margin: auto 0;
+}
+.compact-entry[data-phase="writing"] .prompt {
+  font-size: 16px;
+  margin-block: auto 0;
+}
+.compact-entry[data-phase="writing"] form {
+  margin-block: 0 auto;
+}
+/* Leave room for nine 60-character slips at the minimum TV type size. */
+.tv-stage[data-phase="voting"] .centred {
+  gap: 0.85cqw;
+}
+.tv-stage[data-phase="voting"] .tv-answer-slip {
+  padding: 0.46cqw;
+  gap: 0.4cqw;
+}
+.tv-stage[data-phase="voting"] .tv-answer-slip__text {
+  line-height: 1.07;
+}
+.tv-stage[data-phase="voting"] .banner {
+  padding: 0.5cqw;
+}
+.tv-stage[data-phase="clue"]:is([data-cue=""], [data-cue^="clue-intro"])
+  .clue-dossier {
+  position: relative;
+}
+.tv-stage[data-phase="clue"]:is([data-cue=""], [data-cue^="clue-intro"])
+  .clue-dossier::after {
+  content: "?";
+  position: absolute;
+  inset: 16% 0 0;
+  display: grid;
+  place-items: center;
+  color: var(--claret-800);
+  font: 900 15cqw/1 var(--font-display);
+  rotate: -7deg;
 }

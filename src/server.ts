@@ -41,6 +41,8 @@ export const server = createServer((req, res) => {
     "Content-Type",
     mime[file.split(".").pop()!] || "application/octet-stream",
   );
+  if (!file.endsWith(".html"))
+    res.setHeader("Cache-Control", "private, max-age=7200");
   const range = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
   const start = range ? Number(range[1]) : 0,
     end = range?.[2] ? Math.min(size - 1, Number(range[2])) : size - 1;

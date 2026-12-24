@@ -29,6 +29,12 @@ export function pad(
   }
   paint();
   if (!send) return box;
+  box.className = "sketch";
+  const brushesBar = document.createElement("div"),
+    actions = document.createElement("div");
+  brushesBar.className = "draw-toolbar";
+  actions.className = "draw-actions";
+  box.append(brushesBar, actions);
   let colour = 0,
     active = -1,
     last = 0;
@@ -81,7 +87,8 @@ export function pad(
     b.onclick = () => {
       if (active < 0) fn();
     };
-    box.append(b);
+    actions.append(b);
+    b.className = "btn btn--paper";
     return b;
   }
   const brushes = ["Ink", "Red", "Fir", "Blue", "Rust"].map((s, i) =>
@@ -90,6 +97,13 @@ export function pad(
       brushes.forEach((b, j) => (b.disabled = j === i));
     }),
   );
+  brushes.forEach((b, i) => {
+    b.className = "swatch-btn";
+    b.ariaLabel = b.textContent;
+    b.textContent = "";
+    b.style.backgroundColor = colours[i];
+    brushesBar.append(b);
+  });
   brushes[0].disabled = true;
   tool("Undo", () => {
     lines.pop();
