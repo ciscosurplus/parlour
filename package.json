@@ -8,7 +8,9 @@
     "test": "node --test test/*.test.ts",
     "games": "node test/games.ts",
     "audio": "node test/audio.ts && node test/catalogue.ts",
-    "screens": "node test/screens.ts"
+    "screens": "node test/screens.ts",
+    "recovery": "node test/recovery.ts",
+    "container": "node test/container.ts"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
