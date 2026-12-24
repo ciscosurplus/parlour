@@ -55,3 +55,17 @@ The opening is cued by the recordings. During story-1 the lights go out at 10.24
 Clues prioritise a trait that reduces the field to at least two candidates. If none is available, Figgis gives an unused shared trait, then a different inconclusive line each time. The gallery narrates the first and last exhibits. Only the TV requests narration, full-size portraits and scene backgrounds.
 
 The Chromium download report includes HTTP transfer bytes and incoming WebSocket payloads through the replay check, including the TV reload. The unique file totals are response body sizes counted once per path. WebKit reports the latter only.
+
+## Coolify releases
+
+Parlour runs as a single instance on the dev context. Leave automatic deployment off. Any deploy or restart ends all current games. Check with the host first. The private source stays in GitHub. As with the other inline Dockerfile apps, packaging happens on the operator’s machine with existing Git access. The helper stages only tracked build inputs and verifies the saved Dockerfile. It never sends Git credentials to the builder.
+
+After merging and pushing main, run these commands from the checkout.
+
+```sh
+python3 tools/release.py
+coolify --context dev deploy uuid jadbg8glytterez3b0pllaa7
+curl -fsSI https://parlour.ngnc.net/healthz
+```
+
+Wait for Coolify to report healthy and compare the X-Parlour-Revision header with the staged commit. To roll back, run `python3 tools/release.py <previous-good-commit>` and repeat the deploy and health check. To restart without changing the release, run `coolify --context dev app restart jadbg8glytterez3b0pllaa7` and repeat the health check.
