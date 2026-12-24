@@ -146,17 +146,14 @@ function envelope(body: HTMLElement, thief: boolean, send: Send) {
   function open(id: number) {
     if (active !== undefined || document.hidden) return;
     active = id;
-    const secret = box(
-      e,
-      "envelope__secret envelope__secret--" + (thief ? "thief" : "innocent"),
-    );
+    const secret = box(e, "envelope__secret private-note");
     badge(secret, "Secret role");
     heading(secret, thief ? "You took the pudding" : "You are innocent");
     lead(
       secret,
       thief
-        ? "Blend in. Spoil a score during the Hush."
-        : "Watch the clues and unmask the thief.",
+        ? "Blend in and spoil a score in the Hush."
+        : "Study the clues and unmask the thief.",
       true,
     );
     e.classList.add("envelope--open");

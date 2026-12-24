@@ -795,3 +795,17 @@ body.surface-tv {
   font: 900 15cqw/1 var(--font-display);
   rotate: -7deg;
 }
+
+.private-note {
+  background: var(--bottle-900);
+  color: var(--cream-50);
+  border: 3px solid var(--candle-400);
+}
+.private-note .phone-heading {
+  width: 100%;
+  font-size: 21px;
+}
+.private-note .phone-lead {
+  width: 100%;
+  text-wrap: balance;
+}

@@ -79,6 +79,11 @@ async function render(width: number, height: number) {
   const errors: string[] = [];
   p.on("pageerror", (e) => errors.push(e.message));
   await p.addInitScript(() => {
+    Object.defineProperty(navigator, "vibrate", {
+      value: () => {
+        throw Error("Unexpected phone vibration");
+      },
+    });
     (window as any).WebSocket = class {
       readyState = 1;
       onopen?: () => void;
@@ -159,6 +164,38 @@ async function render(width: number, height: number) {
     await send({ taken: [3, 6] });
     await shot("pick-suspect");
   }
+  async function roleView() {
+    return p.evaluate(() => {
+      const clone = document
+        .querySelector("main")!
+        .cloneNode(true) as HTMLElement;
+      clone.removeAttribute("data-serial");
+      for (const n of clone.querySelectorAll('[style=""]'))
+        n.removeAttribute("style");
+      for (const node of clone.querySelectorAll(
+        ".private-note h1,.private-note p,.hush-question,time",
+      ))
+        node.textContent = "";
+      const controls = Array.from(
+        document.querySelectorAll(
+          "main button,.private-note,.private-note h1,.private-note p,.hush-question",
+        ),
+      ).map((node) => {
+        const style = getComputedStyle(node),
+          rect = node.getBoundingClientRect();
+        return [
+          rect.x,
+          rect.y,
+          rect.width,
+          rect.height,
+          style.backgroundColor,
+          style.color,
+          style.fontSize,
+        ];
+      });
+      return { controls, markup: clone.outerHTML };
+    });
+  }
   let serial = 0,
     round = 0;
   async function view(
@@ -191,6 +228,13 @@ async function render(width: number, height: number) {
     };
     await send(v);
     await shot(label);
+    if (!tv && !["podium", "thief-reveal", "paused"].includes(phase)) {
+      const before = await roleView();
+      await send({ ...v, serial: ++serial, role: !v.role });
+      await p.waitForTimeout(30);
+      assert.deepEqual(await roleView(), before, "role cue in " + phase);
+      await send({ ...v, serial: ++serial });
+    }
   }
   await view("lobby", {}, ["welcome"], { remaining: 0, can: false });
   if (!tv) {
@@ -226,11 +270,27 @@ async function render(width: number, height: number) {
   if (!tv) {
     const seal = p.locator(".envelope__seal");
     await p.bringToFront();
+    let held;
     for (const event of ["blur", "visibilitychange", "release"]) {
+      if (event === "release")
+        await view(
+          "secret",
+          {},
+          ["secret"],
+          { can: false, role: false },
+          "secret-innocent",
+        );
       await seal.hover();
       await p.mouse.down();
       await p.locator(".envelope__secret").waitFor({ timeout: 2000 });
-      if (event === "blur") await shot("held");
+      if (event === "blur") {
+        await shot("held");
+        held = await roleView();
+      }
+      if (event === "release") {
+        await shot("held-innocent");
+        assert.deepEqual(await roleView(), held);
+      }
       if (event === "release") await p.mouse.up();
       else
         await p.evaluate(
@@ -282,10 +342,21 @@ async function render(width: number, height: number) {
   await view("hush", {}, ["hush-1"], { role: false });
   if (!tv) {
     const before = await p.locator(".phone-suspect-grid").boundingBox();
+    await p.locator(".phone-suspect-btn").first().click();
+    const selected = await roleView();
     await view("hush", {}, ["hush-1"], { role: true }, "hush-thief");
     assert.deepEqual(
       await p.locator(".phone-suspect-grid").boundingBox(),
       before,
+    );
+    await p.locator(".phone-suspect-btn").first().click();
+    assert.deepEqual(await roleView(), selected);
+    await view(
+      "hush",
+      {},
+      ["hush-1"],
+      { can: false, role: false },
+      "hush-waiting",
     );
   }
 
