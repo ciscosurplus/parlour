@@ -16,7 +16,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('action',choices=['media-stage','media-send','deploy','restart'])
 parser.add_argument('revision', nargs='?', default='origin/main')
 args = parser.parse_args()
-context = next(i for i in json.load(open(run('coolify','config').decode().strip()))['instances'] if i['name']=='dev')
+context = next(i for i in json.load(open(run('coolify','config').decode().strip().splitlines()[-1]))['instances'] if i['name']=='dev')
 url = context['fqdn'].rstrip('/')+'/api/v1/'
 path = 'applications/'+APP
 
