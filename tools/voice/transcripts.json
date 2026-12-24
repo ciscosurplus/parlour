@@ -1,0 +1,712 @@
+{
+ "welcome": {
+  "sha": "46564e961bfbca4e",
+  "heard": "Good afternoon, and welcome to Mistletoe Hall. I am Mr. Figgis. Kindly wipe your feet.",
+  "diff": []
+ },
+ "lobby-1": {
+  "sha": "380ea780b7ef6bb7",
+  "heard": "Do come in, choose a suspect, and try to look innocent.",
+  "diff": []
+ },
+ "lobby-2": {
+  "sha": "fb9e3c5d6ec0ead4",
+  "heard": "There is room by the fire, there is not, I regret to say, any pudding.",
+  "diff": []
+ },
+ "lobby-3": {
+  "sha": "8f1f6b1607ec694b",
+  "heard": "We appear to be waiting for someone we usually are.",
+  "diff": []
+ },
+ "story-1": {
+  "sha": "97995abc77d9917a",
+  "heard": "It is one hour until lunch at Mistletoe Hall. The table is laid, the candles are lit, and the Christmas pudding, which I stirred myself for eleven weeks, has vanished.",
+  "diff": []
+ },
+ "story-2": {
+  "sha": "90d7fe02c3e12bbd",
+  "heard": "Snow has closed the road. Nobody has come in, and nobody has gone out. The thief, therefore, is still in this house, and very probably sitting on my good chairs.",
+  "diff": []
+ },
+ "story-3": {
+  "sha": "bf701ad8d37637a4",
+  "heard": "You are all suspects. I shall ask some questions, spoil nobody's fun, and hand over the clues as I find them. One of you already knows how this ends.",
+  "diff": []
+ },
+ "secret": {
+  "sha": "db95cc1d8ce81b3b",
+  "heard": "Take up your envelope and hold it down to read it. Show no one, try not to gasp.",
+  "diff": []
+ },
+ "tales-intro": {
+  "sha": "136ec9be01d67b36",
+  "heard": "Tall tales, I shall read you something true with a hole in it. Fill the hole with a convincing lie.",
+  "diff": []
+ },
+ "draw-intro": {
+  "sha": "a5b40bd6f36bb817",
+  "heard": "Sketchy evidence. You will each draw what you are told. Talent is not required and has never been expected.",
+  "diff": []
+ },
+ "numbers-intro": {
+  "sha": "34b69e8bbf0c169e",
+  "heard": "Wild guess, every answer is a number. The closest guess wins, and confidence counts for nothing.",
+  "diff": []
+ },
+ "ten-seconds": {
+  "sha": "5b85a31ca3142c08",
+  "heard": "Ten seconds, I mention it only out of kindness.",
+  "diff": []
+ },
+ "times-up": {
+  "sha": "525c464525d935fc",
+  "heard": "Time is up, pencils down please.",
+  "diff": []
+ },
+ "write-now": {
+  "sha": "064cdd0f93cd51ae",
+  "heard": "Write your lie now, make it a good one.",
+  "diff": []
+ },
+ "vote-now": {
+  "sha": "df0c2a3f8a261bae",
+  "heard": "One of these is true, the rest are your relations. Choose.",
+  "diff": []
+ },
+ "truth": {
+  "sha": "7f65274fa4ff5ab4",
+  "heard": "And the truth, for once, is this.",
+  "diff": []
+ },
+ "nobody-knew": {
+  "sha": "b665bf00e489a056",
+  "heard": "Not one of you believed it, I find that rather touching.",
+  "diff": []
+ },
+ "everybody-knew": {
+  "sha": "09b2741d8580e5bb",
+  "heard": "You all knew, I shall have to buy harder questions.",
+  "diff": []
+ },
+ "draw-now": {
+  "sha": "aa7c58c4396ac35a",
+  "heard": "Draw now. You have 75 seconds and no excuses.",
+  "diff": []
+ },
+ "guess-drawing": {
+  "sha": "511586f99454e07a",
+  "heard": "Here is a work of art, what on earth is it meant to be?",
+  "diff": []
+ },
+ "closest": {
+  "sha": "a53c27188243b193",
+  "heard": "That was the closest guess, well done, I had it written on my cuff.",
+  "diff": []
+ },
+ "exact": {
+  "sha": "b14545af59ea542b",
+  "heard": "Exactly right, I am impressed and slightly suspicious.",
+  "diff": []
+ },
+ "hush-1": {
+  "sha": "b603fe1eb1f3701e",
+  "heard": "Hush please, eyes on your own telephone. Everyone, tap one name.",
+  "diff": []
+ },
+ "hush-2": {
+  "sha": "fd44a7028703cde7",
+  "heard": "A moment of quiet, choose carefully and keep a straight face.",
+  "diff": []
+ },
+ "hush-3": {
+  "sha": "5fee158467739f71",
+  "heard": "Silence in the hall, one tap each, the thief is tapping too.",
+  "diff": []
+ },
+ "spoiled-1": {
+  "sha": "45f9fc579691563b",
+  "heard": "Oh dear, somebody's score has been interfered with.",
+  "diff": []
+ },
+ "spoiled-2": {
+  "sha": "b82d82f2dc8c0e96",
+  "heard": "There are crumbs on the scoreboard. Half of those points are gone.",
+  "diff": []
+ },
+ "spoiled-3": {
+  "sha": "039824fa54272f3b",
+  "heard": "The thief has struck again. I shall fetch a cloth.",
+  "diff": []
+ },
+ "clue-intro-1": {
+  "sha": "eb2125f5f09a7080",
+  "heard": "I have found something behind the sofa. It is a clue.",
+  "diff": []
+ },
+ "clue-intro-2": {
+  "sha": "2499a971c4135a3c",
+  "heard": "The scullery has produced some evidence.",
+  "diff": []
+ },
+ "clue-intro-3": {
+  "sha": "133d8d884bae9707",
+  "heard": "I have been through the bins so that you need not listen.",
+  "diff": []
+ },
+ "clue-hat-yes": {
+  "sha": "a792d3bc2d995287",
+  "heard": "The thief wears a hat.",
+  "diff": []
+ },
+ "clue-hat-no": {
+  "sha": "f739b6a37a194137",
+  "heard": "The thief does not wear a hat.",
+  "diff": []
+ },
+ "clue-specs-yes": {
+  "sha": "b3cd0b73f5ac4fb4",
+  "heard": "The thief wears spectacles.",
+  "diff": []
+ },
+ "clue-specs-no": {
+  "sha": "96d7720ee8cdd6ed",
+  "heard": "The thief does not wear spectacles.",
+  "diff": []
+ },
+ "clue-red-yes": {
+  "sha": "3b026397b097a18a",
+  "heard": "The thief is wearing red.",
+  "diff": []
+ },
+ "clue-red-no": {
+  "sha": "80265be978af4138",
+  "heard": "The thief is not wearing any red.",
+  "diff": []
+ },
+ "clue-pet-yes": {
+  "sha": "fb6051a6ddc64629",
+  "heard": "The thief keeps an animal close by.",
+  "diff": []
+ },
+ "clue-pet-no": {
+  "sha": "a4bbbe931f227543",
+  "heard": "The thief has no animal.",
+  "diff": []
+ },
+ "clue-none-1": {
+  "sha": "a48c1440062763a8",
+  "heard": "I had a clue, but it was a crumb, and I am afraid I tidied it.",
+  "diff": []
+ },
+ "scores-1": {
+  "sha": "550f61fc674d15c5",
+  "heard": "The scores, please be brave.",
+  "diff": []
+ },
+ "scores-2": {
+  "sha": "eeb3572ad5085953",
+  "heard": "Here is how matters stand. Some of you may wish to sit down.",
+  "diff": []
+ },
+ "scores-3": {
+  "sha": "2c21314c3693eb3e",
+  "heard": "The scores again, I have checked them twice, and I am sorry.",
+  "diff": []
+ },
+ "accuse": {
+  "sha": "1a52cb0cebc4dae7",
+  "heard": "The time has come. One of you took my pudding. Point politely at the guilty party.",
+  "diff": []
+ },
+ "accuse-locked": {
+  "sha": "1731e40dd5529367",
+  "heard": "Your accusations are locked away. There is no taking them back.",
+  "diff": []
+ },
+ "drumroll": {
+  "sha": "fde4829179d697ec",
+  "heard": "the person who stole the Christmas pudding is.",
+  "diff": []
+ },
+ "thief-sprout": {
+  "sha": "41c135c9ec2f47b7",
+  "heard": "Lady Araminta, Sprout, the pug tried to warn us.",
+  "diff": []
+ },
+ "thief-cranberry": {
+  "sha": "762d80cbb2c1a594",
+  "heard": "Colonel Cranberry, a tactical raid on my own larder.",
+  "diff": []
+ },
+ "thief-parsnip": {
+  "sha": "d2a6d81d00dadeed",
+  "heard": "Professor Parsnip, all that learning and custard on both sleeves.",
+  "diff": []
+ },
+ "thief-clementine": {
+  "sha": "871652a2059350d3",
+  "heard": "Dame Clementine, a magnificent performance and a dreadful thing to do.",
+  "diff": []
+ },
+ "thief-butterworth": {
+  "sha": "4fe8fda4f7c18069",
+  "heard": "Baron Butterworth, the goose was only the lookout.",
+  "diff": []
+ },
+ "thief-thistle": {
+  "sha": "e01427b2cb74bb0c",
+  "heard": "Miss Holly Thistle, it is always the quiet ones.",
+  "diff": []
+ },
+ "thief-cracker": {
+  "sha": "a7ff236034c21130",
+  "heard": "Captain Cracker, pudding overboard I fear.",
+  "diff": []
+ },
+ "thief-nutmeg": {
+  "sha": "24341159c1585aa7",
+  "heard": "Chef Nutmeg, you made half of it. You had only to ask.",
+  "diff": []
+ },
+ "caught": {
+  "sha": "088e320c5e197ad2",
+  "heard": "Caught with the spoon still warm, the pudding is saved, and so is lunch.",
+  "diff": []
+ },
+ "escaped": {
+  "sha": "e2db9320ea34db5d",
+  "heard": "The thief has got clean away. I shall put out some cheese and say no more about it.",
+  "diff": []
+ },
+ "winner-sprout": {
+  "sha": "8b9fca42bdefafb0",
+  "heard": "The winner is Lady Araminta, Sprout. The pug may have the good cushion.",
+  "diff": []
+ },
+ "winner-cranberry": {
+  "sha": "a6f3a8cb7694779e",
+  "heard": "The winner is Colonel Cranberry, at ease Colonel Very Well Done.",
+  "diff": []
+ },
+ "winner-parsnip": {
+  "sha": "34aa79a2b260bcb9",
+  "heard": "The winner is Professor Parsnip. The owl is trying not to look proud.",
+  "diff": []
+ },
+ "winner-clementine": {
+  "sha": "6e52fd511dd04ad3",
+  "heard": "The winner is Dame Clementine. Do keep the speech short.",
+  "diff": []
+ },
+ "winner-butterworth": {
+  "sha": "2e36cedf28d6968b",
+  "heard": "The winner is Baron Butterworth. The goose will be unbearable.",
+  "diff": []
+ },
+ "winner-thistle": {
+  "sha": "736658a20ae48516",
+  "heard": "the winner is Miss Holly Thistle. I had hoped so. I did not say that.",
+  "diff": []
+ },
+ "winner-cracker": {
+  "sha": "5944de16db4b6fce",
+  "heard": "The winner is Captain Cracker. Three cheers, quietly please.",
+  "diff": []
+ },
+ "winner-nutmeg": {
+  "sha": "9b444316eebc4ebc",
+  "heard": "The winner is Chef Nutmeg. The kitchen will hear about this for years.",
+  "diff": []
+ },
+ "winner-tie": {
+  "sha": "bdb7d3278605fe82",
+  "heard": "It is a tie you will have to share. I know how you all feel about that.",
+  "diff": []
+ },
+ "again": {
+  "sha": "96151f6515b68a74",
+  "heard": "Shall we go again? I have hidden another pudding.",
+  "diff": []
+ },
+ "goodbye": {
+  "sha": "7c64dd525b88517e",
+  "heard": "Thank you for coming, the house will be too quiet without you, mind the step.",
+  "diff": []
+ },
+ "paused": {
+  "sha": "0a28d1d66d7e96e3",
+  "heard": "We have paused. I shall stand here. I do not mind.",
+  "diff": []
+ },
+ "tt-001": {
+  "sha": "9ea3d9fd82804096",
+  "heard": "In 1965, two astronauts surprised mission control by playing jingle bells on a harmonica and blank.",
+  "diff": []
+ },
+ "tt-002": {
+  "sha": "a0baa9b356216029",
+  "heard": "In Venezuela, there is a tradition of traveling to dawn church services before Christmas on blank.",
+  "diff": []
+ },
+ "tt-003": {
+  "sha": "e679b5b3757b7531",
+  "heard": "Every Christmas, the Swedish town of Gävle builds a giant straw blank.",
+  "diff": []
+ },
+ "tt-004": {
+  "sha": "3ca71aeb07ee2d89",
+  "heard": "In Icelandic folklore, one of the Yule lads creeps in before Christmas and annoys everybody by blank.",
+  "diff": []
+ },
+ "tt-005": {
+  "sha": "13403deb9472c365",
+  "heard": "At Christmas, children in Catalonia hit a blank with sticks until it poos out sweets.",
+  "diff": []
+ },
+ "tt-006": {
+  "sha": "9e54247586eeea0e",
+  "heard": "In an old Welsh winter custom, a blank arrives at your door and challenges you to a battle of rhymes.",
+  "diff": []
+ },
+ "tt-007": {
+  "sha": "48d4f9fd11237f9a",
+  "heard": "On the 23rd of December, people in Oaxaca, Mexico, compete to carve the best sculptures out of blank.",
+  "diff": []
+ },
+ "tt-008": {
+  "sha": "9436ff216a9fc3d2",
+  "heard": "On Christmas Day, 1950, four students stole blank from Westminster Abbey.",
+  "diff": []
+ },
+ "tt-009": {
+  "sha": "ba77f51698f84a02",
+  "heard": "In Canada, the official postcode for Father Christmas is blank.",
+  "diff": []
+ },
+ "tt-010": {
+  "sha": "cb5d15b20dae502d",
+  "heard": "At three o'clock on Christmas Eve, much of Sweden sits down to watch Blank.",
+  "diff": []
+ },
+ "tt-011": {
+  "sha": "55607756c5d66022",
+  "heard": "In winter, a reindeer's blank turn from gold to blue.",
+  "diff": []
+ },
+ "tt-012": {
+  "sha": "aa3b6b2d5d041521",
+  "heard": "One winter night in 2013, nearly a million Norwegians tuned in to a 12-hour television program about blank.",
+  "diff": []
+ },
+ "tt-013": {
+  "sha": "a2b54afaa60fd4d4",
+  "heard": "Scientists in London taught bumblebees to blank in return for sugar.",
+  "diff": []
+ },
+ "tt-014": {
+  "sha": "72fb1c497a78ad79",
+  "heard": "In 2008, the King of Norway approved a knighthood for a blank at Edinburgh Zoo.",
+  "diff": []
+ },
+ "tt-015": {
+  "sha": "af46ca4206ee73b0",
+  "heard": "In 1932, Australia sent soldiers with machine guns to deal with a crowd of blank. It did not go well.",
+  "diff": []
+ },
+ "tt-016": {
+  "sha": "0267e15ec819d2bb",
+  "heard": "The inventors of bubble wrap originally meant it to be blank.",
+  "diff": []
+ },
+ "tt-017": {
+  "sha": "00b1b4493b68f996",
+  "heard": "In the summer of 1518, crowds of people in Strasbourg could not stop blank.",
+  "diff": []
+ },
+ "tt-018": {
+  "sha": "848950de7d8f0e07",
+  "heard": "In Switzerland, it is against the rules to keep just one blank.",
+  "diff": []
+ },
+ "tt-019": {
+  "sha": "877ca87785dfed9b",
+  "heard": "In South Africa, in the 1880s, a railway signalman's assistant was a blank.",
+  "diff": []
+ },
+ "tt-020": {
+  "sha": "c666b9f94066a4be",
+  "heard": "Nearly 2,000 years ago, the first known vending machine dispensed blank.",
+  "diff": []
+ },
+ "tt-021": {
+  "sha": "0b809f7056341f78",
+  "heard": "In 1926, the American president was sent a live blank to eat for Thanksgiving. The family kept it as a pet.",
+  "diff": []
+ },
+ "tt-022": {
+  "sha": "b3ba3b28452b3aef",
+  "heard": "Told that he could not keep a dog at university, a famous English poet brought a blank instead.",
+  "diff": []
+ },
+ "tt-023": {
+  "sha": "c48f08f3ac7583c7",
+  "heard": "Farmers in Kenya keep elephants off their crops with fences made of blank.",
+  "diff": []
+ },
+ "tt-024": {
+  "sha": "5035b04d62f3c212",
+  "heard": "For more than 20 years, the City Council of Christchurch, New Zealand, paid an official blank.",
+  "diff": []
+ },
+ "tt-025": {
+  "sha": "77683237a0c0c2b1",
+  "heard": "On 1 April 1957, the BBC showed a Swiss family picking blank from trees.",
+  "diff": []
+ },
+ "tt-026": {
+  "sha": "5a757d789f549d66",
+  "heard": "The world championships in the Lancashire village of Stacksteads are for wrestling in blank.",
+  "diff": []
+ },
+ "tt-027": {
+  "sha": "e5ab7f6e5cd62d66",
+  "heard": "Butterflies taste things with their blank.",
+  "diff": []
+ },
+ "tt-028": {
+  "sha": "19924c3eee33ff20",
+  "heard": "People in Britain once showed off at dinner parties by hiring a blank.",
+  "diff": []
+ },
+ "tt-029": {
+  "sha": "0a4a8236d6aa457d",
+  "heard": "Thieves in Quebec once made off with nearly 3,000 tons of blank.",
+  "diff": []
+ },
+ "tt-030": {
+  "sha": "e34759cdda09dce7",
+  "heard": "In 1965, an astronaut smuggled a blank into space in his pocket.",
+  "diff": []
+ },
+ "nu-001": {
+  "sha": "28f7369d99854980",
+  "heard": "How many bones are there in a giraffe's neck?",
+  "diff": []
+ },
+ "nu-002": {
+  "sha": "10c573efffe4ca5c",
+  "heard": "In 2008, the town of Bethel, Maine, built a giant snow woman. To the nearest foot, how tall was she?",
+  "diff": []
+ },
+ "nu-003": {
+  "sha": "a7f8fae529e64c8e",
+  "heard": "In the song The Twelve Days of Christmas, if every gift is given each time it is sung, how many gifts arrive in total?",
+  "diff": []
+ },
+ "nu-004": {
+  "sha": "0419fc9da40a6e4e",
+  "heard": "In what year was the first Christmas card sent, according to the V and a museum?",
+  "diff": []
+ },
+ "nu-005": {
+  "sha": "23334de31bc67ba7",
+  "heard": "In what year was the first text message sent, it said Merry Christmas?",
+  "diff": []
+ },
+ "nu-006": {
+  "sha": "c2c8b4102580b0ce",
+  "heard": "In what year did a British monarch first give a Christmas broadcast?",
+  "diff": []
+ },
+ "nu-007": {
+  "sha": "5126c3549ebc10c7",
+  "heard": "Oslo sends London a Christmas tree for Trafalgar Square every year. In what year did that begin?",
+  "diff": []
+ },
+ "nu-008": {
+  "sha": "e2a2311091e9f7f8",
+  "heard": "How many rooms are there in Buckingham Palace?",
+  "diff": []
+ },
+ "nu-009": {
+  "sha": "32fd3ebbb306f48c",
+  "heard": "How many passenger capsules are there on the London Eye?",
+  "diff": []
+ },
+ "nu-010": {
+  "sha": "20d61715de702eb0",
+  "heard": "How many Earth days does the planet Mercury take to go round the Sun?",
+  "diff": []
+ },
+ "nu-011": {
+  "sha": "d05b0f051bb44c09",
+  "heard": "How many astronauts walked on the moon during the Apollo missions?",
+  "diff": []
+ },
+ "nu-012": {
+  "sha": "3d522c4b83e5c9cf",
+  "heard": "How many steps is it from the floor of St. Paul's Cathedral to the Golden Gallery at the top?",
+  "diff": []
+ },
+ "nu-013": {
+  "sha": "674a05e9956a497e",
+  "heard": "How many meters high is Ben Nevis?",
+  "diff": []
+ },
+ "nu-014": {
+  "sha": "79c3e0b7628d04bf",
+  "heard": "What is the coldest air temperature ever measured at a weather station, in whole degrees Celsius below zero?",
+  "diff": []
+ },
+ "nu-015": {
+  "sha": "b54a92e8ca22bc55",
+  "heard": "How many tiles are there in a standard double-six set of dominoes?",
+  "diff": []
+ },
+ "nu-016": {
+  "sha": "1ece69dfa5e708ba",
+  "heard": "How many toes does a cat normally have on all four paws together?",
+  "diff": []
+ },
+ "nu-017": {
+  "sha": "840304c16ebe1988",
+  "heard": "How many strings are there on a modern concert harp?",
+  "diff": []
+ },
+ "nu-018": {
+  "sha": "3df02436eca81631",
+  "heard": "In 1903, how many feet did the first powered aeroplane flight cover?",
+  "diff": []
+ },
+ "nu-019": {
+  "sha": "545763d585ccb11f",
+  "heard": "How many meters tall is Blackpool Tower to the nearest meter?",
+  "diff": []
+ },
+ "nu-020": {
+  "sha": "083813fc4e3ba50c",
+  "heard": "How many meters wide are the wings of the Angel of the North?",
+  "diff": []
+ },
+ "nu-021": {
+  "sha": "d414c486484d6a84",
+  "heard": "How many miles long was Hadrian's Wall?",
+  "diff": []
+ },
+ "nu-022": {
+  "sha": "94a8db773eba1517",
+  "heard": "How many spots are there altogether on a pair of ordinary dice?",
+  "diff": []
+ },
+ "nu-023": {
+  "sha": "3b618b0ca99dcc29",
+  "heard": "How many years did the Hundred Years' War last, from beginning to end?",
+  "diff": []
+ },
+ "nu-024": {
+  "sha": "2a884c8762480bda",
+  "heard": "How many kilometers long is the channel tunnel to the nearest kilometer?",
+  "diff": []
+ },
+ "joke-01": {
+  "sha": "8736051e84198eff",
+  "heard": "What did everybody say about the Christmas pudding's gold coat? A bit rich.",
+  "diff": []
+ },
+ "joke-02": {
+  "sha": "8d00cdd97b51895b",
+  "heard": "What do you call a butler stuck in a snowdrift? Frozen assistance.",
+  "diff": []
+ },
+ "joke-03": {
+  "sha": "41b416e4fa18c5ee",
+  "heard": "Why was the sprout never invited back? It always cleared the room.",
+  "diff": []
+ },
+ "joke-04": {
+  "sha": "8f10569eb419e225",
+  "heard": "What did the mince pie say to the custard? You have got me covered.",
+  "diff": []
+ },
+ "joke-05": {
+  "sha": "8fed18d3716f3621",
+  "heard": "What do you call a snowman in July? A puddle.",
+  "diff": []
+ },
+ "joke-06": {
+  "sha": "0f604c61894ccfee",
+  "heard": "What do you get if you cross a goose with a piano? A great deal of honking in B-flat.",
+  "diff": []
+ },
+ "joke-07": {
+  "sha": "9b49dd71c0e87955",
+  "heard": "Why do reindeer make poor detectives? They always follow the red herring at the front.",
+  "diff": []
+ },
+ "joke-08": {
+  "sha": "bb614ce47c46b20d",
+  "heard": "Why was the turkey asked to join the band? It had brought its own drumsticks.",
+  "diff": []
+ },
+ "joke-09": {
+  "sha": "aa8a26969491e35b",
+  "heard": "How does an owl answer the front door? Who is it?",
+  "diff": []
+ },
+ "joke-10": {
+  "sha": "1cbe3b4880ed8a2f",
+  "heard": "Why did the cracker see a doctor? It kept going to pieces.",
+  "diff": []
+ },
+ "joke-11": {
+  "sha": "23330dce480abddd",
+  "heard": "What did the big candle say to the little candle? You are too young to go out.",
+  "diff": []
+ },
+ "joke-12": {
+  "sha": "c4d365a1f34528d0",
+  "heard": "Why was the gravy asked to leave? It kept causing a stir.",
+  "diff": []
+ },
+ "joke-13": {
+  "sha": "67e024cf8b813c44",
+  "heard": "What do you call a mouse in a chef's hat? Whatever it likes, it has the cheese.",
+  "diff": []
+ },
+ "joke-14": {
+  "sha": "2b922956d9ec9a4a",
+  "heard": "Why did the paper hat break up with the head? It felt torn.",
+  "diff": []
+ },
+ "joke-15": {
+  "sha": "264c8a83f5c0594e",
+  "heard": "What do snowmen have for breakfast? Snowflakes.",
+  "diff": []
+ },
+ "joke-16": {
+  "sha": "cf9699a8a8da7159",
+  "heard": "Why was the Christmas tree bad at knitting? It kept dropping its needles.",
+  "diff": []
+ },
+ "joke-17": {
+  "sha": "f4bd2931acf14617",
+  "heard": "What did the pudding say to the fork? I see your point.",
+  "diff": []
+ },
+ "joke-18": {
+  "sha": "7525152de4944271",
+  "heard": "What happened to the thief who stole an advent calendar? 24 days.",
+  "diff": []
+ },
+ "joke-19": {
+  "sha": "8c4c5b9ae2433bf3",
+  "heard": "What is the quietest thing at Christmas dinner? The person who broke the good plate.",
+  "diff": []
+ },
+ "joke-20": {
+  "sha": "99d2c2863228ef84",
+  "heard": "Why did the pug sit beside the clock? It was a watchdog.",
+  "diff": []
+ }
+}
