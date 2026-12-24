@@ -1,0 +1,107 @@
+/* One persistent backdrop. Advance data-shot with the three narration cues.
+   Without data-shot, play the 12s fixture sequence and hold on the empty dish. */
+.opening-film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #090b09;
+  pointer-events: none;
+  isolation: isolate;
+  --shot-time: 4s;
+}
+.opening-film > div {
+  position: absolute;
+  width: max(100vw, 177.77778vh);
+  aspect-ratio: 16 / 9;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background-size: cover;
+  opacity: 0;
+}
+.opening-film > :nth-child(1) {
+  background-image: url(./story-1.webp);
+  opacity: 1;
+  transform-origin: 66% 55%;
+}
+.opening-film > :nth-child(2) {
+  background-image: url(./story-2.webp);
+}
+.opening-film > :nth-child(3) {
+  background-image: url(./story-3.webp);
+}
+.opening-film:not([data-shot]) > div + div {
+  animation: film-enter 0s var(--shot-time) forwards;
+}
+.opening-film:not([data-shot]) > :nth-child(3) {
+  animation-delay: calc(2 * var(--shot-time));
+}
+.opening-film[data-shot="2"] > :nth-child(2),
+.opening-film[data-shot="3"] > :nth-child(3) {
+  opacity: 1;
+}
+@keyframes film-enter { to { opacity: 1 } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .opening-film > :first-child {
+    animation: film-push 8s ease-out both;
+  }
+  .opening-film > :first-child::before,
+  .opening-film > :first-child::after {
+    content: "";
+    position: absolute;
+    inset: -45%;
+    background:
+      radial-gradient(circle at 38% 20%, #fffcf1 1px, transparent 3px) 0 0 / 173px 181px,
+      radial-gradient(circle at 18% 83%, #fffdf0cc 2px, transparent 4px) 0 0 / 241px 227px,
+      radial-gradient(circle at 76% 60%, #fffefa 1px, transparent 2px) 0 0 / 137px 119px;
+    animation: film-snow 12s linear infinite;
+  }
+  .opening-film > :first-child::after {
+    inset: -70%;
+    background-size: 329px 275px, 451px 399px, 198px 337px;
+    animation-duration: 9s;
+    filter: blur(1px);
+  }
+  .opening-film > div + div::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 17.5% 20%, #ffe8a2aa, #ffa32a46 4%, transparent 10%),
+      radial-gradient(circle at 89.2% 20%, #ffe8a2aa, #ffa32a46 4%, transparent 10%);
+    animation: film-glow 1.7s ease-in-out infinite alternate;
+  }
+  .opening-film:not([data-shot])::after,
+  .opening-film[data-shot="3"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #060806;
+    opacity: 0;
+    animation: film-blackout .85s ease-out;
+  }
+  .opening-film:not([data-shot])::after {
+    animation-delay: calc(2 * var(--shot-time) - .18s);
+  }
+  @keyframes film-blackout {
+    0%, 44% { opacity: 1 }
+    100% { opacity: 0 }
+  }
+  @keyframes film-glow {
+    0%, 43%, 76% { opacity: .35 }
+    25%, 51%, 100% { opacity: .78 }
+    66% { opacity: .56 }
+  }
+  @keyframes film-push { to { transform: scale(1.085) } }
+  @keyframes film-snow {
+    from { transform: translate(9%, -21%) }
+    to { transform: translate(-9%, 21%) }
+  }
+}
+.opening-film[data-paused] *,
+.opening-film[data-paused]::after,
+.opening-film[data-paused] *::before,
+.opening-film[data-paused] *::after {
+  animation-play-state: paused !important;
+}
