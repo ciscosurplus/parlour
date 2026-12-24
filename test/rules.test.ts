@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { clue, numberScore, verdict, suspects } from "../src/rules.ts";
-import { Room, Seat, choose } from "../src/game.ts";
+import { Room, Seat, choose, taleOption } from "../src/game.ts";
 import { tt } from "../src/data.ts";
 test("all groups and thieves retain two possibilities through every useful trait sequence", () => {
   let cases = 0;
@@ -140,7 +140,7 @@ test("truth, fooling votes, sabotage, artist points and accusation", () => {
   const truth = tt.find((q) => q.prompt === r.data.prompt)!.answer;
   answer(0, r.data.options.indexOf("Pie lie"));
   assert(!r.answers.has(0));
-  answer(0, r.data.options.indexOf(truth));
+  answer(0, r.data.options.indexOf(taleOption(truth)));
   answer(1, r.data.options.indexOf("Pie lie"));
   go("truth-reveal");
   assert.equal(r.players[0].score, 1500);
@@ -328,5 +328,31 @@ test("joint champions receive the tie line and the same place", () => {
     r.next();
     assert.equal(r.data.winners.length, count);
     assert.equal(r.lines[0], "winner-tie");
+  }
+});
+
+test("Tall Tales use identical formatting on every wire and preserve internal capitals", () => {
+  for (const [raw, shown] of [
+    [" score   goals with a tiny ball.  ", "Score goals with a tiny ball"],
+    ["Donald Duck...", "Donald Duck"],
+    [" H0H  0H0.", "H0H 0H0"],
+  ])
+    assert.equal(taleOption(raw), shown);
+  const { r, go, answer, messages } = setup();
+  go("writing");
+  const truth = tt.find((q) => q.prompt === r.data.prompt)!.answer;
+  answer(0, "  custard   pies. ");
+  answer(1, "Custard pies");
+  answer(2, truth + ".");
+  go("voting");
+  assert.equal(r.data.options.length, 4);
+  assert.equal(r.prompts.get(0), "Custard pies");
+  assert.equal(r.prompts.get(1), "Custard pies");
+  assert(!r.prompts.has(2));
+  for (const log of messages) {
+    const options = log.at(-1).data.options;
+    assert.deepEqual(options, r.data.options);
+    for (const text of options) assert.equal(text, taleOption(text));
+    assert(options.includes(taleOption(truth)));
   }
 });

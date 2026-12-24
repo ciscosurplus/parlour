@@ -22,7 +22,18 @@ type Step = {
   enter?: () => void;
 };
 type Stroke = number[][];
-const normal = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+// Only change the initial letter. Internal capitals can be meaningful.
+export function taleOption(s: string) {
+  return s
+    .trim()
+    .replace(/[.\s]+$/u, "")
+    .replace(/\s+/gu, " ")
+    .replace(
+      /^([^\p{L}\p{N}]*)(\p{L})/u,
+      (_, prefix, letter) => prefix + letter.toUpperCase(),
+    );
+}
+const normal = (s: string) => taleOption(s).toLowerCase();
 export class Room {
   code = "";
   active = Date.now();
@@ -131,7 +142,8 @@ export class Room {
     add("secret", 16, ["secret"]);
     intro(1, "tales");
     for (const q of this.deck(tt, full ? 4 : 2)) {
-      const { prompt, answer } = q;
+      const { prompt } = q;
+      const answer = taleOption(q.answer);
       let finalVotes = new Map<number, number>();
       let lies = new Map<number, string>(),
         options: string[] = [];
@@ -147,14 +159,14 @@ export class Room {
         const choices = new Map([[normal(answer), answer]]);
         for (const [id, s] of this.answers) {
           const key = normal(String(s));
-          if (!acceptable.includes(key)) {
-            if (!choices.has(key)) choices.set(key, String(s));
+          if (key && !acceptable.includes(key)) {
+            if (!choices.has(key)) choices.set(key, taleOption(String(s)));
             lies.set(id, choices.get(key)!);
           }
         }
         for (const s of shuffle(q.decoys))
           if (choices.size < 4 && !choices.has(normal(s)))
-            choices.set(normal(s), s);
+            choices.set(normal(s), taleOption(s));
         options = shuffle([...choices.values()]);
         this.prompts = lies;
         this.data = { prompt, options };

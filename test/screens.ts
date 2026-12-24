@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { taleOption } from "../src/game.ts";
 import { server } from "../src/server.ts";
 import { line, tt, nu, dr } from "../src/data.ts";
 import { once } from "node:events";
@@ -28,7 +29,7 @@ const players = [
 }));
 const longest = (a: string[]) => a.sort((a, b) => b.length - a.length)[0];
 const prompt = longest(tt.map((q) => q.prompt)),
-  answer = longest(tt.map((q) => q.answer));
+  answer = taleOption(longest(tt.map((q) => q.answer)));
 const number = nu.find(
   (n) => n.question === longest(nu.map((q) => q.question)),
 )!;
