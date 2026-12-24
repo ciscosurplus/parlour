@@ -224,8 +224,11 @@ export class Room {
       });
     });
 
-    for (const [i, { id: artist }] of this.players.entries()) {
-      const { title, decoys } = drawings[i],
+    const gallery = shuffle(
+      this.players.map((p, i) => ({ artist: p.id, drawing: drawings[i] })),
+    );
+    for (const [i, { artist, drawing }] of gallery.entries()) {
+      const { title, decoys } = drawing,
         options = shuffle([title, ...decoys]);
       const narrated = i === 0 || i === drawings.length - 1;
       if (narrated) add("guess-intro", 1, ["guess-drawing"]);

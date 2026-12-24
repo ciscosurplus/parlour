@@ -155,6 +155,10 @@ test("truth, fooling votes, sabotage, artist points and accusation", () => {
   go("drawing");
   const title = r.prompts.get(0);
   go("drawing-guess");
+  while (r.data.artist !== 0) {
+    r.next();
+    go("drawing-guess");
+  }
   answer(1, r.data.options.indexOf(title));
   r.next();
   assert.deepEqual(
@@ -357,4 +361,26 @@ test("Tall Tales use identical formatting on every wire and preserve internal ca
     for (const text of options) assert.equal(text, taleOption(text));
     assert(options.includes(taleOption(truth)));
   }
+});
+
+test("shuffled exhibits retain each artist's title and eligibility", () => {
+  const orders = new Set();
+  for (let i = 0; i < 20; i++) {
+    const { r, go } = setup();
+    go("drawing");
+    const titles = r.prompts,
+      order = [];
+    while (r.phase !== "hush") {
+      r.next();
+      if (r.phase === "drawing-guess") {
+        const a = r.data.artist;
+        order.push(a);
+        assert(!r.can(r.players[a]));
+        assert(r.data.options.includes(titles.get(a)));
+      }
+    }
+    orders.add(order.join());
+    assert.deepEqual(order.sort(), [0, 1, 2]);
+  }
+  assert(orders.size > 1);
 });

@@ -434,6 +434,28 @@ async function render(width: number, height: number) {
     { can: false },
   );
   round = 3;
+  for (const year of nu.filter((q) => q.unit === "")) {
+    const data = { ...year, prompt: year.question };
+    await view("number-question", data, [], {}, "year-slider");
+    if (!tv) await p.locator(".stepper-btn").nth(2).click();
+    assert(
+      !/\d,\d{3}/.test(
+        await p.locator(tv ? ".action" : ".phone-body").innerText(),
+      ),
+    );
+    await view(
+      "number-reveal",
+      { ...data, guesses: [year.min, year.max, year.answer] },
+      [],
+      { can: false },
+      "year-answer",
+    );
+    assert(
+      !/\d,\d{3}/.test(
+        await p.locator(tv ? ".action" : ".phone-body").innerText(),
+      ),
+    );
+  }
   const q = { ...number, prompt: number.question };
   await view(
     "number-reading",

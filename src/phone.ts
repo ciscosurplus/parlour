@@ -9,6 +9,7 @@ import {
   role,
   traits,
   points,
+  formatGuess,
   rank,
   sorted,
   letter,
@@ -234,7 +235,7 @@ function slider(body: HTMLElement, d: any, answer: (n: number) => void) {
   box(body, paper + " prompt", d.prompt);
   const panel = box(body, paper);
   const display = box(panel, "number-readout"),
-    value = box(display, "number-readout__val", points(d.min));
+    value = box(display, "number-readout__val", formatGuess(d.min, d.unit));
   box(display, "number-readout__unit", d.unit);
   const input = tag(panel, "input", "number-range");
   input.type = "range";
@@ -244,7 +245,7 @@ function slider(body: HTMLElement, d: any, answer: (n: number) => void) {
   input.value = d.min;
   input.ariaLabel = "Your guess";
   const limits = box(panel, "field__label");
-  for (const n of [d.min, d.max]) box(limits, "", points(n));
+  for (const n of [d.min, d.max]) box(limits, "", formatGuess(n, d.unit));
   const steps = box(panel, "stepper-row");
   const confirm = button(footer(), "Choose a number", () =>
     answer(input.valueAsNumber),
@@ -252,14 +253,14 @@ function slider(body: HTMLElement, d: any, answer: (n: number) => void) {
   confirm.disabled = true;
   function update() {
     confirm.disabled = false;
-    value.textContent = points(input.valueAsNumber);
+    value.textContent = formatGuess(input.valueAsNumber, d.unit);
     confirm.textContent = "Lock in " + value.textContent;
   }
   input.oninput = input.onpointerup = update;
   for (const factor of [-10, -1, 1, 10]) {
     button(
       steps,
-      (factor > 0 ? "+" : "") + points(d.step * factor),
+      (factor > 0 ? "+" : "") + formatGuess(d.step * factor, d.unit),
       () => {
         input.valueAsNumber += d.step * factor;
         update();

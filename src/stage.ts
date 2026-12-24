@@ -10,6 +10,7 @@ import {
   traits,
   role,
   points,
+  formatGuess,
   sorted,
   rank,
   letter,
@@ -124,7 +125,7 @@ function podium(parent: HTMLElement, guests: Guest[]) {
 }
 function scale(parent: HTMLElement, d: any, guests: Guest[]) {
   const panel = box(parent, paper + "tv-scale-card");
-  title(panel, points(d.answer) + " " + d.unit);
+  title(panel, formatGuess(d.answer, d.unit) + " " + d.unit);
   box(panel, "tv-body", d.reveal);
   const chart = box(panel, "tv-scale-track-wrap");
   box(chart, "tv-scale-track");
@@ -149,14 +150,14 @@ function scale(parent: HTMLElement, d: any, guests: Guest[]) {
     last[lane] = x;
     const pin = box(chart, "tv-scale-pin" + (lane ? " tv-scale-pin--low" : ""));
     pin.style.left = pos(v);
-    box(pin, "tv-scale-pin__val", points(v));
+    box(pin, "tv-scale-pin__val", formatGuess(v, d.unit));
     image(pin, ps[0].id, "tv-mini-thumb");
   });
   const marker = box(chart, "tv-scale-answer-marker");
   marker.style.left = pos(d.answer);
   const labels = box(panel, "tv-topbar");
   for (const n of [d.min, (d.min + d.max) / 2, d.max])
-    box(labels, "", points(n));
+    box(labels, "", formatGuess(n, d.unit));
   const results = box(panel, "tv-status-rail");
   for (const [v, ps] of pins.sort(
     ([a], [b]) => Math.abs(a - d.answer) - Math.abs(b - d.answer),
@@ -164,7 +165,7 @@ function scale(parent: HTMLElement, d: any, guests: Guest[]) {
     for (const p of ps) {
       const cell = box(results, "guess-result");
       nickname(cell, p.name);
-      cell.append(" · " + points(v));
+      cell.append(" · " + formatGuess(v, d.unit));
     }
 }
 const headings: Record<string, string> = {
@@ -352,7 +353,11 @@ export function stage(s: any, phase: string, fresh: boolean) {
       if (phase === "number-question")
         badge(
           panel,
-          points(d.min) + " to " + points(d.max) + " " + d.unit,
+          formatGuess(d.min, d.unit) +
+            " to " +
+            formatGuess(d.max, d.unit) +
+            " " +
+            d.unit,
           "claret",
         );
       tag(

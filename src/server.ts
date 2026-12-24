@@ -17,6 +17,23 @@ export const server = createServer((req, res) => {
   const path = req.url?.split("?")[0] || "";
   if (path === "/healthz" || path === "/robots.txt") {
     res.setHeader("Content-Type", "text/plain");
+    res.setHeader("Cache-Control", "no-store");
+    if (path === "/healthz") {
+      if (process.env.PARLOUR_REVISION)
+        res.setHeader("X-Parlour-Revision", process.env.PARLOUR_REVISION);
+      // Compare against the caller's Cloudflare trace without returning or logging an IP.
+      const expected = req.headers["x-parlour-check-address"];
+      if (typeof expected === "string" && isIP(expected)) {
+        const actual = address(
+          req.socket.remoteAddress ?? "unknown",
+          req.headers["cf-connecting-ip"],
+        );
+        res.setHeader(
+          "X-Parlour-Address",
+          actual === address(expected, null, false) ? "match" : "different",
+        );
+      }
+    }
     return res.end(path === "/healthz" ? "ok" : "User-agent: *\nDisallow: /\n");
   }
   const file = /^\/(tv|j\/[A-Za-z]{4})?$/.test(path)

@@ -60,6 +60,10 @@ export const traits = (id: number) =>
     "Hat · Spectacles · Mouse",
   ][id];
 export const points = (x: number) => x.toLocaleString("en-GB");
+// Calendar years are unitless. Durations (including years) are quantities.
+export function formatGuess(value: number, unit: string) {
+  return unit === "" ? String(value) : points(value);
+}
 export const rank = (a: Guest[], p: Guest) =>
   1 + a.filter((x) => x.score > p.score).length;
 export const sorted = (a: Guest[]) =>
